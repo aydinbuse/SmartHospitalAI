@@ -1,0 +1,9 @@
+<Project>
+  <!-- .NET hedef surumu EKIPCE HENUZ BELIRLENMEDI. -->
+  <!-- Karar verildiginde PropertyGroup icine uygun bir TargetFramework ekleyin. -->
+  <!-- Ornek soz dizimi: <TargetFramework>netX.Y</TargetFramework> (X/Y gerçek sürümle değişecek). -->
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>

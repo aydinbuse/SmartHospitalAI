@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SmartHospital.Core/SmartHospital.Core.csproj" />
+    <Project Path="src/SmartHospital.Agent/SmartHospital.Agent.csproj" />
+    <Project Path="src/SmartHospital.Search/SmartHospital.Search.csproj" />
+    <Project Path="src/SmartHospital.Adversarial/SmartHospital.Adversarial.csproj" />
+    <Project Path="src/SmartHospital.Inference/SmartHospital.Inference.csproj" />
+    <Project Path="src/SmartHospital.Fuzzy/SmartHospital.Fuzzy.csproj" />
+    <Project Path="src/SmartHospital.Application/SmartHospital.Application.csproj" />
+    <Project Path="src/SmartHospital.Simulation/SmartHospital.Simulation.csproj" />
+  </Folder>
+</Solution>

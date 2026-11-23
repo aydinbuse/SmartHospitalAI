@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../SmartHospital.Core/SmartHospital.Core.csproj" />
+    <ProjectReference Include="../SmartHospital.Application/SmartHospital.Application.csproj" />
+  </ItemGroup>
+</Project>
