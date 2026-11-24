@@ -1,47 +1,73 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@{
+    var activeScenarioId = ViewData["ScenarioId"] as int? ?? 1;
+}
+<!DOCTYPE html>
+<html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - YZ</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - Akıllı Hastane AI</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/YZ.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100" style="background-color: #f8fafc; color: #1e293b;">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">YZ</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color: #1e293b;">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index" asp-route-scenarioId="@activeScenarioId">
+                    Akıllı Hastane AI
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Menüyü Aç">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Index" asp-route-scenarioId="@activeScenarioId">Genel Bakış</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Module1Peas" asp-route-scenarioId="@activeScenarioId">Ajan &amp; PEAS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Module2Navigation" asp-route-scenarioId="@activeScenarioId">Navigasyon</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Module3Resource" asp-route-scenarioId="@activeScenarioId">Kaynak / Minimax</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Module4Inference" asp-route-scenarioId="@activeScenarioId">Kural Çıkarımı</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Module5Fuzzy" asp-route-scenarioId="@activeScenarioId">Bulanık Triyaj</a>
                         </li>
                     </ul>
+                    <span class="badge rounded-pill px-3 py-2 text-white" style="background-color: #0f766e;">
+                        Aktif Senaryo: #@activeScenarioId
+                    </span>
                 </div>
             </div>
         </nav>
+        <div class="border-bottom py-2 px-4 small" style="background-color: #ecfdf5; color: #064e3b;">
+            <strong>Bağlam:</strong> Hastane İçi Senaryo &nbsp;|&nbsp;
+            <strong>Senaryo ID:</strong> #@activeScenarioId &nbsp;|&nbsp;
+            <strong>Durum:</strong> Arayüz İskeleti (Entegrasyon Bekleniyor)
+        </div>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+
+    <div class="container-fluid px-4 my-4 flex-grow-1">
+        <main role="main">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - YZ - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="border-top bg-white text-muted py-3 mt-auto">
+        <div class="container-fluid px-4 small d-flex justify-content-between">
+            <span>ISE 315 — Akıllı Hastane ve Otonom Acil Müdahale Sistemi (GUI)</span>
+            <span>Senaryo Bağlamı: #@activeScenarioId</span>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

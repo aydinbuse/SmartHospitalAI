@@ -1,8 +1,136 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Genel Bakış ve Senaryo Seçici";
+    var activeScenarioId = ViewData["ScenarioId"] as int? ?? 1;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="row g-4">
+    <!-- Canlı Demo Senaryo Seçici Alanı -->
+    <div class="col-12">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-header text-white fw-semibold d-flex justify-content-between align-items-center rounded-top-3" style="background-color: #1e293b;">
+                <span>Canlı Demo Kontrol Paneli &amp; Senaryo Seçici (Hastane İçi)</span>
+                <span class="badge bg-white text-dark">Senaryo Bağlamı: #@activeScenarioId</span>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-3">
+                    Sunum ve test sırasında tüm modüllerde ortak kullanılacak vaka senaryosunu buradan seçebilirsiniz.
+                </p>
+
+                <form method="get" asp-controller="Home" asp-action="Index" class="row g-3 align-items-end">
+                    <div class="col-md-6">
+                        <label for="scenarioId" class="form-label fw-semibold">Aktif Hastane İçi Senaryo</label>
+                        <select id="scenarioId" name="scenarioId" class="form-select">
+                            <option value="1" selected="@(activeScenarioId == 1)">Senaryo #1 — Standart Acil Vaka Akışı (Yer Tutucu)</option>
+                            <option value="2" selected="@(activeScenarioId == 2)">Senaryo #2 — Yoğun Bakım &amp; Ameliyathane Çakışması (Yer Tutucu)</option>
+                            <option value="3" selected="@(activeScenarioId == 3)">Senaryo #3 — Kritik Çoklu Travma Triyajı (Yer Tutucu)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 d-flex flex-wrap gap-2 align-items-center">
+                        <button type="submit" class="btn text-white px-3" style="background-color: #0f766e;">
+                            Senaryoyu Uygula
+                        </button>
+                        <span class="text-muted small">
+                            * Bu alan <code>Data/Scenarios</code> entegrasyonu ile doldurulacaktır.
+                        </span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5 Modül Hızlı Geçiş Kartları -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 rounded-3">
+            <div class="card-header fw-semibold" style="background-color: #ecfdf5; color: #064e3b;">
+                Modül 1: Ajan Mimarisi &amp; PEAS
+            </div>
+            <div class="card-body d-flex flex-column">
+                <p class="small text-muted flex-grow-1">
+                    Acil müdahale koordinatörü ve otonom hastane içi robotların PEAS tablosu ile ortam karakterizasyonu.
+                </p>
+                <div class="alert alert-secondary py-2 px-3 small mb-3">
+                    Durum: İskelet hazır (Yer tutucu)
+                </div>
+                <a class="btn btn-sm mt-auto text-white" style="background-color: #15803d;" asp-controller="Home" asp-action="Module1Peas" asp-route-scenarioId="@activeScenarioId">
+                    Modül 1 Ekranına Git
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 rounded-3">
+            <div class="card-header fw-semibold" style="background-color: #ecfdf5; color: #064e3b;">
+                Modül 2: Durum Uzayı &amp; Navigasyon
+            </div>
+            <div class="card-body d-flex flex-column">
+                <p class="small text-muted flex-grow-1">
+                    Hastane içi kat/koridor grafı üzerinde BFS, DFS/IDS, UCS, Greedy Best-First ve A* rota karşılaştırması.
+                </p>
+                <div class="alert alert-secondary py-2 px-3 small mb-3">
+                    Durum: Algoritma entegrasyonu bekleniyor
+                </div>
+                <a class="btn btn-sm mt-auto text-white" style="background-color: #15803d;" asp-controller="Home" asp-action="Module2Navigation" asp-route-scenarioId="@activeScenarioId">
+                    Modül 2 Ekranına Git
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 rounded-3">
+            <div class="card-header fw-semibold" style="background-color: #ecfdf5; color: #064e3b;">
+                Modül 3: Rekabetçi Kaynak &amp; Minimax
+            </div>
+            <div class="card-body d-flex flex-column">
+                <p class="small text-muted flex-grow-1">
+                    Sınırlı yoğun bakım/ameliyathane kaynakları için Minimax ve Alfa-Beta budama tasarruf analizi.
+                </p>
+                <div class="alert alert-secondary py-2 px-3 small mb-3">
+                    Durum: Algoritma entegrasyonu bekleniyor
+                </div>
+                <a class="btn btn-sm mt-auto text-white" style="background-color: #15803d;" asp-controller="Home" asp-action="Module3Resource" asp-route-scenarioId="@activeScenarioId">
+                    Modül 3 Ekranına Git
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-6">
+        <div class="card h-100 shadow-sm border-0 rounded-3">
+            <div class="card-header fw-semibold" style="background-color: #ecfdf5; color: #064e3b;">
+                Modül 4: Kural Tabanlı Çıkarım &amp; Açıklama
+            </div>
+            <div class="card-body d-flex flex-column">
+                <p class="small text-muted flex-grow-1">
+                    Hasta bulguları üzerinden IF-THEN çıkarım zinciri ve "Bu karar neden verildi?" açıklama mekanizması.
+                </p>
+                <div class="alert alert-secondary py-2 px-3 small mb-3">
+                    Durum: Kural motoru entegrasyonu bekleniyor
+                </div>
+                <a class="btn btn-sm mt-auto text-white" style="background-color: #15803d;" asp-controller="Home" asp-action="Module4Inference" asp-route-scenarioId="@activeScenarioId">
+                    Modül 4 Ekranına Git
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-6">
+        <div class="card h-100 shadow-sm border-0 rounded-3">
+            <div class="card-header fw-semibold" style="background-color: #ecfdf5; color: #064e3b;">
+                Modül 5: Bulanık Mantık (Fuzzy) Triyaj
+            </div>
+            <div class="card-body d-flex flex-column">
+                <p class="small text-muted flex-grow-1">
+                    Ateş, nabız ve ağrı parametrelerinin bulanıklaştırılması, Mamdani çıkarımı ve Centroid aciliyet skoru.
+                </p>
+                <div class="alert alert-secondary py-2 px-3 small mb-3">
+                    Durum: Bulanık denetleyici entegrasyonu bekleniyor
+                </div>
+                <a class="btn btn-sm mt-auto text-white" style="background-color: #15803d;" asp-controller="Home" asp-action="Module5Fuzzy" asp-route-scenarioId="@activeScenarioId">
+                    Modül 5 Ekranına Git
+                </a>
+            </div>
+        </div>
+    </div>
 </div>
