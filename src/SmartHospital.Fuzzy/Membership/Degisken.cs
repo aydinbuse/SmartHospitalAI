@@ -3,14 +3,14 @@ using System.Collections.Generic;
 
 namespace SmartHospital.FuzzyTriage
 {
-    public class DilselDegisken
+    public class Degisken
     {
         public string Ad { get; }
         public double MinDeger { get; }
         public double MaxDeger { get; }
         public List<BulanikKume> Kumeler { get; }
 
-        public DilselDegisken(string ad, double minDeger, double maxDeger)
+        public Degisken(string ad, double minDeger, double maxDeger)
         {
             Ad = ad;
             MinDeger = minDeger;
