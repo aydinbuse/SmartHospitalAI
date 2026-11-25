@@ -12,7 +12,6 @@
     <Folder Include="Services\Interfaces\" />
     <Folder Include="Services\Mock\" />
     <Folder Include="wwwroot\css\modules\" />
-    <Folder Include="wwwroot\js\modules\" />
   </ItemGroup>
 
 </Project>

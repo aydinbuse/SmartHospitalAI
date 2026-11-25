@@ -4,29 +4,38 @@
 }
 
 <div class="row g-4">
-    <!-- Canlı Demo Senaryo Seçici Alanı -->
+    <!-- Üst Kontrol & Senaryo Paneli (Sol Vurgu Şeritli) -->
     <div class="col-12">
-        <div class="card shadow-sm border-0 rounded-3">
-            <div class="card-header text-white fw-semibold d-flex justify-content-between align-items-center rounded-top-3" style="background-color: #1e293b;">
-                <span>Canlı Demo Kontrol Paneli &amp; Senaryo Seçici (Hastane İçi)</span>
-                <span class="badge bg-white text-dark">Senaryo Bağlamı: #@activeScenarioId</span>
-            </div>
-            <div class="card-body">
-                <p class="text-muted mb-3">
-                    Sunum ve test sırasında tüm modüllerde ortak kullanılacak vaka senaryosunu buradan seçebilirsiniz.
-                </p>
+        <div class="card bg-white border shadow-sm rounded-3" style="border-left: 4px solid #1D4ED8 !important;">
+            <div class="card-body p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                    <div>
+                        <span class="badge mb-2 px-2 py-1" style="background-color: #DBEAFE; color: #1D4ED8;">
+                            Hastane İçi Acil Müdahale &amp; Karar Desteği
+                        </span>
+                        <h4 class="fw-bold mb-1" style="color: #0F172A;">
+                            Canlı Demo Kontrol Paneli &amp; Senaryo Seçici
+                        </h4>
+                        <p class="text-muted small mb-0">
+                            Tüm modüllerde ortak kullanılacak hastane içi vaka senaryosunu seçin. Gerçek veri setleri bağlandığında senaryo içerikleri dinamik yüklenecektir.
+                        </p>
+                    </div>
+                    <span class="badge px-3 py-2 text-white" style="background-color: #1D4ED8;">
+                        Senaryo #@activeScenarioId
+                    </span>
+                </div>
 
-                <form method="get" asp-controller="Home" asp-action="Index" class="row g-3 align-items-end">
+                <form method="get" asp-controller="Home" asp-action="Index" class="row g-3 align-items-end pt-2 border-top">
                     <div class="col-md-6">
-                        <label for="scenarioId" class="form-label fw-semibold">Aktif Hastane İçi Senaryo</label>
+                        <label for="scenarioId" class="form-label fw-semibold small text-dark">Aktif Hastane İçi Senaryo</label>
                         <select id="scenarioId" name="scenarioId" class="form-select">
                             <option value="1" selected="@(activeScenarioId == 1)">Senaryo #1 — Standart Acil Vaka Akışı (Yer Tutucu)</option>
                             <option value="2" selected="@(activeScenarioId == 2)">Senaryo #2 — Yoğun Bakım &amp; Ameliyathane Çakışması (Yer Tutucu)</option>
                             <option value="3" selected="@(activeScenarioId == 3)">Senaryo #3 — Kritik Çoklu Travma Triyajı (Yer Tutucu)</option>
                         </select>
                     </div>
-                    <div class="col-md-6 d-flex flex-wrap gap-2 align-items-center">
-                        <button type="submit" class="btn text-white px-3" style="background-color: #0f766e;">
+                    <div class="col-md-6 d-flex flex-wrap align-items-center gap-2">
+                        <button type="submit" class="btn text-white fw-medium px-3" style="background-color: #1D4ED8;">
                             Senaryoyu Uygula
                         </button>
                         <span class="text-muted small">
@@ -38,20 +47,39 @@
         </div>
     </div>
 
+    <!-- Görsel Grafik Alanı (Değere Göre Koyulaşan Mavi Tonlar) -->
+    <div class="col-12">
+        <div class="card bg-white border shadow-sm rounded-3">
+            <div class="card-header bg-white border-bottom fw-semibold d-flex justify-content-between align-items-center py-3" style="color: #0F172A;">
+                <span>Senaryo #@activeScenarioId — Örnek Birim Yoğunluk &amp; Aciliyet Grafiği</span>
+                <span class="badge px-2 py-1" style="background-color: #EFF6FF; color: #1D4ED8;">Örnek / Yer Tutucu Grafik</span>
+            </div>
+            <div class="card-body p-4">
+                <div style="height: 240px;">
+                    <canvas id="overviewChart" data-scenario-id="@activeScenarioId"></canvas>
+                </div>
+                <div class="text-muted small mt-3">
+                    * Sütun renkleri birim aciliyet/yoğunluk değerine göre (düşükten yükseğe doğru koyulaşarak) otomatik tonlanır. Gerçek modül verileri geldiğinde canlı değerlerle güncellenecektir.
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 5 Modül Hızlı Geçiş Kartları -->
     <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm border-0 rounded-3">
-            <div class="card-header fw-semibold" style="background-color: #ecfdf5; color: #064e3b;">
-                Modül 1: Ajan Mimarisi &amp; PEAS
-            </div>
-            <div class="card-body d-flex flex-column">
+        <div class="card h-100 bg-white border shadow-sm rounded-3">
+            <div class="card-body d-flex flex-column p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold" style="color: #0F172A;">Modül 1: Ajan Mimarisi &amp; PEAS</span>
+                    <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">İskelet</span>
+                </div>
                 <p class="small text-muted flex-grow-1">
                     Acil müdahale koordinatörü ve otonom hastane içi robotların PEAS tablosu ile ortam karakterizasyonu.
                 </p>
-                <div class="alert alert-secondary py-2 px-3 small mb-3">
-                    Durum: İskelet hazır (Yer tutucu)
+                <div class="p-2 px-3 small text-secondary rounded-2 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                    Bu alan Modül 1 PEAS entegrasyonu ile doldurulacak
                 </div>
-                <a class="btn btn-sm mt-auto text-white" style="background-color: #15803d;" asp-controller="Home" asp-action="Module1Peas" asp-route-scenarioId="@activeScenarioId">
+                <a class="btn btn-sm text-white fw-medium mt-auto" style="background-color: #1D4ED8;" asp-controller="Home" asp-action="Module1Peas" asp-route-scenarioId="@activeScenarioId">
                     Modül 1 Ekranına Git
                 </a>
             </div>
@@ -59,18 +87,19 @@
     </div>
 
     <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm border-0 rounded-3">
-            <div class="card-header fw-semibold" style="background-color: #ecfdf5; color: #064e3b;">
-                Modül 2: Durum Uzayı &amp; Navigasyon
-            </div>
-            <div class="card-body d-flex flex-column">
+        <div class="card h-100 bg-white border shadow-sm rounded-3">
+            <div class="card-body d-flex flex-column p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold" style="color: #0F172A;">Modül 2: Durum Uzayı &amp; Navigasyon</span>
+                    <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">İskelet</span>
+                </div>
                 <p class="small text-muted flex-grow-1">
                     Hastane içi kat/koridor grafı üzerinde BFS, DFS/IDS, UCS, Greedy Best-First ve A* rota karşılaştırması.
                 </p>
-                <div class="alert alert-secondary py-2 px-3 small mb-3">
-                    Durum: Algoritma entegrasyonu bekleniyor
+                <div class="p-2 px-3 small text-secondary rounded-2 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                    Bu alan Modül 2 arama entegrasyonu ile doldurulacak
                 </div>
-                <a class="btn btn-sm mt-auto text-white" style="background-color: #15803d;" asp-controller="Home" asp-action="Module2Navigation" asp-route-scenarioId="@activeScenarioId">
+                <a class="btn btn-sm text-white fw-medium mt-auto" style="background-color: #1D4ED8;" asp-controller="Home" asp-action="Module2Navigation" asp-route-scenarioId="@activeScenarioId">
                     Modül 2 Ekranına Git
                 </a>
             </div>
@@ -78,18 +107,19 @@
     </div>
 
     <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm border-0 rounded-3">
-            <div class="card-header fw-semibold" style="background-color: #ecfdf5; color: #064e3b;">
-                Modül 3: Rekabetçi Kaynak &amp; Minimax
-            </div>
-            <div class="card-body d-flex flex-column">
+        <div class="card h-100 bg-white border shadow-sm rounded-3">
+            <div class="card-body d-flex flex-column p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold" style="color: #0F172A;">Modül 3: Rekabetçi Kaynak &amp; Minimax</span>
+                    <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">İskelet</span>
+                </div>
                 <p class="small text-muted flex-grow-1">
                     Sınırlı yoğun bakım/ameliyathane kaynakları için Minimax ve Alfa-Beta budama tasarruf analizi.
                 </p>
-                <div class="alert alert-secondary py-2 px-3 small mb-3">
-                    Durum: Algoritma entegrasyonu bekleniyor
+                <div class="p-2 px-3 small text-secondary rounded-2 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                    Bu alan Modül 3 kaynak/budama entegrasyonu ile doldurulacak
                 </div>
-                <a class="btn btn-sm mt-auto text-white" style="background-color: #15803d;" asp-controller="Home" asp-action="Module3Resource" asp-route-scenarioId="@activeScenarioId">
+                <a class="btn btn-sm text-white fw-medium mt-auto" style="background-color: #1D4ED8;" asp-controller="Home" asp-action="Module3Resource" asp-route-scenarioId="@activeScenarioId">
                     Modül 3 Ekranına Git
                 </a>
             </div>
@@ -97,18 +127,19 @@
     </div>
 
     <div class="col-md-6 col-lg-6">
-        <div class="card h-100 shadow-sm border-0 rounded-3">
-            <div class="card-header fw-semibold" style="background-color: #ecfdf5; color: #064e3b;">
-                Modül 4: Kural Tabanlı Çıkarım &amp; Açıklama
-            </div>
-            <div class="card-body d-flex flex-column">
+        <div class="card h-100 bg-white border shadow-sm rounded-3">
+            <div class="card-body d-flex flex-column p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold" style="color: #0F172A;">Modül 4: Kural Tabanlı Çıkarım &amp; Açıklama</span>
+                    <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">İskelet</span>
+                </div>
                 <p class="small text-muted flex-grow-1">
                     Hasta bulguları üzerinden IF-THEN çıkarım zinciri ve "Bu karar neden verildi?" açıklama mekanizması.
                 </p>
-                <div class="alert alert-secondary py-2 px-3 small mb-3">
-                    Durum: Kural motoru entegrasyonu bekleniyor
+                <div class="p-2 px-3 small text-secondary rounded-2 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                    Bu alan Modül 4 kural motoru entegrasyonu ile doldurulacak
                 </div>
-                <a class="btn btn-sm mt-auto text-white" style="background-color: #15803d;" asp-controller="Home" asp-action="Module4Inference" asp-route-scenarioId="@activeScenarioId">
+                <a class="btn btn-sm text-white fw-medium mt-auto" style="background-color: #1D4ED8;" asp-controller="Home" asp-action="Module4Inference" asp-route-scenarioId="@activeScenarioId">
                     Modül 4 Ekranına Git
                 </a>
             </div>
@@ -116,21 +147,27 @@
     </div>
 
     <div class="col-md-6 col-lg-6">
-        <div class="card h-100 shadow-sm border-0 rounded-3">
-            <div class="card-header fw-semibold" style="background-color: #ecfdf5; color: #064e3b;">
-                Modül 5: Bulanık Mantık (Fuzzy) Triyaj
-            </div>
-            <div class="card-body d-flex flex-column">
+        <div class="card h-100 bg-white border shadow-sm rounded-3">
+            <div class="card-body d-flex flex-column p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold" style="color: #0F172A;">Modül 5: Bulanık Mantık (Fuzzy) Triyaj</span>
+                    <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">İskelet</span>
+                </div>
                 <p class="small text-muted flex-grow-1">
                     Ateş, nabız ve ağrı parametrelerinin bulanıklaştırılması, Mamdani çıkarımı ve Centroid aciliyet skoru.
                 </p>
-                <div class="alert alert-secondary py-2 px-3 small mb-3">
-                    Durum: Bulanık denetleyici entegrasyonu bekleniyor
+                <div class="p-2 px-3 small text-secondary rounded-2 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                    Bu alan Modül 5 bulanık denetleyici entegrasyonu ile doldurulacak
                 </div>
-                <a class="btn btn-sm mt-auto text-white" style="background-color: #15803d;" asp-controller="Home" asp-action="Module5Fuzzy" asp-route-scenarioId="@activeScenarioId">
+                <a class="btn btn-sm text-white fw-medium mt-auto" style="background-color: #1D4ED8;" asp-controller="Home" asp-action="Module5Fuzzy" asp-route-scenarioId="@activeScenarioId">
                     Modül 5 Ekranına Git
                 </a>
             </div>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/modules/overview-chart.js" asp-append-version="true"></script>
+}
