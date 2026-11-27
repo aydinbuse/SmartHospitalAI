@@ -9,3 +9,8 @@ body {
     line-height: normal !important;
     width: 100%;
 }
+.navbar .nav-link:not([style*="background-color: #EFF6FF"]):hover {
+    color: #1D4ED8 !important;
+    background-color: #F1F5F9;
+    border-radius: 0.375rem;
+}
