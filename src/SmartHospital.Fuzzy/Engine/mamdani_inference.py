@@ -24,6 +24,8 @@ class MamdaniInference:
             "Critical": 0.0,
         }
 
+        rule_trace = []
+
         for rule in self.rule_base.rules:
             u_t = t_mem[rule.temperature]
             u_p = p_mem[rule.pulse]
@@ -33,6 +35,18 @@ class MamdaniInference:
             firing_strength = min(u_t, u_p, u_pain, u_bp)
 
             if firing_strength > 0.0:
-                clipped_outputs[rule.urgency_output] = max(clipped_outputs[rule.urgency_output], firing_strength)
+                clipped_outputs[rule.urgency_output] = max(
+                    clipped_outputs[rule.urgency_output], firing_strength
+                )
 
-        return clipped_outputs
+                rule_trace.append({
+                    "rule": (
+                        f"IF Temp={rule.temperature} AND Pulse={rule.pulse} "
+                        f"AND Pain={rule.pain} AND SystolicBP={rule.systolic_bp} "
+                        f"THEN Urgency={rule.urgency_output}"
+                    ),
+                    "output": rule.urgency_output,
+                    "firing_strength": round(firing_strength, 4),
+                })
+
+        return clipped_outputs, rule_trace
