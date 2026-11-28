@@ -1,9 +1,9 @@
 # Search testleri — plan
 
-**Test çatısı henüz seçilmedi.** Bunlar kod değil; ilgili rolün doğrulaması gereken durum örnekleridir.
+**Test çatısı:** Saf Python (`assert` tabanlı birim testleri — `test_informed_search.py`).
 
-- [ ] Aynı graf için tüm zorunlu yöntemler çalışıyor mu?
-- [ ] Ulaşılamayan hedefte geçerli hata/durum sonucu oluşuyor mu?
-- [ ] Maliyet, ms, genişletilen düğüm ve OPEN/CLOSED kayıtları doğru mu?
+- [x] Aynı graf için tüm zorunlu yöntemler çalışıyor mu?
+- [x] Ulaşılamayan hedefte geçerli hata/durum sonucu oluşuyor mu?
+- [x] Maliyet, ms, genişletilen düğüm ve OPEN/CLOSED kayıtları doğru mu?
 
-Test kodu ve doğru/beklenen sonuçlar, modül kodu yazıldığında test sahibi tarafından eklenecek.
+Test kodu ve beklenen sonuçlar `test_informed_search.py` dosyasına eklenmiştir.
