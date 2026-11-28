@@ -14,3 +14,32 @@ body {
     background-color: #F1F5F9;
     border-radius: 0.375rem;
 }
+.module-card {
+    position: relative;
+    border: none !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 14px 28px rgba(37, 99, 235, 0.55) !important;
+}
+
+@keyframes module-wave-jump {
+    0% {
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 0 0 rgba(37, 99, 235, 0));
+    }
+    40% {
+        transform: translateY(-7px) scale(1.015);
+        filter: drop-shadow(0 0 14px rgba(37, 99, 235, 0.55));
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 0 0 rgba(37, 99, 235, 0));
+    }
+}
+
+.module-card.is-wave-active {
+    animation: module-wave-jump 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
