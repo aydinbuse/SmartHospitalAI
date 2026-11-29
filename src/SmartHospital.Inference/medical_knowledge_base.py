@@ -173,6 +173,8 @@ LAYER3_RESOURCE_RULES = [
 ]
 
 
+
+
 MEDICAL_RULES: list[MedicalRule] = (
     LAYER1_RULES + LAYER2_RULES + LAYER3_RESOURCE_RULES
 )
@@ -199,4 +201,174 @@ def resolve_rule_conflicts(matching_rules: list[MedicalRule]) -> list[MedicalRul
     ranked = rank_matching_rules(matching_rules)
     selected: list[MedicalRule] = []
     winning_values: dict[str, Any] = {}
+
+    for rule in ranked:
+        if not isinstance(rule.result, tuple) or len(rule.result) != 2:
+            continue
+        result_field, result_value = rule.result
+        if not isinstance(result_field, str):
+            continue
+
+        if result_field not in winning_values:
+            winning_values[result_field] = result_value
+            selected.append(rule)
+        elif result_value == winning_values[result_field]:
+            selected.append(rule)
+
+    return selected
+
+
+def validate_patient_facts(facts: PatientFacts) -> list[str]:
+    """Return input errors; an empty list means the facts pass validation."""
+    if not isinstance(facts, dict):
+        return ["Hasta verileri dict (sözlük) olmalıdır."]
+
+    errors: list[str] = []
+
+    for field in sorted(REQUIRED_FACT_FIELDS - facts.keys()):
+        errors.append(f"Zorunlu alan eksik: {field}")
+
+    patient_id = facts.get("patient_id")
+    if "patient_id" in facts and (
+        not isinstance(patient_id, str) or not patient_id.strip()
+    ):
+        errors.append("patient_id boş olmayan bir metin olmalıdır.")
+
+    case_type = facts.get("case_type")
+    if "case_type" in facts and (
+        not isinstance(case_type, str) or case_type not in CASE_TYPES
+    ):
+        errors.append("case_type 'acil' veya 'planlı' olmalıdır.")
+
+    if "age" in facts:
+        age = facts["age"]
+        if isinstance(age, bool) or not isinstance(age, int) or age < 0:
+            errors.append("age negatif olmayan bir tam sayı olmalıdır.")
+
+    if "symptoms" in facts:
+        symptoms = facts["symptoms"]
+        if not isinstance(symptoms, list):
+            errors.append("symptoms bir list olmalıdır.")
+        else:
+            valid_names = [item for item in symptoms if isinstance(item, str)]
+            if len(valid_names) != len(set(valid_names)):
+                errors.append("symptoms içinde yinelenen belirti olmamalıdır.")
+            for symptom in symptoms:
+                if not isinstance(symptom, str):
+                    errors.append(f"Belirti adı metin olmalıdır: {symptom!r}")
+                elif symptom not in SUPPORTED_SYMPTOMS:
+                    errors.append(f"Desteklenmeyen belirti: {symptom}")
+
+    for field, (low, high) in INPUT_RANGES.items():
+        if field not in facts:
+            continue
+        value = facts[field]
+        if not _is_finite_number(value):
+            errors.append(f"{field} sonlu bir sayı olmalıdır.")
+        elif not low <= float(value) <= high:
+            errors.append(f"{field} {low} ile {high} arasında olmalıdır.")
+
+    if "planned_surgery" in facts and not isinstance(facts["planned_surgery"], bool):
+        errors.append("planned_surgery True veya False olmalıdır.")
+
+    if "required_resource" in facts:
+        resource = facts["required_resource"]
+        if not isinstance(resource, str) or resource not in RESOURCES:
+            errors.append("required_resource tanımlı kaynak değerlerinden biri olmalıdır.")
+
+    return errors
+
+
+def validate_rules(rules: list[MedicalRule] | None = None) -> list[str]:
+    """Check rule structure, condition fields, and supported operators."""
+    if rules is None:
+        rules = MEDICAL_RULES
+    if not isinstance(rules, list):
+        return ["Kural listesi list türünde olmalıdır."]
+
+    errors: list[str] = []
+    seen_ids: set[str] = set()
+    known_condition_fields = (
+        REQUIRED_FACT_FIELDS | OPTIONAL_FACT_FIELDS | INTERMEDIATE_FIELDS
+    )
+
+    for rule in rules:
+        if not isinstance(rule, MedicalRule):
+            errors.append("Her kural MedicalRule nesnesi olmalıdır.")
+            continue
+
+        rule_id = rule.id if isinstance(rule.id, str) else "<invalid-id>"
+        if not isinstance(rule.id, str) or not rule.id.strip():
+            errors.append("Her kuralın boş olmayan bir id değeri olmalıdır.")
+        elif rule.id in seen_ids:
+            errors.append(f"Yinelenen kural ID: {rule.id}")
+        else:
+            seen_ids.add(rule.id)
+
+        if not isinstance(rule.conditions, list) or not rule.conditions:
+            errors.append(f"{rule_id}: conditions boş olmayan bir list olmalıdır.")
+        else:
+            for condition in rule.conditions:
+                if not isinstance(condition, tuple) or len(condition) != 3:
+                    errors.append(f"{rule_id}: koşul (field, operator, value) tuple olmalıdır.")
+                    continue
+
+                field, operator, value = condition
+                if not isinstance(field, str) or field not in known_condition_fields:
+                    errors.append(f"{rule_id}: bilinmeyen koşul alanı.")
+                    continue
+                if not isinstance(operator, str) or operator not in SUPPORTED_OPERATORS:
+                    errors.append(f"{rule_id}: desteklenmeyen operator.")
+                    continue
+                if operator == "contains":
+                    if field != "symptoms" or not isinstance(value, str) or value not in SUPPORTED_SYMPTOMS:
+                        errors.append(f"{rule_id}: contains yalnızca desteklenen symptoms değerleriyle kullanılmalıdır.")
+
+        if not isinstance(rule.result, tuple) or len(rule.result) != 2:
+            errors.append(f"{rule_id}: result (field, value) tuple olmalıdır.")
+        else:
+            result_field, result_value = rule.result
+            if not isinstance(result_field, str):
+                errors.append(f"{rule_id}: sonuç alanı metin olmalıdır.")
+            elif result_field != "required_resource" and result_field not in INTERMEDIATE_FIELDS:
+                errors.append(f"{rule_id}: bilinmeyen sonuç alanı.")
+            elif result_field == "required_resource":
+                if not isinstance(result_value, str) or result_value not in RESOURCES:
+                    errors.append(f"{rule_id}: tanımsız required_resource değeri.")
+
+            if (
+                isinstance(result_field, str)
+                and result_field in INTERMEDIATE_FIELDS
+                and result_value is not True
+            ):
+                errors.append(f"{rule_id}: ara uyarı sonucu True olmalıdır.")
+
+        if isinstance(rule.priority, bool) or not isinstance(rule.priority, int) or not 0 <= rule.priority <= 100:
+            errors.append(f"{rule_id}: priority 0-100 arasında tam sayı olmalıdır.")
+
+        if not isinstance(rule.description, str) or not rule.description.strip():
+            errors.append(f"{rule_id}: description boş olmayan metin olmalıdır.")
+
+    return errors
+
+
+if __name__ == "__main__":
+    sample_patient: PatientFacts = {
+        "patient_id": "P-TEST-01",
+        "case_type": "acil",
+        "age": 35,
+        "temperature": 38.2,
+        "pulse": 105,
+        "pain": 8,
+        "systolic_bp": 118,
+        "symptoms": ["chest_pain", "severe_breathing_difficulty"],
+    }
+# test  
+    print("Role 7 - Medical Knowledge Base")
+    print("--------------------------------")
+    print(f"Number of medical rules: {len(MEDICAL_RULES)}")
+    print("Rule validation:", "OK" if not validate_rules() else validate_rules())
+    print("Patient facts validation:",
+          "OK" if not validate_patient_facts(sample_patient)
+          else validate_patient_facts(sample_patient))
 
