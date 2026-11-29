@@ -23,7 +23,6 @@ class MedicalRule:
     description: str
 
 
-
 SUPPORTED_OPERATORS = {"==", "!=", ">", "<", ">=", "<=", "contains"}
 
 SUPPORTED_SYMPTOMS = {
@@ -112,6 +111,30 @@ LAYER1_RULES = [
     MedicalRule("R009", [("symptoms", "contains", "chest_pain")],
                 ("cardiac_sign", True), 20,
                 "Göğüs ağrısı kardiyak değerlendirme gerektiren bir belirti olarak kaydedildi."),
+]
+
+
+# Layer 2: combine basic facts and vital signs into warning facts.
+LAYER2_RULES = [
+    MedicalRule("R010", [("bleeding_sign", "==", True),
+                         ("systolic_bp", "<", 90)],
+                ("possible_shock_warning", True), 60,
+                "Kanama belirtisi ve düşük sistolik tansiyon birlikte olduğundan olası dolaşım şoku açısından acil değerlendirme uyarısı oluşturuldu; tanı konulmaz."),
+    MedicalRule("R011", [("cardiac_sign", "==", True),
+                         ("pulse", ">", 100)],
+                ("cardiac_warning", True), 50,
+                "Göğüs ağrısı ve hızlı nabız birlikte olduğundan kardiyak değerlendirme uyarısı oluşturuldu."),
+    MedicalRule("R012", [("cardiac_sign", "==", True),
+                         ("systolic_bp", "<", 90)],
+                ("cardiac_warning", True), 55,
+                "Göğüs ağrısı ve düşük sistolik tansiyon birlikte olduğundan kardiyak değerlendirme uyarısı oluşturuldu."),
+    MedicalRule("R013", [("respiratory_sign", "==", True),
+                         ("pulse", ">", 110)],
+                ("respiratory_warning", True), 55,
+                "Solunum belirtisi ve hızlı nabız birlikte olduğundan acil solunum değerlendirme uyarısı oluşturuldu."),
+    MedicalRule("R014", [("stroke_sign", "==", True)],
+                ("stroke_warning", True), 60,
+                "İnme ile ilişkili belirtilerden en az biri bulunduğundan acil nörolojik değerlendirme uyarısı oluşturuldu."),
 ]
 
 
