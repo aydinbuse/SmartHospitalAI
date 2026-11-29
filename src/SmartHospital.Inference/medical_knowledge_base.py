@@ -363,7 +363,7 @@ if __name__ == "__main__":
     }
 
 # test  
-    print("Role 7 - Medical Knowledge Base")
+    print("Medical Knowledge Base")
     print("--------------------------------")
     print(f"Number of medical rules: {len(MEDICAL_RULES)}")
     print("Rule validation:", "OK" if not validate_rules() else validate_rules())
