@@ -172,3 +172,31 @@ LAYER3_RESOURCE_RULES = [
                 "Planlanmış cerrahi işlem bilgisi bulunduğundan ameliyathane kaynağı önerildi."),
 ]
 
+
+MEDICAL_RULES: list[MedicalRule] = (
+    LAYER1_RULES + LAYER2_RULES + LAYER3_RESOURCE_RULES
+)
+
+
+def _is_finite_number(value: Any) -> bool:
+    return (
+        isinstance(value, Real)
+        and not isinstance(value, bool)
+        and isfinite(float(value))
+    )
+
+
+def rank_matching_rules(matching_rules: list[MedicalRule]) -> list[MedicalRule]:
+    """Higher priority, then more specific conditions, then lower rule ID."""
+    return sorted(
+        matching_rules,
+        key=lambda rule: (-rule.priority, -len(rule.conditions), rule.id),
+    )
+
+
+def resolve_rule_conflicts(matching_rules: list[MedicalRule]) -> list[MedicalRule]:
+    """Keep the highest-ranked rule for each result field."""
+    ranked = rank_matching_rules(matching_rules)
+    selected: list[MedicalRule] = []
+    winning_values: dict[str, Any] = {}
+
