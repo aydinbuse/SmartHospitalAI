@@ -173,8 +173,6 @@ LAYER3_RESOURCE_RULES = [
 ]
 
 
-
-
 MEDICAL_RULES: list[MedicalRule] = (
     LAYER1_RULES + LAYER2_RULES + LAYER3_RESOURCE_RULES
 )
@@ -363,6 +361,7 @@ if __name__ == "__main__":
         "systolic_bp": 118,
         "symptoms": ["chest_pain", "severe_breathing_difficulty"],
     }
+
 # test  
     print("Role 7 - Medical Knowledge Base")
     print("--------------------------------")
