@@ -138,3 +138,37 @@ LAYER2_RULES = [
 ]
 
 
+# Layer 3: suggest a response resource. 
+LAYER3_RESOURCE_RULES = [
+    MedicalRule("R015", [("neuro_sign", "==", True)],
+                ("required_resource", "acil müdahale"), 100,
+                "Nörolojik uyarı işareti için acil müdahale ekibi önerildi."),
+    MedicalRule("R016", [("possible_shock_warning", "==", True)],
+                ("required_resource", "acil müdahale"), 95,
+                "Olası şok uyarısında acil müdahale ekibi önerildi; bu kural ameliyat veya yoğun bakım yatışı kararı vermez."),
+    MedicalRule("R017", [("cardiac_warning", "==", True)],
+                ("required_resource", "acil müdahale"), 90,
+                "Kardiyak uyarı için acil değerlendirme ekibi önerildi."),
+    MedicalRule("R018", [("respiratory_warning", "==", True)],
+                ("required_resource", "acil müdahale"), 90,
+                "Solunum uyarısı için acil müdahale ekibi önerildi."),
+    MedicalRule("R019", [("stroke_warning", "==", True)],
+                ("required_resource", "acil müdahale"), 90,
+                "İnme uyarısı için acil müdahale ekibi önerildi."),
+    MedicalRule("R020", [("bleeding_sign", "==", True)],
+                ("required_resource", "acil müdahale"), 70,
+                "Kanama belirtisi için acil müdahale ekibi önerildi."),
+    MedicalRule("R021", [("respiratory_sign", "==", True)],
+                ("required_resource", "acil müdahale"), 70,
+                "Solunum belirtisi için acil müdahale ekibi önerildi."),
+    MedicalRule("R022", [("cardiac_sign", "==", True)],
+                ("required_resource", "acil müdahale"), 70,
+                "Göğüs ağrısı için acil değerlendirme ekibi önerildi."),
+    MedicalRule("R023", [("systolic_bp", "<", 90)],
+                ("required_resource", "acil müdahale"), 75,
+                "Sistolik tansiyon 90 mmHg'nin altında olduğundan, kanama belirtisi olmasa da acil klinik değerlendirme ekibi önerildi; bu kural tek başına tanı koymaz."),
+    MedicalRule("R024", [("planned_surgery", "==", True)],
+                ("required_resource", "ameliyathane"), 40,
+                "Planlanmış cerrahi işlem bilgisi bulunduğundan ameliyathane kaynağı önerildi."),
+]
+
