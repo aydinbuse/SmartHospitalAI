@@ -26,17 +26,13 @@ def greedy_best_first_search(
 ) -> RouteResult:
     """
     Greedy Best-First Search algoritması ile başlangıçtan hedefe rota arar.
-
-    Parametreler:
-        graf         : HastaneGraf nesnesi
-        baslangic_id : Başlangıç düğüm ID'si (ör: "acil")
-        hedef_id     : Hedef düğüm ID'si (ör: "ameliyat1")
-        ajan_turu    : "koordinator" (tüm yollar) veya "robot" (merdivensiz)
-        sezgisel     : "sld" (Öklid) veya "manhattan"
     """
-    # Geçersiz düğüm ID'si varsa baştan hata fırlat (KeyError)
     graf.get_node(baslangic_id)
     graf.get_node(hedef_id)
+
+    ajan = ajan_turu.lower().strip()
+    if ajan not in ("koordinator", "robot"):
+        raise ValueError(f"Geçersiz ajan türü: '{ajan_turu}'. 'koordinator' veya 'robot' olmalıdır.")
 
     baslangic_zamani = time.perf_counter()
 
@@ -46,7 +42,6 @@ def greedy_best_first_search(
         (ilk_h, baslangic_id, [baslangic_id], 0.0)
     ]
 
-    # CLOSED kümesi ve sıralı listesi (izleme için)
     closed_set: set[str] = set()
     closed_sirali: list[str] = []
     adim_izleri: list[SearchStep] = []
@@ -61,30 +56,24 @@ def greedy_best_first_search(
 
         mevcut_h, mevcut_id, mevcut_yol, mevcut_g = open_list.pop(en_iyi_indeks)
 
-        # Daha önce ziyaret edildiyse atla
-        if mevcut_id in closed_set:
-            continue
-
-        # 2. Düğümü CLOSED listesine ekle (genişletildi olarak işaretle)
+        # 2. Düğümü CLOSED listesine ekle
         closed_set.add(mevcut_id)
         closed_sirali.append(mevcut_id)
         adim_sayaci += 1
 
-        # Adım izini kaydet (OPEN ve CLOSED anlık durumu)
-        adim_izleri.append(
-            SearchStep(
-                adim_no=adim_sayaci,
-                secilen_dugum=mevcut_id,
-                g_maliyeti=mevcut_g,
-                h_maliyeti=mevcut_h,
-                f_maliyeti=mevcut_h,  # Greedy'de f(n) = h(n)
-                open_listesi=[eleman[1] for eleman in open_list],
-                closed_listesi=list(closed_sirali)
-            )
-        )
-
         # 3. Hedefe ulaşıldı mı?
         if mevcut_id == hedef_id:
+            adim_izleri.append(
+                SearchStep(
+                    adim_no=adim_sayaci,
+                    secilen_dugum=mevcut_id,
+                    g_maliyeti=mevcut_g,
+                    h_maliyeti=mevcut_h,
+                    f_maliyeti=mevcut_h,
+                    open_listesi=[eleman[1] for eleman in open_list],
+                    closed_listesi=list(closed_sirali),
+                )
+            )
             gecen_sure_ms = (time.perf_counter() - baslangic_zamani) * 1000
             return RouteResult(
                 algoritma_adi=f"Greedy Best-First ({sezgisel.upper()})",
@@ -96,24 +85,38 @@ def greedy_best_first_search(
                 toplam_maliyet=mevcut_g,
                 islem_suresi_ms=gecen_sure_ms,
                 genisletilen_dugum_sayisi=len(closed_sirali),
-                adim_izleri=adim_izleri
+                adim_izleri=adim_izleri,
             )
 
-        # 4. Ajan türüne göre komşuları al ve OPEN listesine ekle
+        # 4. Ajan türüne göre komşuları al (doğrulanmış 'ajan' değişkeni kullanılır)
         komsular = (
             graf.get_robot_komsulari(mevcut_id)
-            if ajan_turu.lower() == "robot"
+            if ajan == "robot"
             else graf.get_komsular(mevcut_id)
         )
 
+        acik_dugumler = {eleman[1] for eleman in open_list}
         for kenar in komsular:
             komsu_id = kenar.to_node.id
-            if komsu_id not in closed_set:
+            if komsu_id not in closed_set and komsu_id not in acik_dugumler:
                 yeni_g = mevcut_g + kenar.cost
                 yeni_h = sezgisel_hesapla(graf, komsu_id, hedef_id, yontem=sezgisel)
                 open_list.append((yeni_h, komsu_id, mevcut_yol + [komsu_id], yeni_g))
+                acik_dugumler.add(komsu_id)
 
-    # OPEN listesi boşaldı ve hedefe ulaşılamadıysa
+        # 5. Komşular eklendikten sonra adım izini kaydet
+        adim_izleri.append(
+            SearchStep(
+                adim_no=adim_sayaci,
+                secilen_dugum=mevcut_id,
+                g_maliyeti=mevcut_g,
+                h_maliyeti=mevcut_h,
+                f_maliyeti=mevcut_h,
+                open_listesi=[eleman[1] for eleman in open_list],
+                closed_listesi=list(closed_sirali),
+            )
+        )
+
     gecen_sure_ms = (time.perf_counter() - baslangic_zamani) * 1000
     return RouteResult(
         algoritma_adi=f"Greedy Best-First ({sezgisel.upper()})",
@@ -125,5 +128,5 @@ def greedy_best_first_search(
         toplam_maliyet=float("inf"),
         islem_suresi_ms=gecen_sure_ms,
         genisletilen_dugum_sayisi=len(closed_sirali),
-        adim_izleri=adim_izleri
+        adim_izleri=adim_izleri,
     )

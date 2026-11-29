@@ -3,11 +3,13 @@ heuristics.py — Bilgili arama algoritmaları için sezgisel fonksiyonlar h(n)
 Modül: SmartHospital.Search | Sorumlu: Rol 4 (Bilgili Arama)
 
 Not:
-- Öklid (SLD - Straight Line Distance): Kabul edilebilir (admissible) sezgiseldir.
-  İki nokta arasındaki en kısa kuş uçuşu mesafe olduğu için gerçek maliyeti asla aşmaz.
-  A* algoritmasında varsayılan olarak bu kullanılır.
-- Manhattan Mesafesi: Çapraz bağlantılarda gerçek maliyeti aşabildiği için
-  deneysel karşılaştırma amacıyla desteklenir.
+- Öklid (SLD - Straight Line Distance): Graf üzerindeki her kenar maliyeti
+  iki uç arasındaki kuş uçuşu mesafeden küçük olmadığı (c(u,v) >= h_SLD(u,v))
+  sürece kabul edilebilir (admissible) ve tutarlı (consistent) sezgiseldir.
+  A* algoritmasında optimallik garantisi için varsayılan olarak kullanılır.
+- Manhattan Mesafesi: Graf üzerinde çapraz kenarlar bulunduğu için bazı
+  geçişlerde gerçek maliyeti aşabilir (overestimate). Teorik optimallik
+  garantisi vermez; deneysel karşılaştırma amacıyla desteklenir.
 """
 
 from __future__ import annotations
