@@ -12,7 +12,7 @@
     <header>
         <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-1" style="border-bottom: 2px solid #2563EB;">
             <div class="container">
-                <a class="navbar-brand fw-bold me-3  py-2 d-flex align-items-center gap-2"
+                <a class="navbar-brand fw-bold me-3 py-2 d-flex align-items-center gap-2"
                    style="color: #0F172A;"
                    href="{{ url_for('index', scenarioId=active_scenario_id) }}">
                     <img src="{{ url_for('static', filename='images/AkilliHastane.png') }}"
@@ -30,8 +30,7 @@
                 <div class="collapse navbar-collapse" id="mainNavbar">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center gap-1">
                         <li class="nav-item">
-                            <a class="nav-link d-flex align-items-center gap-1 fw-medium rounded px-2"
-                               style="color: #1D4ED8; background-color: #EFF6FF;"
+                            <a class="nav-link d-flex align-items-center gap-1 fw-medium rounded px-2 {% if request.endpoint == 'index' %}active{% else %}text-secondary{% endif %}"
                                href="{{ url_for('index', scenarioId=active_scenario_id) }}"
                                title="Genel Bakış"
                                aria-label="Genel Bakış">
@@ -43,22 +42,26 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link fw-medium text-secondary px-2" href="{{ url_for('module1_peas', scenarioId=active_scenario_id) }}">Ajan &amp; PEAS</a>
+                            <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module1_peas' %}active{% else %}text-secondary{% endif %}"
+                               href="{{ url_for('module1_peas', scenarioId=active_scenario_id) }}">Ajan &amp; PEAS</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link fw-medium text-secondary px-2" href="{{ url_for('module2_navigation', scenarioId=active_scenario_id) }}">Navigasyon</a>
+                            <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module2_navigation' %}active{% else %}text-secondary{% endif %}"
+                               href="{{ url_for('module2_navigation', scenarioId=active_scenario_id) }}">Navigasyon</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link fw-medium text-secondary px-2" href="{{ url_for('module3_resource', scenarioId=active_scenario_id) }}">Kaynak / Minimax</a>
+                            <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module3_resource' %}active{% else %}text-secondary{% endif %}"
+                               href="{{ url_for('module3_resource', scenarioId=active_scenario_id) }}">Kaynak / Minimax</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link fw-medium text-secondary px-2" href="{{ url_for('module4_inference', scenarioId=active_scenario_id) }}">Kural Çıkarımı</a>
+                            <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module4_inference' %}active{% else %}text-secondary{% endif %}"
+                               href="{{ url_for('module4_inference', scenarioId=active_scenario_id) }}">Kural Çıkarımı</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link fw-medium text-secondary px-2" href="{{ url_for('module5_fuzzy', scenarioId=active_scenario_id) }}">Bulanık Triyaj</a>
+                            <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module5_fuzzy' %}active{% else %}text-secondary{% endif %}"
+                               href="{{ url_for('module5_fuzzy', scenarioId=active_scenario_id) }}">Bulanık Triyaj</a>
                         </li>
                     </ul>
-
                     <span class="badge px-3 py-2 text-white rounded-2" style="background-color: #1D4ED8;">
                         Aktif Senaryo: #{{ active_scenario_id }}
                     </span>

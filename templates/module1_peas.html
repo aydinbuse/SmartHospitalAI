@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+
+{% block title %}Modül 1: Ajan &amp; PEAS{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  {% with module_badge="Modül 1 · Ajan Mimarisi &amp; Ortam Analizi",
+          module_title="Ajan &amp; PEAS Tanımı",
+          module_description="Akıllı hastane acil müdahale ajanının performans ölçütleri, ortam özellikleri, eyleyicileri ve sensörleri." %}
+      {% include "_module_common.html" %}
+  {% endwith %}
+
+    <!-- PEAS Tablosu (Modül 1 Odak Alanı) -->
+    <div class="col-lg-7">
+        <div class="card bg-white border shadow-sm rounded-3 h-100">
+            <div class="card-header bg-white border-bottom fw-semibold d-flex justify-content-between align-items-center py-3" style="color: #0F172A;">
+                <span>PEAS Bileşen Tablosu</span>
+                <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">modules/peas.py Bekleniyor</span>
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle mb-0 small">
+                        <thead class="table-clinic-head">
+                            <tr>
+                                <th style="width: 28%;">Boyut</th>
+                                <th>Tanım / Kapsam</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-semibold">Performance (Performans)</td>
+                                <td class="text-muted">Kritik vakalara müdahale hızı, doğru kaynak tahsisi ve rota maliyeti.</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Environment (Ortam)</td>
+                                <td class="text-muted">Hastane katları, koridorlar, triyaj, yoğun bakım, ameliyathane ve aktif vakalar.</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Actuators (Eyleyiciler)</td>
+                                <td class="text-muted">Rota yönlendirme, kaynak/ekip tahsis önerisi, triyaj önceliklendirme ve uyarı akışı.</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Sensors (Sensörler)</td>
+                                <td class="text-muted">Hasta vital/belirti verileri, vaka tipi, birim yoğunlukları ve senaryo girdileri.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ortam Karakterizasyonu -->
+    <div class="col-lg-5">
+        <div class="card bg-white border shadow-sm rounded-3 h-100">
+            <div class="card-header bg-white border-bottom fw-semibold py-3" style="color: #0F172A;">
+                Ortam Karakterizasyonu
+            </div>
+            <div class="card-body p-4 small">
+                <div class="p-3 rounded-3 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                    <div class="fw-semibold text-dark mb-1">Entegrasyon Noktası</div>
+                    <div class="text-muted">
+                        <code>modules/peas.py</code> bağlandığında senaryoya göre dinamik PEAS ve ortam özellikleri buraya aktarılacaktır.
+                    </div>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Gözlemlenebilirlik</span>
+                        <span class="fw-semibold text-dark">Kısmen Gözlemlenebilir</span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Değişkenlik</span>
+                        <span class="fw-semibold text-dark">Dinamik</span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Etkileşim</span>
+                        <span class="fw-semibold text-dark">Çok Etmenli / Rekabetçi</span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Zaman Boyutu</span>
+                        <span class="fw-semibold text-dark">Sürekli / Zamana Duyarlı</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

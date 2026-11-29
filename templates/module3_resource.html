@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+
+{% block title %}Modül 3: Kaynak &amp; Minimax{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    {% with module_badge="Modül 3 · Kaynak Tahsisi &amp; Çekişmeli Karar (Minimax)",
+        module_title="Kritik Kaynak Tahsisi &amp; Minimax Karar Analizi",
+        module_description="Sınırlı hastane kaynaklarının (ameliyathane, YBÜ, acil cerrahi ekibi) rekabetçi ve değişen vaka yükü altında en uygun dağılımı." %}
+    {% include "_module_common.html" %}
+{% endwith %}
+
+    <!-- Kaynak Durumu & Minimax Parametreleri -->
+    <div class="col-lg-5">
+        <div class="card bg-white border shadow-sm rounded-3 h-100">
+            <div class="card-header bg-white border-bottom fw-semibold d-flex justify-content-between align-items-center py-3" style="color: #0F172A;">
+                <span>Kaynak Havuzu &amp; Karar Parametreleri</span>
+                <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">modules/minimax.py Bekleniyor</span>
+            </div>
+            <div class="card-body p-4 small">
+                <div class="p-3 rounded-3 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                    <div class="fw-semibold text-dark mb-1">Entegrasyon Noktası</div>
+                    <div class="text-muted">
+                        <code>modules/minimax.py</code> bağlandığında birim kapasiteleri, budama sayısı ve seçilen aksiyon/değer özeti buraya yansıyacaktır.
+                    </div>
+                </div>
+
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Arama Derinliği</span>
+                        <span class="fw-semibold text-dark">Entegrasyon bekleniyor</span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Alpha-Beta Budama</span>
+                        <span class="fw-semibold text-dark">Hazır</span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Önerilen Tahsis Stratejisi</span>
+                        <span class="fw-semibold text-dark">Entegrasyon bekleniyor</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vaka - Kaynak Tahsis Karşılaştırma Tablosu -->
+    <div class="col-lg-7">
+        <div class="card bg-white border shadow-sm rounded-3 h-100">
+            <div class="card-header bg-white border-bottom fw-semibold py-3" style="color: #0F172A;">
+                Vaka &amp; Kaynak Tahsis Önerileri
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle mb-0 small">
+                        <thead class="table-clinic-head">
+                            <tr>
+                                <th>Hasta / Vaka</th>
+                                <th>Talep Edilen Kaynak</th>
+                                <th>Atanan Kaynak</th>
+                                <th>Minimax Skoru</th>
+                                <th>Durum / Not</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-semibold">Senaryo Vakaları</td>
+                                <td class="text-muted">Entegrasyon bekleniyor</td>
+                                <td class="text-muted">Entegrasyon bekleniyor</td>
+                                <td class="text-muted">-</td>
+                                <td class="text-muted"><code>modules/minimax.py</code> bekleniyor</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

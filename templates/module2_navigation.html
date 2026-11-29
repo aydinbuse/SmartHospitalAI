@@ -1,0 +1,156 @@
+{% extends "layout.html" %}
+
+{% block title %}Modül 2: Navigasyon{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    {% with module_badge="Modül 2 · İç Mekân Rota &amp; Arama Algoritmaları",
+        module_title="Hastane İçi Navigasyon &amp; Rota Karşılaştırması",
+        module_description="Kat/koridor grafında acil müdahale ve kaynak erişimi için BFS, DFS/IDS, UCS, Greedy ve A* arama sonuçları." %}
+    {% include "_module_common.html" %}
+{% endwith %}
+
+    <!-- Rota Parametreleri & Kat / Koridor Krokisi -->
+    <div class="col-lg-5">
+        <div class="card bg-white border shadow-sm rounded-3 h-100">
+            <div class="card-header bg-white border-bottom fw-semibold d-flex justify-content-between align-items-center py-3" style="color: #0F172A;">
+                <span>Kat / Koridor Krokisi &amp; Parametreler</span>
+                <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">modules/navigation.py Bekleniyor</span>
+            </div>
+            <div class="card-body p-4 small">
+                <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                        <label class="form-label fw-semibold text-dark">Başlangıç Düğümü</label>
+                        <input type="text" class="form-control form-control-sm" value="Triyaj Girişi (K1)" disabled />
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label fw-semibold text-dark">Hedef Birim</label>
+                        <input type="text" class="form-control form-control-sm" value="Ameliyathane / YBÜ (K2)" disabled />
+                    </div>
+                </div>
+
+                <!-- Temsili Kat / Koridor Krokisi -->
+                <div class="p-3 rounded-3 mb-3" style="background-color: #F8FAFC; border: 1px solid #CBD5E1;">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-semibold text-dark">Temsili Kat &amp; Koridor Krokisi</span>
+                        <span class="text-muted" style="font-size: 0.75rem;">Graf / Rota Önizleme</span>
+                    </div>
+                    <svg viewBox="0 0 420 185" class="w-100 d-block rounded-2 bg-white border" role="img" aria-label="Temsili hastane kat ve koridor krokisi">
+                        <!-- Koridor Hatları -->
+                        <line x1="65" y1="52" x2="205" y2="52" stroke="#94A3B8" stroke-width="4" stroke-dasharray="6 4" />
+                        <line x1="205" y1="52" x2="355" y2="52" stroke="#2563EB" stroke-width="4" />
+                        <line x1="65" y1="52" x2="205" y2="132" stroke="#CBD5E1" stroke-width="3" />
+                        <line x1="205" y1="132" x2="355" y2="52" stroke="#CBD5E1" stroke-width="3" />
+                        <line x1="205" y1="52" x2="205" y2="132" stroke="#CBD5E1" stroke-width="3" />
+                        <line x1="205" y1="132" x2="355" y2="132" stroke="#CBD5E1" stroke-width="3" />
+
+                        <!-- Düğüm 1: Triyaj -->
+                        <rect x="20" y="30" width="90" height="44" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2" />
+                        <text x="65" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">Triyaj (D1)</text>
+                        <text x="65" y="63" text-anchor="middle" font-size="9" fill="#475569">Başlangıç</text>
+
+                        <!-- Düğüm 2: Ana Koridor -->
+                        <rect x="160" y="30" width="90" height="44" rx="8" fill="#F8FAFC" stroke="#2563EB" stroke-width="2" />
+                        <text x="205" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Koridor A (D2)</text>
+                        <text x="205" y="63" text-anchor="middle" font-size="9" fill="#475569">Ara Düğüm</text>
+
+                        <!-- Düğüm 3: Yan Koridor / Asansör -->
+                        <rect x="160" y="110" width="90" height="44" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5" />
+                        <text x="205" y="129" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">Asansör (D3)</text>
+                        <text x="205" y="143" text-anchor="middle" font-size="9" fill="#64748B">Alternatif</text>
+
+                        <!-- Düğüm 4: Hedef Birim -->
+                        <rect x="305" y="30" width="95" height="44" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" />
+                        <text x="352" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">Ameliyathane</text>
+                        <text x="352" y="63" text-anchor="middle" font-size="9" fill="#1E40AF">Hedef Birim</text>
+
+                        <!-- Düğüm 5: Yoğun Bakım -->
+                        <rect x="305" y="110" width="95" height="44" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5" />
+                        <text x="352" y="129" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">Yoğun Bakım</text>
+                        <text x="352" y="143" text-anchor="middle" font-size="9" fill="#64748B">Birim</text>
+                    </svg>
+                </div>
+
+                <div class="text-muted">
+                    <code>modules/navigation.py</code> bağlandığında seçili senaryoya ve algoritmaya göre aktif güzergâh vurgulanacaktır.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sağ Sütun: Algoritma Karşılaştırması + Gerçek Kat Planı -->
+    <div class="col-lg-7">
+        <div class="d-flex flex-column gap-4 h-100">
+            <div class="card bg-white border shadow-sm rounded-3">
+                <div class="card-header bg-white border-bottom fw-semibold py-3" style="color: #0F172A;">
+                    Arama Algoritmaları Karşılaştırması
+                </div>
+                <div class="card-body p-4">
+                    <div class="table-responsive">
+                        <table class="table table-bordered align-middle mb-0 small">
+                            <thead class="table-clinic-head">
+                                <tr>
+                                    <th>Algoritma</th>
+                                    <th>Rota / Düğüm Sırası</th>
+                                    <th>Toplam Maliyet</th>
+                                    <th>Genişletilen Düğüm</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-semibold">BFS</td>
+                                    <td class="text-muted">Entegrasyon bekleniyor</td>
+                                    <td class="text-muted">-</td>
+                                    <td class="text-muted">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">DFS / IDS</td>
+                                    <td class="text-muted">Entegrasyon bekleniyor</td>
+                                    <td class="text-muted">-</td>
+                                    <td class="text-muted">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">UCS</td>
+                                    <td class="text-muted">Entegrasyon bekleniyor</td>
+                                    <td class="text-muted">-</td>
+                                    <td class="text-muted">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Greedy</td>
+                                    <td class="text-muted">Entegrasyon bekleniyor</td>
+                                    <td class="text-muted">-</td>
+                                    <td class="text-muted">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">A*</td>
+                                    <td class="text-muted">Entegrasyon bekleniyor</td>
+                                    <td class="text-muted">-</td>
+                                    <td class="text-muted">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-white border shadow-sm rounded-3 flex-grow-1">
+                <div class="card-header bg-white border-bottom fw-semibold d-flex justify-content-between align-items-center py-3" style="color: #0F172A;">
+                    <span>Gerçek Kat Planı Referansı</span>
+                    <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">Fiziksel Yerleşim</span>
+                </div>
+                <div class="card-body p-4 small">
+                    <div class="rounded-3 overflow-hidden border bg-light mb-2" style="max-height: 260px;">
+                        <img src="{{ url_for('static', filename='images/kat-plani.png') }}"
+                             alt="Hastane Kat Planı ve Koridor Yerleşimi"
+                             class="w-100 h-100 object-fit-contain d-block"
+                             style="max-height: 260px;" />
+                    </div>
+                    <div class="text-muted">
+                        Sol taraftaki düğüm şeması ile bu kat planı bir arada sunularak koridor, asansör ve birim konumları görsel olarak eşleştirilir.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
