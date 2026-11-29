@@ -82,3 +82,36 @@ RESOURCES = {
     "ameliyathane",
 }
 
+
+# Layer 1: observed symptoms -> basic facts.
+LAYER1_RULES = [
+    MedicalRule("R001", [("symptoms", "contains", "severe_bleeding")],
+                ("bleeding_sign", True), 20,
+                "Şiddetli kanama belirtisi kaydedildi."),
+    MedicalRule("R002", [("symptoms", "contains", "severe_breathing_difficulty")],
+                ("respiratory_sign", True), 20,
+                "Şiddetli solunum sıkıntısı belirtisi kaydedildi."),
+    MedicalRule("R003", [("symptoms", "contains", "cyanosis")],
+                ("respiratory_sign", True), 20,
+                "Siyanoz solunum açısından uyarı işareti olarak kaydedildi."),
+    MedicalRule("R004", [("symptoms", "contains", "unresponsive")],
+                ("neuro_sign", True), 20,
+                "Yanıtsız olma durumu nörolojik uyarı işareti olarak kaydedildi."),
+    MedicalRule("R005", [("symptoms", "contains", "active_seizure")],
+                ("neuro_sign", True), 20,
+                "Aktif nöbet nörolojik uyarı işareti olarak kaydedildi."),
+    MedicalRule("R006", [("symptoms", "contains", "facial_droop")],
+                ("stroke_sign", True), 20,
+                "Yüzde ani asimetri inme açısından uyarı işareti olarak kaydedildi."),
+    MedicalRule("R007", [("symptoms", "contains", "one_sided_weakness")],
+                ("stroke_sign", True), 20,
+                "Tek taraflı güçsüzlük inme açısından uyarı işareti olarak kaydedildi."),
+    MedicalRule("R008", [("symptoms", "contains", "speech_difficulty")],
+                ("stroke_sign", True), 20,
+                "Konuşma güçlüğü inme açısından uyarı işareti olarak kaydedildi."),
+    MedicalRule("R009", [("symptoms", "contains", "chest_pain")],
+                ("cardiac_sign", True), 20,
+                "Göğüs ağrısı kardiyak değerlendirme gerektiren bir belirti olarak kaydedildi."),
+]
+
+
