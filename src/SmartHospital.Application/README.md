@@ -8,4 +8,4 @@
 
 **Başlangıç görevi:** Rol 11 entegrasyon kodunu uygular. Rol 1 bağımlılık ve sözleşme sınırlarını belirler. Sıra tek taraflı kesinleştirilmez.
 
-`*.cs` dosyaları şu an **yalnızca planlama yorumları** içerir. Çalışan kod ve nihai C# imzaları öğrencilerce geliştirilecek. Ortak veri noktaları için [veri sözleşmelerine](../../docs/module-contracts.md), genel akış için [mimariye](../../docs/architecture.md) bakın.
+Tekrarlanabilir demo senaryolarının Python üzerinden çalıştırılması, modüllerin entegrasyonunun kontrol edilmesi ve algoritmaların karşılaştırılması Rol 11'in sorumluluğundadır. Ortak veri noktaları için [veri sözleşmelerine](../../docs/module-contracts.md), genel akış için [mimariye](../../docs/architecture.md) bakın.

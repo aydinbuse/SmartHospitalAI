@@ -8,4 +8,4 @@
 
 **Başlangıç görevi:** Üçgen/yamuk tercihini ve risk ölçeğini rol 9 belirler; tüketen modüllerle paylaşır.
 
-`*.cs` dosyaları şu an **yalnızca planlama yorumları** içerir. Çalışan kod ve nihai C# imzaları öğrencilerce geliştirilecek. Ortak veri noktaları için [veri sözleşmelerine](../../docs/module-contracts.md), genel akış için [mimariye](../../docs/architecture.md) bakın.
+Ortak veri noktaları için [veri sözleşmelerine](../../docs/module-contracts.md), genel akış için [mimariye](../../docs/architecture.md) bakın. Bulanık triyaj modülünün Python kodları ve testleri geliştirilmektedir. Üyelik fonksiyonları, Mamdani çıkarımı ve Centroid hesaplamaları Rol 9'un sorumluluğundadır.

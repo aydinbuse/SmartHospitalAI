@@ -8,4 +8,4 @@
 
 **Başlangıç görevi:** Rol 7 olgular/kurallar/çakışma; rol 8 ileri veya geri zincirleme ve explanation. Seçim rol 8’dedir.
 
-`*.cs` dosyaları şu an **yalnızca planlama yorumları** içerir. Çalışan kod ve nihai C# imzaları öğrencilerce geliştirilecek. Ortak veri noktaları için [veri sözleşmelerine](../../docs/module-contracts.md), genel akış için [mimariye](../../docs/architecture.md) bakın.
+Ortak veri noktaları için [veri sözleşmelerine](../../docs/module-contracts.md), genel akış için [mimariye](../../docs/architecture.md) bakın. Tıbbi IF-THEN bilgi tabanı, çıkarım motoru ve açıklama mekanizmasının Python uygulamaları Rol 7 ve Rol 8'in sorumluluğundadır.

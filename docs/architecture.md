@@ -34,6 +34,7 @@ Hastane içinde acil vaka/robot hareketini temsil eden bir **simülasyon** geli�
 **Bu şema veri bağımlılıklarını anlatan olası akıştır; katı çalıştırma sırası değildir.** Örneğin rota, kaynak seçimi sonrasında çalışabilir veya algoritma karşılaştırma amacıyla bağımsız koşturulabilir. Bu bağlama kararı rol 11 ve ilgili kişilerle netleşir.
 
 ## Veri nereden gelir, kime gider?
+
 | Kaynak | Çıktı | Alıcı | Sorumlu |
 |---|---|---|---|
 | Kullanıcı girdisi / sentetik hasta dosyası | Hasta gözlemleri | Inference, Fuzzy | 10 / 7–9 / 11 |
@@ -47,11 +48,11 @@ Hastane içinde acil vaka/robot hareketini temsil eden bir **simülasyon** geli�
 
 ## Bağımlılık sınırları (mimari öneri)
 - Core başka alan modülüne bağımlı değildir.
-- Agent, Search, Adversarial, Inference ve Fuzzy ortak türleri Core'dan kullanır; algoritmalar birbirinin iç koduna bağımlı olmayacak şekilde tasarlanır.
+- Agent, Search, Adversarial, Inference ve Fuzzy ortak Python veri yapılarını Core'dan kullanır; algoritmalar birbirinin iç koduna bağımlı olmayacak şekilde tasarlanır.
 - Application modülleri çağırır ve sonuçları birleştirir; Simulation tekrarlanabilir senaryoları koşturur.
 - UI sadece Application ile iletişim kurar; algoritma mantığı ekrana taşınmaz.
 
-Bu **katmanlama senin rolün kapsamında önerdiğin başlangıç mimarisidir**; ekip tarafından onaylanmayan C# sınıf imzaları dayatılmış değildir. UI teknoloji seçimi, ortak veri tipleri ve gerçek çağrı sırası açık kararlardır.
+Bu **katmanlama senin rolün kapsamında önerdiğin başlangıç mimarisidir**; ekip tarafından onaylanmayan Python veri modelleri veya fonksiyon imzaları dayatılmış değildir. UI teknoloji seçimi, ortak veri tipleri ve gerçek çağrı sırası açık kararlardır.
 
 ## Birleşim noktasında gerekli kontroller
 1. Hasta ve vaka kimlikleri modüllerde aynı olmalı.
