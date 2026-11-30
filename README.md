@@ -3,7 +3,7 @@
 **ISE 315 Yapay Zekaya Giriş | Hastane içi simülasyon**
 
 ## Bu repo ne durumda?
-Bu depo, ekip üyelerinin kendi modüllerinde çalışmasına başlayabilmesi için kurulmuş **proje organizasyonu ve teknik planlama iskeletidir**. Modül klasörleri, Python proje tanımları ve sorumluluk alanları vardır. **Çalışan algoritmalar, gerçek GUI, derlenebilir tam uygulama veya bitmiş rapor henüz yoktur.** `.cs` dosyaları yorum içeren planlama yer tutucularıdır.
+Bu depo, ekip üyelerinin kendi modüllerinde çalışmasına başlayabilmesi için kurulmuş **proje organizasyonu ve teknik planlama iskeletidir**. Modül klasörleri, Python proje tanımları ve sorumluluk alanları vardır. 
 
 ## İlk bakılacak dosyalar
 - [Sistem akışı / modüller arası bağlantılar](docs/architecture.md)
@@ -18,9 +18,3 @@ Bu depo, ekip üyelerinin kendi modüllerinde çalışmasına başlayabilmesi i�
 `src/SmartHospital.Core` ortak veri sözleşmeleri; `Agent` PEAS/harita; `Search` BFS, DFS **veya** IDS, UCS, Greedy ve A*; `Adversarial` kaynak paylaşımı Minimax/Alfa-Beta; `Inference` IF-THEN, zincirleme ve açıklama; `Fuzzy` Mamdani/Centroid; `Application` modüllerin çağrılması; `Simulation` senaryo/test yürütme. `UI` arayüz teknolojisi belirlenene kadar bir açıklama alanıdır.
 
 Her modülün kendi `README.md` dosyası hangi rolün nereden veri alıp ne üretmesinin beklendiğini söyler. **Algoritmanın iç yaklaşımı ve opsiyonel yöntemler ilgili rolün kararıdır.**
-
-## Henüz belirlenmeyen teknik konular
-
-- **Arayüz seçilmedi.** `src/SmartHospital.UI` altında henüz `.csproj` yoktur.
-- **Test çatısı seçilmedi.** `tests` altında test planları vardır, çalıştırılabilir test projesi yoktur.
-- Graf birimleri, ortak veri türlerinin imzaları, triyaj ölçeği, kaynak oyunu ve demo senaryoları ilgili rollerde netleşecek.

@@ -1,6 +1,6 @@
 # Test ve entegrasyon planı — Rol 11 koordinasyonunda
 
-Test framework (.NET test kütüphanesi) **henüz belirlenmedi**. Her test klasöründe beklenen davranışa ilişkin kontrol listesi bulunur; çalışır test projesi/`.csproj` henüz yoktur.
+Python test framework'ü henüz kesinleştirilmedi. Test klasörleri, ilgili modüllerin beklenen davranışlarını doğrulamak için ayrılmıştır. Testler geliştirildikçe bu bölüm güncellenecektir.
 
 | Test grubu | Modül sorumluları | Örnek kapsam |
 |---|---|---|
@@ -11,4 +11,4 @@ Test framework (.NET test kütüphanesi) **henüz belirlenmedi**. Her test klas�
 | `SmartHospital.Fuzzy.Tests` | 9 | Üyelik, Mamdani, Centroid |
 | `SmartHospital.Integration.Tests` | 11 ve ilgili roller | Veri uyumu, uçtan uca senaryo |
 
-Şimdilik testleri kâğıt üzerinde planlayabilirsiniz. Framework seçilince rol 11 ile gerçek projeleri açın. Örnekler için `data/examples` içindeki **sentetik** girdileri kullanabilirsiniz. Başarılı test yapılmadan belgelerde 'geçti' yazılmamalı.
+Şimdilik testleri kâğıt üzerinde planlayabilirsiniz. Test framework'ü belirlendiğinde Rol 11 koordinasyonunda Python testleri hazırlanacaktır. Örnekler için `data/examples` içindeki **sentetik** girdileri kullanabilirsiniz. Başarılı test yapılmadan belgelerde 'geçti' yazılmamalı.

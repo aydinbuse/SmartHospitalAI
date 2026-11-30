@@ -1,6 +1,6 @@
 # Ortak modül veri sözleşmeleri — görüşme taslağı, henüz karara bağlanmadı
 
-**Amaç:** Her arkadaşın algoritmayı bağımsız yazabilmesi, fakat modülleri birleştirirken veri kaybı olmaması. Aşağıdaki **anlamsal alanlar** asgarî ihtiyaçların önerisidir; C# property adları, türleri, metot imzaları veya JSON anahtarları henüz zorunlu değildir.
+**Amaç:** Her arkadaşın algoritmayı bağımsız yazabilmesi, fakat modülleri birleştirirken veri kaybı olmaması. Aşağıdaki **anlamsal alanlar** asgarî ihtiyaçların önerisidir; Python veri modelleri, alan adları, türleri, fonksiyon imzaları veya JSON anahtarları henüz zorunlu değildir.
 
 | Veri grubu | Kaynak | Kullanıcı | Asgari konuşulacak bilgiler | Kararı verecekler |
 |---|---|---|---|---|
