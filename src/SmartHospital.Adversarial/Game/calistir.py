@@ -5,7 +5,7 @@ from en_iyi_hamle import en_iyi_hamle_bul
 # örnek hastalar (Rol 9'un to_game_dict çıktısı ile aynı formatta)
 hastalar = [
     {"patient_id": "P1", "urgency_score": 92.5, "case_type": "acil", "required_resource": "Ameliyathane"},
-    {"patient_id": "P2", "urgency_score": 40.0, "case_type": "planli", "required_resource": "Yoğun bakım yatağı"},
+    {"patient_id": "P2", "urgency_score": 40.0, "case_type": "planlı", "required_resource": "Yoğun bakım yatağı"},
     {"patient_id": "P3", "urgency_score": 65.3, "case_type": "acil", "required_resource": "Acil cerrahi ekibi"},
 ]
 
