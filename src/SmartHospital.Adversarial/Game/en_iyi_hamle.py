@@ -3,6 +3,10 @@ from hamleler import cocuklari_uret
 from game_result import GameResult
 
 def en_iyi_hamle_bul(durum, derinlik):
+    # kaynak yoksa karar verilemez, boş sonuç döndür
+    if len(durum.kalan_kaynaklar) == 0:
+        return GameResult(None, 0, derinlik, 1)
+
     # kökü de saydığımız için sayaç 1'den başlar
     minimax.ziyaret_sayisi = 1
 
