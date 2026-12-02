@@ -9,7 +9,6 @@ Bu depo, ekip üyelerinin kendi modüllerinde çalışmasına başlayabilmesi i�
 - [Sistem akışı / modüller arası bağlantılar](docs/architecture.md)
 - [Modül giriş ve çıkışları (taslak, bağlayıcı değil)](docs/module-contracts.md)
 - [11 kişilik rol ve klasör sorumlulukları](docs/role-ownership.md)
-- [Netleştirilmesi gereken ortak kararlar](docs/decision-log.md)
 - [Hocanın kriterleri](docs/requirements-checklist.md)
 - [Sentetik veri örnekleri](data/README.md)
 - [Test planı](tests/README.md)
