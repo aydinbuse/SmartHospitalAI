@@ -46,6 +46,7 @@ def test_ajan_turu_dogrulama_ve_bosluk_temizligi() -> None:
 
         sonuc = algo(graf, "acil", "ameliyat1", ajan_turu="  robot ")
         assert sonuc.bulundu is True
+        assert sonuc.ajan_turu == "robot"
         assert "merdiven0" not in sonuc.rota
         assert "merdiven1" not in sonuc.rota
 
