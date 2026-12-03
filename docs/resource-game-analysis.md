@@ -2,9 +2,20 @@
 
 ## Oyuncular, sıfır toplamlı fayda
 
+Oyunda iki taraf var: MAX (acil vakalar) ve MIN (planlı operasyonlar). İki taraf aynı kaynakları paylaşmaya çalışır.
+Bu oyun sıfır toplamlıdır, yani bir tarafın kazandığı diğer tarafın kaybıdır. 
+Her durumun değeri şöyle bulunur: MAX'in puanı eksi MIN'in puanı. Sonuç pozitifse acil taraf önde, negatifse planlı taraf öndedir.
+
 ## Hamleler ve kaynak kısıtları
 
+Her hamlede sırası gelen taraf, masada kalan kaynaklardan birini seçer. Seçilen kaynak listeden çıkar.
+O tarafın puanı, kaynağın değeri (hastanın aciliyet puanı) kadar artar. Sonra sıra diğer tarafa geçer.
+Her kaynak sadece bir kez alınabilir. Kaynak kalmayınca oyun biter.
+
 ## Derinlik ve statik değerlendirme
+
+Arama bir derinlik sınırıyla yapılır. Yani program en fazla belirli sayıda hamle ileriyi düşünür. Derinlik bitince veya kaynak kalmayınca, Minimax statik değerlendirme fonksiyonunu çağırır.
+Bu fonksiyon durumun değerini hemen hesaplar: MAX'in puanı eksi MIN'in puanı. Örnek: kaynak değerleri 5, 8 ve 3 iken derinlik 1'de sonuç 8 (4 düğüm), derinlik 2'de 3 (10 düğüm), derinlik 3'te 6 (16 düğüm) olur. Derinlik azaldıkça daha az düğüm gezilir, ama oyunun sonu görülmediği için sonuç değişebilir.
 
 ## Aynı ağaçta Minimax/Alfa-Beta karşılaştırması
 
