@@ -7,7 +7,7 @@
 | 3 | BFS, DFS **veya** IDS, UCS | `Search/Uninformed/` |
 | 4 | Greedy, A*, uygun sezgisel, OPEN/CLOSED | `Search/Informed/`, `Search/Heuristics/`, `Search/Tracking/` |
 | 5 | Kaynak oyunu ve Minimax | `Adversarial/Game/`, src/SmartHospital.Adversarial/Game/, src/SmartHospital.Adversarial/Algorithms/|
-| 6 | Alfa-Beta, statik değerlendirme, budama tasarrufu | src/SmartHospital.Adversarial/Algorithms/, src/SmartHospital.Adversarial/Evaluation/, src/SmartHospital.Adversarial/Metrics/
+| 6 | Alfa-Beta, statik değerlendirme, budama tasarrufu | `src/SmartHospital.Adversarial/Evaluation/degerlendirme.py`, `alfa_beta.py`, `budama_analiz.py`, `senaryo_ve_gui.py`, `docs/resource-game-analysis.md` |
 | 7 | Tıbbi olgular, IF-THEN kuralları, çatışma | `Inference/KnowledgeBase/`, `Rules/`, `ConflictResolution/` |
 | 8 | İleri **veya** geri zincirleme, gerekçe | `Inference/Engine/`, `Explanation/` |
 | 9 | Bulanık triyaj, Mamdani, Centroid | `Fuzzy/` |
