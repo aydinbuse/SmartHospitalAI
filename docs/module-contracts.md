@@ -30,4 +30,4 @@
 | Graf | Bekliyor | Bekliyor | Bekliyor | Bekliyor | — |
 | Rota | Bekliyor | Bekliyor | Bekliyor | Bekliyor | — |
 | Triyaj | Bekliyor | Bekliyor | Bekliyor | Bekliyor | — |
-| Kaynak | Bekliyor | Bekliyor | Bekliyor | Bekliyor | — |
+| Kaynak | `Kaynak(isim: str, deger: int)`, `Durum(kalan_kaynaklar, sira, max_puan, min_puan)`, `GameResult` ve `gui_icin_karar_analizi()` `dict` çıktısı (`onerilen_kaynak`, `optimal_fayda_puani`, `budanan_dugum_sayisi`, `arama_tasarrufu_yuzde`, `alfa_kesme_sayisi`, `beta_kesme_sayisi`) | Puan (birimsiz ağırlık), düğüm sayısı (adet), tasarruf (%), süre (ms) | Üreten: Roller 5–6 / Alıcı: Roller 10–11 | Roller 5, 6, 10 | 04.12.2026 |
