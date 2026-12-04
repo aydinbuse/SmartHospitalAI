@@ -1,3 +1,11 @@
+import os
+import sys
+
+# Evaluation klasöründeki degerlendirme.py dosyasına erişebilmek için
+evaluation_klasoru = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Evaluation"))
+if evaluation_klasoru not in sys.path:
+    sys.path.append(evaluation_klasoru)
+
 from degerlendirme import degerlendir
 from hamleler import cocuklari_uret
 
