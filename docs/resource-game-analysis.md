@@ -3,8 +3,8 @@
 ## Oyuncular, sıfır toplamlı fayda
 
 Oyunda iki taraf var: MAX (acil vakalar) ve MIN (planlı operasyonlar). İki taraf aynı kaynakları paylaşmaya çalışır.
-Bu oyun sıfır toplamlıdır, yani bir tarafın kazandığı diğer tarafın kaybıdır. 
-Her durumun değeri şöyle bulunur: MAX'in puanı eksi MIN'in puanı. Sonuç pozitifse acil taraf önde, negatifse planlı taraf öndedir.
+Bu oyun sıfır toplamlıdır, yani bir tarafın kazandığı diğer tarafın kaybıdır.
+Oyun bittiğinde durumun değeri MAX'in puanı eksi MIN'in puanıdır. Sonuç pozitifse acil taraf önde, negatifse planlı taraf öndedir.
 
 ## Hamleler ve kaynak kısıtları
 
@@ -14,8 +14,7 @@ Her kaynak sadece bir kez alınabilir. Kaynak kalmayınca oyun biter.
 
 ## Derinlik ve statik değerlendirme
 
-Arama bir derinlik sınırıyla yapılır. Yani program en fazla belirli sayıda hamle ileriyi düşünür. Derinlik bitince veya kaynak kalmayınca, Minimax statik değerlendirme fonksiyonunu çağırır.
-Bu fonksiyon durumun değerini hemen hesaplar: MAX'in puanı eksi MIN'in puanı. Örnek: kaynak değerleri 5, 8 ve 3 iken derinlik 1'de sonuç 8 (4 düğüm), derinlik 2'de 3 (10 düğüm), derinlik 3'te 6 (16 düğüm) olur. Derinlik azaldıkça daha az düğüm gezilir, ama oyunun sonu görülmediği için sonuç değişebilir.
+Arama bir derinlik sınırıyla yapılır. Yani program en fazla belirli sayıda hamle ileriyi düşünür. Derinlik bitince veya kaynak kalmayınca Minimax statik değerlendirme fonksiyonunu çağırır. Kaynak kalmadıysa oyun bitmiştir ve değer MAX'in puanı eksi MIN'in puanıdır. Derinlik bittiği halde kaynak kaldıysa, fonksiyon (Rol 6 tarafından geliştirildi) sırası gelen tarafa kalan kaynaklardan bir pay ekler: en büyük kaynağın yarısı ile kalan kaynakların ortalamasının dörtte biri. Örnek: kaynak değerleri 5, 8 ve 3 iken derinlik 1'de sonuç 4.5 (4 düğüm), derinlik 2'de 5.25 (10 düğüm), derinlik 3'te 6 (16 düğüm) olur. Derinlik arttıkça sonuç oyunun gerçek değerine (6) yaklaşır, ama daha çok düğüm gezilir.
 
 ## Aynı ağaçta Minimax/Alfa-Beta karşılaştırması
 
