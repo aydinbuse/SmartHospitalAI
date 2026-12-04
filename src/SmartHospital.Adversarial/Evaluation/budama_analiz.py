@@ -14,7 +14,7 @@ if game_klasoru not in sys.path:
 from kaynak import Kaynak
 from durum import Durum
 from en_iyi_hamle import en_iyi_hamle_bul
-from alpha_beta import alpha_beta_en_iyi_hamle
+from alfa_beta import alpha_beta_en_iyi_hamle
 
 
 def karsilastir(durum, derinlik):
