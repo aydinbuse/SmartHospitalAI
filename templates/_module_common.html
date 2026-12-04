@@ -27,7 +27,7 @@
                         <tr>
                             <th>Hasta ID</th>
                             <th>Vaka Tipi</th>
-                            <th>İstenen Kaynak</th>
+                            <th>İstenen Kaynak / Birim</th>
                             <th>Ateş (°C)</th>
                             <th>Nabız</th>
                             <th>Ağrı</th>
@@ -39,14 +39,14 @@
                     <tbody>
                         {% for p in active_scenario.patients %}
                         <tr>
-                            <td class="fw-semibold">{{ p.patient_id }}</td>
-                            <td>{{ p.case_type }}</td>
-                            <td>{{ p.required_resource }}</td>
-                            <td>{{ p.temperature }}</td>
-                            <td>{{ p.pulse }}</td>
-                            <td>{{ p.pain }}</td>
-                            <td>{{ p.systolic_bp }}</td>
-                            <td class="fw-semibold">{{ p.urgency_score }}</td>
+                            <td class="fw-semibold text-nowrap">{{ p.patient_id }}</td>
+                            <td class="text-break">{{ p.case_type }}</td>
+                            <td class="text-break">{{ p.required_resource }}</td>
+                            <td class="text-nowrap">{{ p.temperature if p.temperature is not none else "-" }}</td>
+                            <td class="text-nowrap">{{ p.pulse if p.pulse is not none else "-" }}</td>
+                            <td class="text-nowrap">{{ p.pain if p.pain is not none else "-" }}</td>
+                            <td class="text-nowrap">{{ p.systolic_bp if p.systolic_bp is not none else "-" }}</td>
+                            <td class="fw-semibold text-nowrap">{{ p.urgency_score if p.urgency_score is not none else "-" }}</td>
                             <td class="text-break">{{ p.symptoms | join(", ") if p.symptoms else "-" }}</td>
                         </tr>
                         {% endfor %}

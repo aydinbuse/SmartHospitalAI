@@ -113,6 +113,5 @@ SCENARIOS = {
     },
 }
 
-
 def get_scenario(scenario_id: int) -> dict:
     return SCENARIOS.get(scenario_id, SCENARIOS[1])

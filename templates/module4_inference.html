@@ -4,11 +4,12 @@
 
 {% block content %}
 <div class="row g-4">
-    {% with module_badge="Modül 4 · Mantıksal Çıkarım &amp; Kural Motoru",
-        module_title="Klinik Kural Çıkarımı &amp; Zincirleme Analizi",
-        module_description="Hasta belirtileri ve vital bulgular üzerinden ileri (Forward) ve geri (Backward) zincirleme ile tanı/müdahale çıkarımı." %}
-    {% include "_module_common.html" %}
-{% endwith %}
+    {% with module_badge="Modül 4 · Mantıksal Çıkarım & Kural Motoru",
+        module_title="Klinik Kural Çıkarımı & Zincirleme Analizi",
+        module_description="Hasta belirtileri ve vital bulgular üzerinden ileri (Forward) ve geri (Backward) zincirleme ile tanı ve birim/müdahale çıkarımı." %}
+        {% include "_module_common.html" %}
+    {% endwith %}
+
     <!-- Çıkarım Yöntemi & Bilgi Tabanı Özeti -->
     <div class="col-lg-5">
         <div class="card bg-white border shadow-sm rounded-3 h-100">
@@ -20,7 +21,7 @@
                 <div class="p-3 rounded-3 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
                     <div class="fw-semibold text-dark mb-1">Entegrasyon Noktası</div>
                     <div class="text-muted">
-                        <code>modules/inference.py</code> bağlandığında gerçekler (facts), tetiklenen kural sırası ve hedef hipotez doğrulaması buraya aktarılacaktır.
+                        <code>modules/inference.py</code> bağlandığında gerçekler (facts), tetiklenen kural sırası, hedef birim/aksiyon önerisi ve hipotez doğrulaması buraya aktarılacaktır.
                     </div>
                 </div>
 
@@ -34,7 +35,7 @@
                         <span class="fw-semibold text-dark">Entegrasyon bekleniyor</span>
                     </li>
                     <li class="list-group-item px-0 d-flex justify-content-between">
-                        <span class="text-muted">Çıkarılan Sonuç / Ön Tanı</span>
+                        <span class="text-muted">Çıkarılan Sonuç / Hedef Birim</span>
                         <span class="fw-semibold text-dark">Entegrasyon bekleniyor</span>
                     </li>
                 </ul>
@@ -64,19 +65,19 @@
                                 <td class="fw-semibold">K1</td>
                                 <td class="text-muted">Entegrasyon bekleniyor</td>
                                 <td class="text-muted">Entegrasyon bekleniyor</td>
-                                <td class="text-muted">-</td>
+                                <td class="text-muted">Bekleniyor</td>
                             </tr>
                             <tr>
                                 <td class="fw-semibold">K2</td>
                                 <td class="text-muted">Entegrasyon bekleniyor</td>
                                 <td class="text-muted">Entegrasyon bekleniyor</td>
-                                <td class="text-muted">-</td>
+                                <td class="text-muted">Bekleniyor</td>
                             </tr>
                             <tr>
                                 <td class="fw-semibold">K3</td>
                                 <td class="text-muted">Entegrasyon bekleniyor</td>
                                 <td class="text-muted">Entegrasyon bekleniyor</td>
-                                <td class="text-muted">-</td>
+                                <td class="text-muted">Bekleniyor</td>
                             </tr>
                         </tbody>
                     </table>

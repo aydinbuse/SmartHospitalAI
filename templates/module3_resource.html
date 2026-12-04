@@ -4,11 +4,11 @@
 
 {% block content %}
 <div class="row g-4">
-    {% with module_badge="Modül 3 · Kaynak Tahsisi &amp; Çekişmeli Karar (Minimax)",
-        module_title="Kritik Kaynak Tahsisi &amp; Minimax Karar Analizi",
-        module_description="Sınırlı hastane kaynaklarının (ameliyathane, YBÜ, acil cerrahi ekibi) rekabetçi ve değişen vaka yükü altında en uygun dağılımı." %}
-    {% include "_module_common.html" %}
-{% endwith %}
+    {% with module_badge="Modül 3 · Kaynak Tahsisi & Çekişmeli Karar (Minimax)",
+        module_title="Kritik Kaynak Tahsisi & Minimax Karar Analizi",
+        module_description="Sınırlı hastane kaynaklarının (Ameliyathane 1, Yoğun Bakım Ünitesi, Müdahale Odası 1) rekabetçi ve değişen vaka yükü altında en uygun dağılımı." %}
+        {% include "_module_common.html" %}
+    {% endwith %}
 
     <!-- Kaynak Durumu & Minimax Parametreleri -->
     <div class="col-lg-5">

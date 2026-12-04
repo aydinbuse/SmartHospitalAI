@@ -4,9 +4,9 @@
 
 {% block content %}
 <div class="row g-4">
-    {% with module_badge="Modül 5 · Bulanık Mantık &amp; Triyaj Skorlama",
-            module_title="Bulanık Triyaj &amp; Aciliyet Değerlendirmesi",
-            module_description="Üyelik fonksiyonları ve bulanık kural tabanı ile hasta aciliyet seviyesinin sürekli/kategorik hesaplanması." %}
+    {% with module_badge="Modül 5 · Bulanık Mantık & Triyaj Skorlama",
+            module_title="Bulanık Triyaj & Aciliyet Değerlendirmesi",
+            module_description="Üyelik fonksiyonları ve bulanık kural tabanı ile hasta aciliyet seviyesinin ve yönlendirme önceliğinin hesaplanması." %}
         {% include "_module_common.html" %}
     {% endwith %}
 
@@ -21,7 +21,7 @@
                 <div class="p-3 rounded-3 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
                     <div class="fw-semibold text-dark mb-1">Entegrasyon Noktası</div>
                     <div class="text-muted">
-                        <code>modules/fuzzy.py</code> bağlandığında ateş, nabız, ağrı ve sistolik KB üyelik dereceleri ile durulaştırılmış triyaj skoru buraya gelir.
+                        <code>modules/fuzzy.py</code> bağlandığında ateş, nabız, ağrı ve sistolik KB üyelik dereceleri, durulaştırılmış triyaj skoru ve hedef birim/öncelik bilgisi buraya gelir.
                     </div>
                 </div>
 
@@ -35,7 +35,7 @@
                         <span class="fw-semibold text-dark">Entegrasyon bekleniyor</span>
                     </li>
                     <li class="list-group-item px-0 d-flex justify-content-between">
-                        <span class="text-muted">Triyaj Sınıfı</span>
+                        <span class="text-muted">Triyaj Sınıfı / Hedef Birim</span>
                         <span class="fw-semibold text-dark">Entegrasyon bekleniyor</span>
                     </li>
                 </ul>
@@ -54,17 +54,17 @@
                     <table class="table table-bordered align-middle mb-0 small">
                         <thead class="table-clinic-head">
                             <tr>
-                                <th>Hasta ID</th>
+                                <th>Hasta / Vaka</th>
                                 <th>Bulanık Skor</th>
                                 <th>Triyaj Önceliği</th>
-                                <th>Aktif Kurallar</th>
+                                <th>Hedef Birim / Aktif Kurallar</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="fw-semibold">-</td>
+                                <td class="fw-semibold">Senaryo Vakaları</td>
                                 <td class="text-muted">Entegrasyon bekleniyor</td>
-                                <td class="text-muted">-</td>
+                                <td class="text-muted">Entegrasyon bekleniyor</td>
                                 <td class="text-muted"><code>modules/fuzzy.py</code> bekleniyor</td>
                             </tr>
                         </tbody>

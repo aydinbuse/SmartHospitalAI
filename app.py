@@ -2,6 +2,8 @@ import os
 
 from flask import Flask, render_template, request
 from data.scenarios import CHART_LABELS, CRITICAL_THRESHOLD, SCENARIOS, get_scenario
+from modules.peas import get_peas_context
+from modules.navigation import get_navigation_context
 
 app = Flask(__name__)
 
@@ -35,12 +37,16 @@ def index():
 
 @app.route("/module1-peas")
 def module1_peas():
-    return render_template("module1_peas.html")
+    scenario = get_scenario(get_active_scenario_id())
+    peas_data = get_peas_context(scenario)
+    return render_template("module1_peas.html", **peas_data)
 
 
 @app.route("/module2-navigation")
 def module2_navigation():
-    return render_template("module2_navigation.html")
+    scenario = get_scenario(get_active_scenario_id())
+    nav_data = get_navigation_context(scenario)
+    return render_template("module2_navigation.html", **nav_data)
 
 
 @app.route("/module3-resource")
