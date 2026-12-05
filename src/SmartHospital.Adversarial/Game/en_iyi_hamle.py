@@ -11,7 +11,7 @@ def en_iyi_hamle_bul(durum, derinlik):
     minimax.ziyaret_sayisi = 1
 
     cocuklar = cocuklari_uret(durum)
-    en_iyi_deger = -1000
+    en_iyi_deger = float("-inf")
     en_iyi_kaynak = None
 
     # cocuklar listesi kalan_kaynaklar ile aynı sırada

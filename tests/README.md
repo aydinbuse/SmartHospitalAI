@@ -1,6 +1,21 @@
 # Test ve entegrasyon planı — Rol 11 koordinasyonunda
 
-Python test framework'ü henüz kesinleştirilmedi. Test klasörleri, ilgili modüllerin beklenen davranışlarını doğrulamak için ayrılmıştır. Testler geliştirildikçe bu bölüm güncellenecektir.
+## Test framework'ü: `unittest`
+
+Projede Python'un standart kütüphanesindeki **`unittest`** kullanılacaktır.
+
+**Neden?**
+- Ek kurulum gerektirmez, Python ile birlikte gelir.
+- Mevcut Fuzzy ve Search testleri zaten `unittest` ile yazılmıştır.
+
+**Kurallar:**
+- Test dosyaları `tests/` klasöründe olmalı.
+- Dosya adları `test_` ile başlamalı (örnek: `test_a_star.py`).
+- Test sınıfları `unittest.TestCase` sınıfından türetilmeli.
+
+**Çalıştırma komutu:** Klasör/import yapısı kararından sonra buraya eklenecek.
+
+## Test grupları
 
 | Test grubu | Modül sorumluları | Örnek kapsam |
 |---|---|---|
@@ -11,4 +26,4 @@ Python test framework'ü henüz kesinleştirilmedi. Test klasörleri, ilgili mod
 | `SmartHospital.Fuzzy.Tests` | 9 | Üyelik, Mamdani, Centroid |
 | `SmartHospital.Integration.Tests` | 11 ve ilgili roller | Veri uyumu, uçtan uca senaryo |
 
-Şimdilik testleri kâğıt üzerinde planlayabilirsiniz. Test framework'ü belirlendiğinde Rol 11 koordinasyonunda Python testleri hazırlanacaktır. Örnekler için `data/examples` içindeki **sentetik** girdileri kullanabilirsiniz. Başarılı test yapılmadan belgelerde 'geçti' yazılmamalı.
+Örnekler için `data/examples` içindeki **sentetik** girdileri kullanabilirsiniz. Başarılı test yapılmadan belgelerde 'geçti' yazılmamalı.

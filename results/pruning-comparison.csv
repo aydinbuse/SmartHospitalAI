@@ -1,0 +1,9 @@
+resources,depth,minimax_nodes,alphabeta_nodes,saving_percent,same_value
+4,2,17,11,35.29,True
+4,4,65,31,52.31,True
+5,3,86,34,60.47,True
+5,5,326,320,1.84,True
+6,4,517,215,58.41,True
+6,6,1957,381,80.53,True
+7,5,3620,935,74.17,True
+8,6,28961,4950,82.91,True

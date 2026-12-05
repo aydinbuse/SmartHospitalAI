@@ -1,10 +1,18 @@
+import os
+import sys
 import unittest
 
-from membership.fuzzy_set import FuzzySet
-from membership.triage_variables import TriageVariables
-from rules.fuzzy_rule_base import FuzzyRuleBase
-from defuzzification.centroid_defuzzifier import CentroidDefuzzifier
-from engine.fuzzy_triage_engine import FuzzyTriageEngine
+FUZZY_DIR = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "..", "..", "src", "SmartHospital.Fuzzy")
+)
+if FUZZY_DIR not in sys.path:
+    sys.path.insert(0, FUZZY_DIR)
+
+from Membership.fuzzy_set import FuzzySet
+from Membership.triage_variables import TriageVariables
+from Rules.fuzzy_rule_base import FuzzyRuleBase
+from Defuzzification.centroid_defuzzifier import CentroidDefuzzifier
+from Engine.fuzzy_triage_engine import FuzzyTriageEngine
 
 
 class TestMembershipFunctions(unittest.TestCase):
