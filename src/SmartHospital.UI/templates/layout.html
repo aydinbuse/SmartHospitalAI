@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Akıllı Hastane AI{% endblock %} - Akıllı Hastane AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}" />
+    {% block styles %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100" style="background-color: #F4F7FB; color: #0F172A;">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-1" style="border-bottom: 2px solid #2563EB;">
+            <div class="container">
+                <a class="navbar-brand fw-bold me-3 py-2 d-flex align-items-center gap-2"
+                   style="color: #0F172A;"
+                   href="{{ url_for('index', scenarioId=active_scenario_id) }}">
+                    <img src="{{ url_for('static', filename='images/AkilliHastane.png') }}"
+                        alt="Akıllı Hastane AI"
+                        width="30"
+                        height="30"
+                        class="object-fit-contain" />
+                    <span>Akıllı Hastane AI</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Menüyü Aç">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center gap-1 fw-medium rounded px-2 {% if request.endpoint == 'index' %}active{% else %}text-secondary{% endif %}"
+                               href="{{ url_for('index', scenarioId=active_scenario_id) }}"
+                               title="Genel Bakış"
+                               aria-label="Genel Bakış">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                    <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z"/>
+                                    <path d="m8 3.293 6 6V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V9.293z"/>
+                                </svg>
+                                <span class="d-lg-none">Genel Bakış</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module1_peas' %}active{% else %}text-secondary{% endif %}"
+                               href="{{ url_for('module1_peas', scenarioId=active_scenario_id) }}">Ajan &amp; PEAS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module2_navigation' %}active{% else %}text-secondary{% endif %}"
+                               href="{{ url_for('module2_navigation', scenarioId=active_scenario_id) }}">Navigasyon</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module3_resource' %}active{% else %}text-secondary{% endif %}"
+                               href="{{ url_for('module3_resource', scenarioId=active_scenario_id) }}">Kaynak / Minimax</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module4_inference' %}active{% else %}text-secondary{% endif %}"
+                               href="{{ url_for('module4_inference', scenarioId=active_scenario_id) }}">Kural Çıkarımı</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module5_fuzzy' %}active{% else %}text-secondary{% endif %}"
+                               href="{{ url_for('module5_fuzzy', scenarioId=active_scenario_id) }}">Bulanık Triyaj</a>
+                        </li>
+                    </ul>
+                    <span class="badge px-3 py-2 text-white rounded-2" style="background-color: #1D4ED8;">
+                        Aktif Senaryo: #{{ active_scenario_id }}
+                    </span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="border-bottom py-2 bg-white text-secondary small">
+            <div class="container">
+                <strong>Bağlam:</strong> Hastane İçi Senaryo &nbsp;|&nbsp;
+                <strong>Senaryo ID:</strong> #{{ active_scenario_id }} &nbsp;|&nbsp;
+                <strong>Durum:</strong> Arayüz Hazır (Modül 1 & Modül 2 Bağlı · Diğer Modüller Entegrasyon Bekliyor)
+            </div>
+        </div>
+    </header>
+
+    <div class="container my-4 flex-grow-1">
+        <main role="main">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <footer class="border-top bg-white text-muted py-3 mt-auto footer">
+        <div class="container-fluid px-4 small d-flex flex-wrap justify-content-between gap-2">
+            <span class="fw-semibold text-dark">Akıllı Hastane AI <span class="fw-normal text-muted">— Otonom Acil Müdahale Sistemi (GUI)</span></span>
+            <span>Senaryo Bağlamı: #{{ active_scenario_id }}</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
