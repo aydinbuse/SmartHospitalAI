@@ -19,13 +19,13 @@ SCENARIOS = {
             {
                 "patient_id": "H-101",
                 "case_type": "acil",
-                "required_resource": "acil cerrahi ekibi",
+                "required_resource": "acil müdahale",
                 "temperature": 38.9,
                 "pulse": 124,
                 "pain": 9,
                 "systolic_bp": 88,
                 "urgency_score": 88,
-                "symptoms": ["şiddetli ağrı", "taşikardi", "ateş"],
+                "symptoms": ["chest_pain"],
             },
             {
                 "patient_id": "H-102",
@@ -36,7 +36,7 @@ SCENARIOS = {
                 "pain": 3,
                 "systolic_bp": 122,
                 "urgency_score": 34,
-                "symptoms": ["hafif rahatsızlık"],
+                "symptoms": [],
             },
         ],
     },
@@ -56,7 +56,7 @@ SCENARIOS = {
                 "pain": 8,
                 "systolic_bp": 82,
                 "urgency_score": 92,
-                "symptoms": ["hipotansiyon", "yüksek ateş", "solunum sıkıntısı"],
+                "symptoms": ["severe_breathing_difficulty"],
             },
             {
                 "patient_id": "H-202",
@@ -67,7 +67,7 @@ SCENARIOS = {
                 "pain": 4,
                 "systolic_bp": 126,
                 "urgency_score": 46,
-                "symptoms": ["operasyon sonrası takip"],
+                "symptoms": [],
             },
         ],
     },
@@ -81,13 +81,13 @@ SCENARIOS = {
             {
                 "patient_id": "H-301",
                 "case_type": "acil",
-                "required_resource": "acil cerrahi ekibi",
+                "required_resource": "acil müdahale",
                 "temperature": 37.6,
                 "pulse": 114,
                 "pain": 8,
                 "systolic_bp": 96,
                 "urgency_score": 79,
-                "symptoms": ["akut ağrı", "hızlı nakil ihtiyacı"],
+                "symptoms": ["severe_bleeding"],
             }
         ],
     },
@@ -107,11 +107,12 @@ SCENARIOS = {
                 "pain": 9,
                 "systolic_bp": 90,
                 "urgency_score": 85,
-                "symptoms": ["şiddetli ağrı", "taşikardi"],
+                "symptoms": ["chest_pain", "severe_breathing_difficulty"],
             }
         ],
     },
 }
+
 
 def get_scenario(scenario_id: int) -> dict:
     return SCENARIOS.get(scenario_id, SCENARIOS[1])
