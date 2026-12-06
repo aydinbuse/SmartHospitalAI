@@ -1,6 +1,7 @@
-import minimax
-from hamleler import cocuklari_uret
-from game_result import GameResult
+from smarthospital.adversarial.game import minimax
+from smarthospital.adversarial.game.hamleler import cocuklari_uret
+from smarthospital.adversarial.game.game_result import GameResult
+
 
 def en_iyi_hamle_bul(durum, derinlik):
     # kaynak yoksa karar verilemez, boş sonuç döndür

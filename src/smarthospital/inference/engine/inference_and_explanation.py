@@ -8,11 +8,11 @@ from pathlib import Path
 import sys
 from typing import Any
 
-_PARENT_DIR = str(Path(__file__).resolve().parent.parent)
-if _PARENT_DIR not in sys.path:
-    sys.path.insert(0, _PARENT_DIR)
+_SRC_DIR = str(Path(__file__).resolve().parents[3])
+if _SRC_DIR not in sys.path:
+    sys.path.insert(0, _SRC_DIR)
 
-from medical_knowledge_base import (
+from smarthospital.inference.medical_knowledge_base import (
     INTERMEDIATE_FIELDS,
     MEDICAL_RULES,
     MedicalRule,
@@ -49,10 +49,10 @@ class InferenceResult:
 class InferenceEngine:
     """
     Role 8 Çıkarım Motoru:
-    - İleri Zincirleme (Forward Chaining)
-    - Geri Zincirleme (Backward Chaining)
-    - Çakışma Çözümü (Conflict Resolution via Role 7 priority/specificity policy)
-    - Açıklama Modülü (Explanation Module)
+- İleri Zincirleme (Forward Chaining)
+- Geri Zincirleme (Backward Chaining)
+- Çakışma Çözümü (Conflict Resolution via Role 7 priority/specificity policy)
+- Açıklama Modülü (Explanation Module)
     """
 
     def __init__(self, rules: list[MedicalRule] | None = None) -> None:

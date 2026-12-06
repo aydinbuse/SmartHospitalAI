@@ -1,4 +1,5 @@
-from kaynak import Kaynak
+from smarthospital.adversarial.game.kaynak import Kaynak
+
 
 def hastalardan_kaynak_uret(hasta_listesi):
     kaynaklar = []
