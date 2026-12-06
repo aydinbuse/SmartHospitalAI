@@ -89,7 +89,7 @@ def tum_senaryolari_test_et():
                 f"| Minimax Düğüm: {gui_cikti['minimax_dugum_sayisi']} "
                 f"| Alpha-Beta Düğüm: {gui_cikti['alpha_beta_dugum_sayisi']} "
                 f"| Tasarruf: %{gui_cikti['arama_tasarrufu_yuzde']} "
-                f"(Alfa: {gui_cikti['alfa_kesme_sayisi']}, Beta: {gui_cikti['beta_kesmesi']})"
+                f"(Alfa: {gui_cikti['alfa_kesme_sayisi']}, Beta: {gui_cikti['beta_kesme_sayisi']})"
             )
         print()
 
