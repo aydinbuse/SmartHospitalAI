@@ -1,6 +1,6 @@
-from Membership.triage_variables import TriageVariables
-from Rules.fuzzy_rule_base import FuzzyRuleBase
-from Engine.fuzzifier import Fuzzifier
+from smarthospital.fuzzy.membership.triage_variables import TriageVariables
+from smarthospital.fuzzy.rules.fuzzy_rule_base import FuzzyRuleBase
+from smarthospital.fuzzy.engine.fuzzifier import Fuzzifier
 
 
 class MamdaniInference:
