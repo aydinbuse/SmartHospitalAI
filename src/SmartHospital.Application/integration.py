@@ -12,8 +12,24 @@ from inference_and_explanation import InferenceEngine, ExplanationModule
 sys.path.insert(0, os.path.join(SRC_FOLDER, "SmartHospital.Fuzzy"))
 from Engine.fuzzy_triage_engine import FuzzyTriageEngine
 
+# Resource game (Roles 5-6)
+sys.path.insert(0, os.path.join(SRC_FOLDER, "SmartHospital.Adversarial", "Game"))
+sys.path.insert(0, os.path.join(SRC_FOLDER, "SmartHospital.Adversarial", "Evaluation"))
+from hasta_adaptor import hastalardan_kaynak_uret
+from senaryo_ve_gui import gui_icin_karar_analizi
+
+# Map and route search (Roles 2 and 4)
+sys.path.insert(0, os.path.join(SRC_FOLDER, "SmartHospital.Agent"))
+sys.path.insert(0, os.path.join(SRC_FOLDER, "SmartHospital.Search"))
+from Graph.hospital_graph import HastaneGraf
+from Informed.a_star import a_star_search
+
 inference_engine = InferenceEngine()
 fuzzy_engine = FuzzyTriageEngine()
+hospital_graph = HastaneGraf()
+
+# Every patient starts from the triage room (same as UI navigation.py)
+ROUTE_START = "triyaj"
 
 
 def run_inference(patient):
@@ -75,25 +91,144 @@ def run_triage(patient, required_resource):
     return result.to_full_dict()
 
 
-if __name__ == "__main__":
-    test_patient = {
-        "patient_id": "P001",
-        "case_type": "acil",
-        "age": 60,
-        "temperature": 38.5,
-        "pulse": 120,
-        "pain": 8,
-        "systolic_bp": 150,
-        "symptoms": ["chest_pain"],
+def run_resource_game(patients, depth=4):
+    """Patients who need a resource compete for it with Minimax / Alpha-Beta (Roles 5-6)."""
+    competitors = []
+    for patient in patients:
+        inference = run_inference(patient)
+        if not inference["valid"]:
+            continue
+        # A patient who needs no special resource does not compete
+        if inference["required_resource"] is None:
+            continue
+
+        triage = run_triage(patient, inference["required_resource"])
+        competitors.append({
+            "patient_id": triage["patient_id"],
+            "urgency_score": triage["urgency_score"],
+            "required_resource": triage["required_resource"],
+        })
+
+    # A game needs at least 2 competitors
+    if len(competitors) < 2:
+        return {
+            "competition": False,
+            "message": "Kaynak için yarışan en az 2 hasta yok, oyun çalıştırılmadı.",
+            "competitors": competitors,
+        }
+
+    # Role 5 turns patients into resources, Role 6 runs Minimax and Alpha-Beta
+    resources = hastalardan_kaynak_uret(competitors)
+    resource_list = []
+    for resource in resources:
+        resource_list.append({"isim": resource.isim, "deger": resource.deger})
+
+    analysis = gui_icin_karar_analizi(resource_list, derinlik=depth)
+    analysis["competition"] = True
+    analysis["competitors"] = competitors
+    return analysis
+
+
+def find_destination(required_resource, triage_color):
+    """Chooses the map node for the patient. Returns (node id, display name)."""
+    # 1) A resource from Inference decides first (same rules as UI navigation.py)
+    if required_resource is not None:
+        resource = required_resource.lower()
+        if "yoğun bakım" in resource or "ybu" in resource:
+            return "ybu", "Yoğun Bakım"
+        if "ameliyat" in resource:
+            return "ameliyat1", "Ameliyathane"
+        return "mudahale1", "Kırmızı Alan"
+
+    # 2) No special resource: the fuzzy triage color decides the zone
+    if triage_color in ("Kırmızı", "Turuncu"):
+        return "mudahale1", "Kırmızı Alan"
+    if triage_color == "Sarı":
+        return "mudahale2", "Sarı Alan"
+    return "bekleme", "Yeşil Alan"
+
+
+def run_route(required_resource, triage_color, agent_type="koordinator"):
+    """Finds the route from the triage room to the patient's destination with A* (Roles 2 and 4)."""
+    goal_id, goal_label = find_destination(required_resource, triage_color)
+    result = a_star_search(hospital_graph, ROUTE_START, goal_id, ajan_turu=agent_type)
+
+    return {
+        "start": ROUTE_START,
+        "goal": goal_id,
+        "goal_label": goal_label,
+        "agent_type": agent_type,
+        "found": result.bulundu,
+        "route": result.rota,
+        "cost": round(result.toplam_maliyet, 2),
+        "expanded_nodes": result.genisletilen_dugum_sayisi,
+        "time_ms": result.islem_suresi_ms,
     }
 
-    inference = run_inference(test_patient)
-    print("Required resource:", inference["required_resource"])
-    print("Backward proven:", inference["backward_proven"])
 
-    triage = run_triage(test_patient, inference["required_resource"])
-    print("Urgency score:", triage["urgency_score"])
-    print("Urgency level:", triage["urgency_level"])
-    print("Triage color:", triage["triage_color"])
-    for rule in triage["rule_trace"]:
-        print("Fuzzy rule:", rule["rule"], "| strength:", rule["firing_strength"])
+def run_case(patient, agent_type="koordinator"):
+    """Runs one patient through all modules and returns one combined result for the UI."""
+    inference = run_inference(patient)
+
+    # Invalid patient data: stop before Fuzzy and the route
+    if not inference["valid"]:
+        return {
+            "patient_id": inference["patient_id"],
+            "valid": False,
+            "errors": inference["errors"],
+        }
+
+    triage = run_triage(patient, inference["required_resource"])
+    route = run_route(inference["required_resource"], triage["triage_color"], agent_type)
+
+    return {
+        "patient_id": inference["patient_id"],
+        "valid": True,
+        "errors": [],
+        "inference": inference,
+        "triage": triage,
+        "route": route,
+    }
+
+
+def run_scenario(patients, depth=4, agent_type="koordinator"):
+    """Runs a whole scenario: every patient one by one, then the resource game between them."""
+    cases = []
+    for patient in patients:
+        cases.append(run_case(patient, agent_type))
+
+    game = run_resource_game(patients, depth)
+
+    return {
+        "patient_count": len(patients),
+        "cases": cases,
+        "resource_game": game,
+    }
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, os.path.join(SRC_FOLDER, "SmartHospital.Simulation"))
+    from patient_generator import generate_patients
+
+    scenario = run_scenario(generate_patients(6, 42))
+
+    print("Patients:", scenario["patient_count"])
+    for case in scenario["cases"]:
+        if not case["valid"]:
+            print(case["patient_id"], "| invalid:", case["errors"])
+            continue
+        print(
+            case["patient_id"], "|",
+            case["triage"]["triage_color"], "|",
+            case["route"]["goal_label"], "|",
+            " -> ".join(case["route"]["route"]),
+        )
+
+    game = scenario["resource_game"]
+    print()
+    print("Competition:", game["competition"])
+    if game["competition"]:
+        print("Recommended:", game["onerilen_kaynak"])
+        print("Saving: %", game["arama_tasarrufu_yuzde"])
+    else:
+        print(game["message"])
