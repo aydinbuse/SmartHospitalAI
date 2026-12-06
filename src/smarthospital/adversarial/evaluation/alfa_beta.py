@@ -13,13 +13,13 @@ def alpha_beta(durum, derinlik, alpha, beta):
     global ziyaret_sayisi, alfa_kesmesi, beta_kesmesi
     ziyaret_sayisi = ziyaret_sayisi + 1
 
-    if len(durum.kalan_kaynaklar) == 0 or derinlik == 0:
+    if len(durum.kalan_kaynaklar) == 0 or derinlik <= 0:
         return degerlendir(durum)
 
     cocuklar = cocuklari_uret(durum)
 
     if durum.sira == "MAX":
-        en_iyi = -1000
+        en_iyi = float("-inf")
         for cocuk in cocuklar:
             deger = alpha_beta(cocuk, derinlik - 1, alpha, beta)
             if deger > en_iyi:
@@ -31,7 +31,7 @@ def alpha_beta(durum, derinlik, alpha, beta):
                 break
         return en_iyi
     else:
-        en_iyi = 1000
+        en_iyi = float("inf")
         for cocuk in cocuklar:
             deger = alpha_beta(cocuk, derinlik - 1, alpha, beta)
             if deger < en_iyi:
@@ -61,11 +61,11 @@ def alpha_beta_en_iyi_hamle(durum, derinlik):
         sonuc.sure_ms = round((bitis - baslangic) * 1000, 4)
         return sonuc
 
-    alpha = -1000
-    beta = 1000
+    alpha = float("-inf")
+    beta = float("inf")
 
     cocuklar = cocuklari_uret(durum)
-    en_iyi_deger = -1000
+    en_iyi_deger = float("-inf")
     en_iyi_kaynak = None
 
     for i in range(len(cocuklar)):
