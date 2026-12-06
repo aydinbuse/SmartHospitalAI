@@ -49,4 +49,8 @@ class MamdaniInference:
                     "firing_strength": round(firing_strength, 4),
                 })
 
-        return clipped_outputs, rule_trace
+        rounded_memberships = {
+            var: {label: round(val, 4) for label, val in sets.items()}
+            for var, sets in memberships.items()
+        }
+        return clipped_outputs, rule_trace, rounded_memberships
