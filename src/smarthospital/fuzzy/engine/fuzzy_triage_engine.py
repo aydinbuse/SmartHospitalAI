@@ -1,5 +1,5 @@
-from Engine.mamdani_inference import MamdaniInference
-from Defuzzification.centroid_defuzzifier import CentroidDefuzzifier
+from smarthospital.fuzzy.engine.mamdani_inference import MamdaniInference
+from smarthospital.fuzzy.defuzzification.centroid_defuzzifier import CentroidDefuzzifier
 
 
 class TriageResult:
