@@ -1,14 +1,29 @@
-import sys
-import os
 
-# Python'un ana proje dizinini bulabilmesi için bir üst klasörlere çıkıyoruz
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../'))) 
+import sys
+from pathlib import Path
+
+# Mevcut dosyanın bulunduğu klasör
+current_dir = Path(__file__).resolve().parent
+
+# SmartHospital.Search klasörü
+search_dir = current_dir.parent
+
+# src klasörü
+src_dir = search_dir.parent
+
+# SmartHospital.Agent klasörü
+agent_dir = src_dir / "SmartHospital.Agent"
+
+# Python arama yollarına klasörleri ekle
+for path in (str(agent_dir), str(search_dir)):
+    if path not in sys.path:
+        sys.path.insert(0, path)
 
 from collections import deque
 import heapq
-import time
-from Graph.hospital_graph import HastaneGraf 
+import time  
 
+from Graph.hospital_graph import HastaneGraf
 
 def _validate_and_clean_agent(ajan_turu: str) -> str:
     """Ajan türünü temizler ve geçerli olup olmadığını kontrol eder."""

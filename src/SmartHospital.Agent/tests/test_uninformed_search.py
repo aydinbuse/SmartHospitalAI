@@ -2,17 +2,37 @@
 test_uninformed_search.py — Bilgisiz Arama Algoritmaları İçin Birim Testler
 Modül: SmartHospital.Search | Sorumlu: Rol 3
 """
-import unittest
+import unittest  
 import sys
 import os
 
-# Projenin kök dizinini Python yoluna ekliyoruz
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
 
-from Graph.hospital_graph import HastaneGraf
-from uninformed_search import run_all_uninformed
+current_dir = os.path.dirname(os.path.abspath(__file__))
 
-class TestUninformedSearch(unittest.TestCase):
+root_dir = os.path.abspath(
+    os.path.join(current_dir, "..", "..", "..")
+)
+
+# SmartHospital.Agent klasörünün yolu
+agent_dir = os.path.join(
+    root_dir, "src", "SmartHospital.Agent"
+)
+
+# SmartHospital.Search klasörünün yolu
+search_dir = os.path.join(
+    root_dir, "src", "SmartHospital.Search"
+)
+
+# Her iki klasörü Python arama yoluna ekle
+for path in (agent_dir, search_dir):
+    if path not in sys.path:
+        sys.path.insert(0, path)
+
+
+from Graph.hospital_graph import HastaneGraf  
+from Uninformed.uninformed_search import run_all_uninformed   
+
+class TestUninformedSearch(unittest.TestCase):  
     
     def setUp(self):
         """Her testten önce ortak hastane grafı nesnesini oluşturuyoruz."""
