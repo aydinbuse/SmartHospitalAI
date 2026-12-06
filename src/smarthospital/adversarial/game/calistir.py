@@ -1,8 +1,8 @@
-from durum import Durum
-from en_iyi_hamle import en_iyi_hamle_bul
-from hasta_adaptor import hastalardan_kaynak_uret
+from smarthospital.adversarial.game.durum import Durum
+from smarthospital.adversarial.game.en_iyi_hamle import en_iyi_hamle_bul
+from smarthospital.adversarial.game.hasta_adaptor import hastalardan_kaynak_uret
 
-# Ornek hastalar (Rol 9'un to_game_dict ciktisi ile ayni formatta)
+# Örnek hastalar (Rol 9'un to_game_dict ciktisi ile ayni formatta)
 hastalar = [
     {
         "patient_id": "P1",
@@ -24,12 +24,15 @@ hastalar = [
     },
 ]
 
+# Hasta verilerini kaynak nesnelerine çevir ve başlangıç durumunu oluştur
 kaynaklar = hastalardan_kaynak_uret(hastalar)
 baslangic = Durum(kaynaklar, "MAX", 0, 0)
 
+# Belirlenen derinlik için en iyi hamleyi hesapla
 derinlik = 3
 sonuc = en_iyi_hamle_bul(baslangic, derinlik)
 
+# Sonuçları ekrana yazdır
 if sonuc.en_iyi_hamle is None:
     print("En iyi hamle: Yok")
 else:
