@@ -1,10 +1,22 @@
-# Integration testleri — plan
+# Integration testleri — Rol 11
 
-**Test çatısı henüz seçilmedi.** Bunlar kod değil; ilgili rolün doğrulaması gereken durum örnekleridir.
+**Dosya:** `test_integration.py` (`unittest`)
 
-- [ ] Aynı sentetik hasta IDsi tüm ilgili modüllerde eşleşiyor mu?
-- [ ] Haritadaki hedef ile Search çıktısı uyuşuyor mu?
-- [ ] UI yokken en azından sonuçlar birleştirilebiliyor mu?
-- [ ] Geçersiz senaryo ve yetersiz kaynak sonucu açıklanıyor mu?
+**Çalıştırma** (proje ana klasöründen):
 
-Test kodu ve doğru/beklenen sonuçlar, modül kodu yazıldığında test sahibi tarafından eklenecek.
+    python tests/SmartHospital.Integration.Tests/test_integration.py -v
+
+## Plandaki kontroller
+
+- [x] Aynı sentetik hasta IDsi tüm ilgili modüllerde eşleşiyor mu? → `test_same_patient_id_in_all_modules`
+- [x] Haritadaki hedef ile Search çıktısı uyuşuyor mu? → `test_route_goal_exists_in_map` (50 rastgele hasta: hedef haritada var, rota `triyaj` ile başlıyor ve hedefte bitiyor)
+- [x] UI yokken en azından sonuçlar birleştirilebiliyor mu? → `test_scenario_works_without_ui`
+- [x] Geçersiz senaryo ve yetersiz kaynak sonucu açıklanıyor mu? → `test_invalid_patient_returns_errors` ve `test_game_needs_two_competitors`
+
+## Entegrasyon sırasında bulunan sorunlar için eklenen testler
+
+- `test_minimax_and_alphabeta_agree`: Minimax ve Alfa-Beta aynı değeri buluyor ve Alfa-Beta daha az veya eşit düğüm ziyaret ediyor. (İki farklı `degerlendirme.py` dosyası yüzünden sonuçların farklı çıktığı sorun bir daha oluşmasın diye.)
+- `test_generated_patients_are_accepted`: Rastgele üretilen 200 hastanın hepsi Inference doğrulamasından geçiyor. (`planli` / `planlı` gibi veri uyuşmazlıkları için.)
+- `test_resource_decides_before_color`: Inference kaynak bulduysa hedefi kaynak belirliyor; yeşil renkli ama acil müdahale gereken hasta bekleme salonuna gönderilmiyor.
+
+Son çalıştırma: 8 test, hepsi geçti.
