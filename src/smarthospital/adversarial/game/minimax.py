@@ -1,17 +1,13 @@
-import os
-import sys
-
-# Evaluation klasorundeki degerlendirme.py dosyasina erismek icin yol ekle
-evaluation_klasoru = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..", "Evaluation")
-)
-if evaluation_klasoru not in sys.path:
-    sys.path.append(evaluation_klasoru)
-
-from degerlendirme import degerlendir
-from hamleler import cocuklari_uret
+from smarthospital.adversarial.evaluation.degerlendirme import degerlendir
+from smarthospital.adversarial.game.hamleler import cocuklari_uret
 
 ziyaret_sayisi = 0  # kac dugum gezildigini sayar
+
+
+def reset_ziyaret_sayisi(deger=0):
+    """Ziyaret sayacini belirtilen baslangic degerine sifirlar."""
+    global ziyaret_sayisi
+    ziyaret_sayisi = deger
 
 
 def minimax(durum, derinlik):
