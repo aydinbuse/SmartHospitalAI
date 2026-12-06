@@ -1,4 +1,5 @@
-from durum import Durum
+from smarthospital.adversarial.game.durum import Durum
+
 
 def cocuklari_uret(durum):
     cocuklar = []
