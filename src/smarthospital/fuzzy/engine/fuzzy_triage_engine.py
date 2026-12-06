@@ -13,6 +13,7 @@ class TriageResult:
         triage_color,
         clipped_outputs,
         rule_trace,
+        input_memberships=None,
     ):
         self.patient_id = patient_id
         self.urgency_score = urgency_score
@@ -22,9 +23,9 @@ class TriageResult:
         self.triage_color = triage_color
         self.clipped_outputs = clipped_outputs
         self.rule_trace = rule_trace
+        self.input_memberships = input_memberships
 
     def to_game_dict(self):
-        """Rol 5 ve Rol 6 (Minimax / Alfa-Beta) icin sadece istenen 4 alan."""
         return {
             "patient_id": self.patient_id,
             "urgency_score": self.urgency_score,
@@ -33,7 +34,6 @@ class TriageResult:
         }
 
     def to_full_dict(self):
-        """Rol 10 (GUI) ve Rol 11 (Entegrasyon) icin aciklamali tam cikti."""
         return {
             "patient_id": self.patient_id,
             "urgency_score": self.urgency_score,
@@ -41,6 +41,7 @@ class TriageResult:
             "triage_color": self.triage_color,
             "case_type": self.case_type,
             "required_resource": self.required_resource,
+            "input_memberships": self.input_memberships,
             "clipped_outputs": self.clipped_outputs,
             "rule_trace": self.rule_trace,
         }
@@ -77,7 +78,7 @@ class FuzzyTriageEngine:
         pain,
         systolic_bp,
     ):
-        clipped_outputs, rule_trace = self.inference.infer(
+        clipped_outputs, rule_trace, input_memberships = self.inference.infer(
             temperature, pulse, pain, systolic_bp
         )
 
@@ -97,4 +98,5 @@ class FuzzyTriageEngine:
             triage_color=triage_color,
             clipped_outputs=clipped_outputs,
             rule_trace=rule_trace,
+            input_memberships=input_memberships,
         )
