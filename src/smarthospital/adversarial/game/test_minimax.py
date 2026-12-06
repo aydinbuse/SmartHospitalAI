@@ -1,6 +1,6 @@
-from kaynak import Kaynak
-from durum import Durum
-from en_iyi_hamle import en_iyi_hamle_bul
+from smarthospital.adversarial.game.kaynak import Kaynak
+from smarthospital.adversarial.game.durum import Durum
+from smarthospital.adversarial.game.en_iyi_hamle import en_iyi_hamle_bul
 
 yatak = Kaynak("Yoğun bakım yatağı", 5)
 ameliyathane = Kaynak("Ameliyathane", 8)
