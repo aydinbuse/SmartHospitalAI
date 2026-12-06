@@ -1,15 +1,8 @@
-import os
-import sys
 import time
 
-# Game klasöründeki hamleler ve game_result dosyalarına erişebilmek için
-game_klasoru = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Game"))
-if game_klasoru not in sys.path:
-    sys.path.append(game_klasoru)
-
-from degerlendirme import degerlendir
-from hamleler import cocuklari_uret
-from game_result import GameResult
+from smarthospital.adversarial.evaluation.degerlendirme import degerlendir
+from smarthospital.adversarial.game.hamleler import cocuklari_uret
+from smarthospital.adversarial.game.game_result import GameResult
 
 ziyaret_sayisi = 0   # gezilen toplam düğüm sayacı
 alfa_kesmesi = 0     # MIN düğümlerinde yapılan budama sayacı
@@ -20,7 +13,6 @@ def alpha_beta(durum, derinlik, alpha, beta):
     global ziyaret_sayisi, alfa_kesmesi, beta_kesmesi
     ziyaret_sayisi = ziyaret_sayisi + 1
 
-    # kaynak kalmadıysa veya derinlik sınırına ulaşıldıysa durumu değerlendir
     if len(durum.kalan_kaynaklar) == 0 or derinlik == 0:
         return degerlendir(durum)
 
@@ -34,7 +26,6 @@ def alpha_beta(durum, derinlik, alpha, beta):
                 en_iyi = deger
             if en_iyi > alpha:
                 alpha = en_iyi
-            # Beta kesmesi: MIN zaten daha küçük bir dal bulduğu için bu dala girmez
             if beta <= alpha:
                 beta_kesmesi = beta_kesmesi + 1
                 break
@@ -47,7 +38,6 @@ def alpha_beta(durum, derinlik, alpha, beta):
                 en_iyi = deger
             if en_iyi < beta:
                 beta = en_iyi
-            # Alfa kesmesi: MAX zaten daha büyük bir dal bulduğu için bu dala girmez
             if beta <= alpha:
                 alfa_kesmesi = alfa_kesmesi + 1
                 break
@@ -62,7 +52,6 @@ def alpha_beta_en_iyi_hamle(durum, derinlik):
     alfa_kesmesi = 0
     beta_kesmesi = 0
 
-    # kaynak yoksa boş sonuç döndür
     if len(durum.kalan_kaynaklar) == 0:
         bitis = time.perf_counter()
         sonuc = GameResult(None, 0, derinlik, 1)

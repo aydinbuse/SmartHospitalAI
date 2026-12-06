@@ -1,33 +1,19 @@
-import os
-import sys
 import time
 
-# Hem Evaluation hem de Game klasöründeki modüllere erişim için yolları ekle
-evaluation_klasoru = os.path.dirname(os.path.abspath(__file__))
-game_klasoru = os.path.abspath(os.path.join(evaluation_klasoru, "..", "Game"))
-
-if evaluation_klasoru not in sys.path:
-    sys.path.append(evaluation_klasoru)
-if game_klasoru not in sys.path:
-    sys.path.append(game_klasoru)
-
-from kaynak import Kaynak
-from durum import Durum
-from en_iyi_hamle import en_iyi_hamle_bul
-from alfa_beta import alpha_beta_en_iyi_hamle
+from smarthospital.adversarial.game.kaynak import Kaynak
+from smarthospital.adversarial.game.durum import Durum
+from smarthospital.adversarial.game.en_iyi_hamle import en_iyi_hamle_bul
+from smarthospital.adversarial.evaluation.alfa_beta import alpha_beta_en_iyi_hamle
 
 
 def karsilastir(durum, derinlik):
-    # 1. Standart Minimax çalıştır ve süresini ölç
     mm_baslangic = time.perf_counter()
     mm_sonuc = en_iyi_hamle_bul(durum, derinlik)
     mm_bitis = time.perf_counter()
     mm_sure_ms = round((mm_bitis - mm_baslangic) * 1000, 4)
 
-    # 2. Alfa-Beta Budamalı aramayı çalıştır
     ab_sonuc = alpha_beta_en_iyi_hamle(durum, derinlik)
 
-    # 3. Budanan düğüm sayısı ve tasarruf oranını hesapla
     budanan_dugum = mm_sonuc.ziyaret_sayisi - ab_sonuc.ziyaret_sayisi
     if mm_sonuc.ziyaret_sayisi > 0:
         tasarruf_yuzdesi = round((budanan_dugum / mm_sonuc.ziyaret_sayisi) * 100, 2)
@@ -36,7 +22,6 @@ def karsilastir(durum, derinlik):
 
     sure_kazanci_ms = round(mm_sure_ms - ab_sonuc.sure_ms, 4)
 
-    # Seçilen hamle isimlerini al
     mm_hamle_adi = mm_sonuc.en_iyi_hamle.isim if mm_sonuc.en_iyi_hamle else "Yok"
     ab_hamle_adi = ab_sonuc.en_iyi_hamle.isim if ab_sonuc.en_iyi_hamle else "Yok"
 
@@ -79,7 +64,6 @@ def rapor_yazdir(sonuc):
 
 
 if __name__ == "__main__":
-    # 5 kritik hastane kaynağından oluşan örnek kriz senaryosu
     kaynaklar = [
         Kaynak("Yoğun bakım yatağı", 9),
         Kaynak("Ameliyathane", 8),

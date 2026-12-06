@@ -1,21 +1,9 @@
-import os
-import sys
-
-evaluation_klasoru = os.path.dirname(os.path.abspath(__file__))
-game_klasoru = os.path.abspath(os.path.join(evaluation_klasoru, "..", "Game"))
-
-if evaluation_klasoru not in sys.path:
-    sys.path.append(evaluation_klasoru)
-if game_klasoru not in sys.path:
-    sys.path.append(game_klasoru)
-
-from kaynak import Kaynak
-from durum import Durum
-from budama_analiz import karsilastir
+from smarthospital.adversarial.game.kaynak import Kaynak
+from smarthospital.adversarial.game.durum import Durum
+from smarthospital.adversarial.evaluation.budama_analiz import karsilastir
 
 
 def hazir_senaryolar():
-    # Canlı demo ve testler için 3 farklı hastane kriz senaryosu
     return {
         "coklu_travma": {
             "baslik": "Çoklu Travma ve Trafik Kazası Krizi",
@@ -54,11 +42,6 @@ def hazir_senaryolar():
 
 
 def gui_icin_karar_analizi(kaynak_sozlukleri, derinlik=4, baslangic_sirasi="MAX"):
-    """
-    Rol 10 (Arayüz / GUI) entegrasyon fonksiyonu.
-    Girdi olarak [{'isim': 'Ameliyathane', 'deger': 8}, ...] formatında liste alır
-    ve doğrudan arayüzde gösterilebilecek düz bir sözlük (dict) döndürür.
-    """
     kaynak_nesneleri = [Kaynak(k["isim"], k["deger"]) for k in kaynak_sozlukleri]
     baslangic_durumu = Durum(kaynak_nesneleri, baslangic_sirasi, 0, 0)
 
