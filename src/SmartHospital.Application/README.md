@@ -67,9 +67,3 @@ Hasta formatı Inference (Rol 7) ile aynıdır: `patient_id`, `case_type` (`acil
 
 Testler: `tests/SmartHospital.Integration.Tests/`. Ortak veri noktaları için [veri sözleşmelerine](../../docs/module-contracts.md), genel akış için [mimariye](../../docs/architecture.md) bakın.
 
-## Bekleyenler
-
-- Fuzzy girdi üyelik dereceleri (`input_memberships`): Rol 9'dan istendi, gelince `run_triage` çıktısında görünecek.
-- Altı arama algoritmasının karşılaştırması: Rol 3'ün dosya yerleşimi düzeltildikten sonra eklenecek.
-
-Testler: `tests/SmartHospital.Integration.Tests/`. Ortak veri noktaları için [veri sözleşmelerine](../../docs/module-contracts.md), genel akış için [mimariye](../../docs/architecture.md) bakın.
