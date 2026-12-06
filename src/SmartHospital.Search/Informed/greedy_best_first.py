@@ -7,8 +7,19 @@ Yalnızca hedefe kalan tahmini sezgisel mesafeye bakarak genişletme yapar.
 """
 
 from __future__ import annotations
+import os
+import sys
 import time
 from typing import TYPE_CHECKING
+
+MEVCUT_DIZIN = os.path.dirname(os.path.abspath(__file__))
+SEARCH_DIZIN = os.path.abspath(os.path.join(MEVCUT_DIZIN, ".."))
+AGENT_DIZIN = os.path.abspath(os.path.join(SEARCH_DIZIN, "..", "SmartHospital.Agent"))
+
+if SEARCH_DIZIN not in sys.path:
+    sys.path.insert(0, SEARCH_DIZIN)
+if AGENT_DIZIN not in sys.path:
+    sys.path.insert(0, AGENT_DIZIN)
 
 from Heuristics.heuristics import sezgisel_hesapla
 from Metrics.search_metrics import RouteResult, SearchStep
@@ -130,3 +141,18 @@ def greedy_best_first_search(
         genisletilen_dugum_sayisi=len(closed_sirali),
         adim_izleri=adim_izleri,
     )
+
+
+if __name__ == "__main__":
+    from Graph.hospital_graph import HastaneGraf
+
+    graf = HastaneGraf()
+    for sezgisel in ("sld", "manhattan"):
+        sonuc = greedy_best_first_search(graf, "acil", "ameliyat1", ajan_turu="koordinator", sezgisel=sezgisel)
+        print(f"algorithm: {sonuc.algoritma_adi}")
+        print(f"found: {sonuc.bulundu}")
+        print(f"path: {sonuc.rota}")
+        print(f"total_cost: {sonuc.toplam_maliyet}")
+        print(f"expanded_nodes: {sonuc.genisletilen_dugum_sayisi}")
+        print(f"elapsed_ms: {sonuc.islem_suresi_ms:.4f}")
+        print("-" * 40)
