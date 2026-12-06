@@ -3,11 +3,11 @@ main.py — Giriş noktası
 Rol 2: Ajan & Durum Uzayı Modelleme
 ISE 315 — Yapay Zekaya Giriş
 
-Çalıştırma: python main.py
+Çalıştırma: python -m smarthospital.agent.main
 """
 
-from models.peas_analizi import peas_yazdir
-from Graph.hospital_graph import HastaneGraf
+from smarthospital.agent.models.peas_analizi import peas_yazdir
+from smarthospital.agent.graph.hospital_graph import HastaneGraf
 
 
 def main() -> None:
