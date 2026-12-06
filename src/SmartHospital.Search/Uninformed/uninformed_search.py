@@ -2,7 +2,7 @@ import sys
 import os
 
 # Python'un ana proje dizinini bulabilmesi için bir üst klasörlere çıkıyoruz
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../'))) 
 
 from collections import deque
 import heapq
@@ -32,7 +32,7 @@ def _path_cost(graph: HastaneGraf, path: list[str], ajan_turu: str = "koordinato
     if len(path) < 2:
         return 0.0   
 
-    cleaned_agent = _validate_and_clean_agent(ajan_turu)
+    cleaned_agent = _validate_and_clean_agent(ajan_turu)  
     total = 0.0
     for i in range(len(path) - 1):
         u, v = path[i], path[i + 1]
