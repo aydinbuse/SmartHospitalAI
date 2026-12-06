@@ -41,9 +41,9 @@ def hazir_senaryolar():
     }
 
 
-def gui_icin_karar_analizi(kaynak_sozlukleri, derinlik=4, baslangic_sirasi="MAX"):
+def gui_icin_karar_analizi(kaynak_sozlukleri, derinlik=4):
     kaynak_nesneleri = [Kaynak(k["isim"], k["deger"]) for k in kaynak_sozlukleri]
-    baslangic_durumu = Durum(kaynak_nesneleri, baslangic_sirasi, 0, 0)
+    baslangic_durumu = Durum(kaynak_nesneleri, "MAX", 0, 0)
 
     sonuc = karsilastir(baslangic_durumu, derinlik)
     mm = sonuc["minimax"]
@@ -89,7 +89,7 @@ def tum_senaryolari_test_et():
                 f"| Minimax Düğüm: {gui_cikti['minimax_dugum_sayisi']} "
                 f"| Alpha-Beta Düğüm: {gui_cikti['alpha_beta_dugum_sayisi']} "
                 f"| Tasarruf: %{gui_cikti['arama_tasarrufu_yuzde']} "
-                f"(Alfa: {gui_cikti['alfa_kesme_sayisi']}, Beta: {gui_cikti['beta_kesme_sayisi']})"
+                f"(Alfa: {gui_cikti['alfa_kesme_sayisi']}, Beta: {gui_cikti['beta_kesmesi']})"
             )
         print()
 
