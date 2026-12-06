@@ -6,10 +6,14 @@ SRC_FOLDER = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 # Inference (Roles 7-8)
 sys.path.insert(0, os.path.join(SRC_FOLDER, "SmartHospital.Inference", "Engine"))
-
 from inference_and_explanation import InferenceEngine, ExplanationModule
 
+# Fuzzy (Role 9)
+sys.path.insert(0, os.path.join(SRC_FOLDER, "SmartHospital.Fuzzy"))
+from Engine.fuzzy_triage_engine import FuzzyTriageEngine
+
 inference_engine = InferenceEngine()
+fuzzy_engine = FuzzyTriageEngine()
 
 
 def run_inference(patient):
@@ -57,6 +61,20 @@ def run_inference(patient):
     }
 
 
+def run_triage(patient, required_resource):
+    """Calculates the fuzzy urgency score of a patient (Role 9)."""
+    result = fuzzy_engine.evaluate(
+        patient["patient_id"],
+        patient["case_type"],
+        required_resource,
+        patient["temperature"],
+        patient["pulse"],
+        patient["pain"],
+        patient["systolic_bp"],
+    )
+    return result.to_full_dict()
+
+
 if __name__ == "__main__":
     test_patient = {
         "patient_id": "P001",
@@ -68,8 +86,14 @@ if __name__ == "__main__":
         "systolic_bp": 150,
         "symptoms": ["chest_pain"],
     }
-    result = run_inference(test_patient)
-    print("Required resource:", result["required_resource"])
-    print("Backward proven:", result["backward_proven"])
-    for step in result["steps"]:
-        print(step["rule_id"], "| IF", step["if"], "| THEN", step["then"])
+
+    inference = run_inference(test_patient)
+    print("Required resource:", inference["required_resource"])
+    print("Backward proven:", inference["backward_proven"])
+
+    triage = run_triage(test_patient, inference["required_resource"])
+    print("Urgency score:", triage["urgency_score"])
+    print("Urgency level:", triage["urgency_level"])
+    print("Triage color:", triage["triage_color"])
+    for rule in triage["rule_trace"]:
+        print("Fuzzy rule:", rule["rule"], "| strength:", rule["firing_strength"])
