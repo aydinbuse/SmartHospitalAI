@@ -457,4 +457,4 @@ if __name__ == "__main__":
     print(f"  ÖZET: {basarili}/{basarili + basarisiz} test geçti | "
           f"Başarısız: {basarisiz} | Toplam Süre: {toplam_ms:.1f} ms")
     print("=" * 74 + "\n")
-    sys.exit(1 if basarisiz else 0)
+    sys.exit(1 if basarisiz else 0)  
