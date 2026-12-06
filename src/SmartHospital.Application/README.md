@@ -35,7 +35,7 @@ Hasta formatı Inference (Rol 7) ile aynıdır: `patient_id`, `case_type` (`acil
 - `explanation`: Rol 8'in açıklama modülünden gelen metin.
 
 **`run_triage` → Modül 5 sayfası** (Rol 9'un `to_full_dict()` çıktısı)
-- `urgency_score` (0–100), `urgency_level` (Low / Medium / High / Critical), `triage_color` (Yeşil / Sarı / Turuncu / Kırmızı), `case_type`, `required_resource`, `clipped_outputs`, `rule_trace`.
+- `urgency_score` (0–100), `urgency_level` (Low / Medium / High / Critical), `triage_color` (Yeşil / Sarı / Turuncu / Kırmızı), `case_type`, `required_resource`, `clipped_outputs`, `rule_trace`, `input_memberships` (ateş, nabız, ağrı ve sistolik KB için üyelik dereceleri).
 
 **`run_resource_game` → Modül 3 sayfası** (Rol 6'nın `gui_icin_karar_analizi()` çıktısı)
 - `competition`: Oyun çalıştı mı?
@@ -60,6 +60,12 @@ Hasta formatı Inference (Rol 7) ile aynıdır: `patient_id`, `case_type` (`acil
 | Kaynak yok, renk Kırmızı / Turuncu | `mudahale1` | Kırmızı Alan |
 | Kaynak yok, renk Sarı | `mudahale2` | Sarı Alan |
 | Kaynak yok, renk Yeşil | `bekleme` | Yeşil Alan |
+
+## Bekleyenler
+
+- Altı arama algoritmasının karşılaştırması: Rol 3'ün dosya yerleşimi düzeltildikten sonra eklenecek.
+
+Testler: `tests/SmartHospital.Integration.Tests/`. Ortak veri noktaları için [veri sözleşmelerine](../../docs/module-contracts.md), genel akış için [mimariye](../../docs/architecture.md) bakın.
 
 ## Bekleyenler
 
