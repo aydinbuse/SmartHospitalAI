@@ -2,7 +2,7 @@ from smarthospital.adversarial.game.durum import Durum
 from smarthospital.adversarial.game.en_iyi_hamle import en_iyi_hamle_bul
 from smarthospital.adversarial.game.hasta_adaptor import hastalardan_kaynak_uret
 
-# Örnek hastalar (Rol 9'un to_game_dict ciktisi ile ayni formatta)
+# Ornek hasta verileri (Rol 9'un to_game_dict ciktisi ile ayni formatta)
 hastalar = [
     {
         "patient_id": "P1",
@@ -24,19 +24,26 @@ hastalar = [
     },
 ]
 
-# Hasta verilerini kaynak nesnelerine çevir ve başlangıç durumunu oluştur
-kaynaklar = hastalardan_kaynak_uret(hastalar)
-baslangic = Durum(kaynaklar, "MAX", 0, 0)
 
-# Belirlenen derinlik için en iyi hamleyi hesapla
-derinlik = 3
-sonuc = en_iyi_hamle_bul(baslangic, derinlik)
+def main():
+    # Hasta kayitlarini kaynak nesnelerine donusturup ilk durumu kur
+    kaynaklar = hastalardan_kaynak_uret(hastalar)
+    baslangic = Durum(kaynaklar, "MAX", 0, 0)
 
-# Sonuçları ekrana yazdır
-if sonuc.en_iyi_hamle is None:
-    print("En iyi hamle: Yok")
-else:
-    print("En iyi hamle:", sonuc.en_iyi_hamle.isim)
-print("Değer:", sonuc.fayda)
-print("Derinlik:", sonuc.derinlik)
-print("Gezilen düğüm sayısı:", sonuc.ziyaret_sayisi)
+    # Arama derinligini belirleyip en uygun hamleyi bul
+    derinlik = 3
+    sonuc = en_iyi_hamle_bul(baslangic, derinlik)
+
+    # Hesaplanan sonuclari ekrana yazdir
+    if sonuc.en_iyi_hamle is None:
+        print("En iyi hamle: Yok")
+    else:
+        print("En iyi hamle:", sonuc.en_iyi_hamle.isim)
+    print("Değer:", sonuc.fayda)
+    print("Derinlik:", sonuc.derinlik)
+    print("Gezilen düğüm sayısı:", sonuc.ziyaret_sayisi)
+
+
+# Dogrudan calistirildiginda akisi baslat, import edildiginde calistirma
+if __name__ == "__main__":
+    main()
