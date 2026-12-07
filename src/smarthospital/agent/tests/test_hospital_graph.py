@@ -3,19 +3,14 @@ test_hospital_graph.py — HastaneGraf ve Temel Modeller İçin Birim Testleri
 Kapsam: Graf topolojisi, kat geçiş maliyetleri, robot erişim kısıtları,
         sezgisel mesafeler (SLD/Manhattan), dinamik kenar yönetimi ve
         veri modeli değişmezliği.
+
+Çalıştırma:python -m pytest smarthospital/agent/tests/test_hospital_graph.py -v
 """
 
-import io
-import os
-import sys
-import time
-from contextlib import redirect_stdout
 from dataclasses import FrozenInstanceError
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-from Graph.hospital_graph import HastaneGraf
-from models.edge import ELEVATOR_PENALTY
+from smarthospital.agent.graph.hospital_graph import HastaneGraf
+from smarthospital.agent.models.edge import ELEVATOR_PENALTY
 
 
 def setup() -> HastaneGraf:
@@ -380,81 +375,3 @@ def test_node_frozen():
 # RAPORLU TEST ÇALIŞTIRICISI
 # ==============================================================================
 
-if __name__ == "__main__":
-    kategoriler = [
-        ("1. GRAF TOPOLOJİSİ VE YAPI", [
-            test_dugum_sayisi,
-            test_fiziksel_baglanti_sayisi,
-            test_kat_dagilimi,
-            test_tum_dugumler_erisebilir,
-            test_graf_baglilik,
-        ]),
-        ("2. KENAR, MALİYET VE ROBOT FİLTRESİ", [
-            test_asansor_cezasi,
-            test_kenar_cifte_yonlu,
-            test_robot_merdiven_goremez,
-            test_robot_merdiven_dugumunden_bos_dondurur,
-            test_koordinator_merdiveni_gorebilir,
-        ]),
-        ("3. SEZGİSEL MESAFE (SLD & MANHATTAN)", [
-            test_sld_admissibility,
-            test_manhattan_bazi_kenarlarda_buyuk_olabilir,
-        ]),
-        ("4. DİNAMİK ORTAM (KAPATMA / AÇMA / MALİYET GÜNCELLEME)", [
-            test_baglanti_kapatma_cifte_yonlu,
-            test_baglanti_acma,
-            test_kapali_baglanti_robot_da_goremez,
-            test_fiziksel_baglanti_sayisi_kapatmadan_etkilenmez,
-            test_dinamik_senaryo,
-            test_kenar_maliyeti_guncelleme,
-            test_kenar_maliyeti_sifirlama,
-            test_asansor_maliyeti_sifirlaninca_ceza_korunur,
-            test_kapali_baglanti_acilinca_guncel_maliyet_korunur,
-            test_fiziksel_topoloji_maliyet_guncellemeden_etkilenmez,
-            test_kapali_baglantilar_listesi,
-        ]),
-        ("5. HATA YÖNETİMİ VE DEĞİŞMEZLİK (FROZEN)", [
-            test_gecersiz_id_keyerror,
-            test_negatif_maliyet_hata_verir,
-            test_nan_maliyet_reddedilir,
-            test_sonsuz_maliyet_reddedilir,
-            test_sld_altinda_maliyet_reddedilir,
-            test_olmayan_baglantida_maliyet_guncelleme_hata_verir,
-            test_olmayan_baglanti_kapatma_hata_verir,
-            test_node_frozen,
-        ]),
-    ]
-
-    print("\n" + "=" * 74)
-    print("  ROL 2 — AJAN & DURUM UZAYI BİRİM TEST RAPORU (SmartHospitalAI)")
-    print("=" * 74)
-
-    basarili = 0
-    basarisiz = 0
-    sira = 1
-    genel_baslangic = time.perf_counter()
-
-    for baslik, testler in kategoriler:
-        print(f"\n  {baslik}")
-        print("  " + "-" * 70)
-        for test in testler:
-            t0 = time.perf_counter()
-            try:
-                with redirect_stdout(io.StringIO()):
-                    test()
-                sure_ms = (time.perf_counter() - t0) * 1000
-                etiket = f"{sira:02d}. {test.__name__}"
-                print(f"  {etiket:<54} [GEÇTİ] ({sure_ms:4.1f} ms)")
-                basarili += 1
-            except Exception as ex:
-                etiket = f"{sira:02d}. {test.__name__}"
-                print(f"  {etiket:<54} [KALDI] -> {ex}")
-                basarisiz += 1
-            sira += 1
-
-    toplam_ms = (time.perf_counter() - genel_baslangic) * 1000
-    print("\n" + "=" * 74)
-    print(f"  ÖZET: {basarili}/{basarili + basarisiz} test geçti | "
-          f"Başarısız: {basarisiz} | Toplam Süre: {toplam_ms:.1f} ms")
-    print("=" * 74 + "\n")
-    sys.exit(1 if basarisiz else 0)
