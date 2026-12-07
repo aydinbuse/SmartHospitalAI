@@ -386,4 +386,3 @@ if __name__ == "__main__":
         "\n"
         + ExplanationModule.explain_backward_goal(goal_to_check, is_proven, chain)
     )
-
