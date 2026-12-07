@@ -4,7 +4,13 @@ ISE 315 - Smart Hospital & Triage AI
 """
 
 from dataclasses import dataclass, field
+from pathlib import Path
+import sys
 from typing import Any
+
+_SRC_DIR = str(Path(__file__).resolve().parents[3])
+if _SRC_DIR not in sys.path:
+    sys.path.insert(0, _SRC_DIR)
 
 from smarthospital.inference.medical_knowledge_base import (
     INTERMEDIATE_FIELDS,
@@ -43,10 +49,10 @@ class InferenceResult:
 class InferenceEngine:
     """
     Role 8 Çıkarım Motoru:
-- İleri Zincirleme (Forward Chaining)
-- Geri Zincirleme (Backward Chaining)
-- Çakışma Çözümü (Conflict Resolution via Role 7 priority/specificity policy)
-- Açıklama Modülü (Explanation Module)
+    - İleri Zincirleme (Forward Chaining)
+    - Geri Zincirleme (Backward Chaining)
+    - Çakışma Çözümü (Conflict Resolution via Role 7 priority/specificity policy)
+    - Açıklama Modülü (Explanation Module)
     """
 
     def __init__(self, rules: list[MedicalRule] | None = None) -> None:
@@ -130,6 +136,7 @@ class InferenceEngine:
 
         working_memory: PatientFacts = dict(initial_copy)
         fired_rule_ids: set[str] = set()
+        field_ranks: dict[str, tuple[int, int, str]] = {}
         all_matched: list[MedicalRule] = []
         all_applied: list[MedicalRule] = []
         trace: list[InferenceStep] = []
@@ -165,14 +172,20 @@ class InferenceEngine:
                     continue
                 seen_results_in_round.add((result_field, result_value))
 
-                # Preserve higher-priority value if already assigned to this field
-                if (
-                    result_field in working_memory
-                    and working_memory[result_field] != result_value
-                ):
-                    continue
+                rule_rank = (-rule.priority, -len(rule.conditions), rule.id)
+
+                # Overwrite only if the new rule has higher rank than the previous one
+                if result_field in working_memory:
+                    if working_memory[result_field] == result_value:
+                        continue
+                    if (
+                        result_field in field_ranks
+                        and rule_rank >= field_ranks[result_field]
+                    ):
+                        continue
 
                 working_memory[result_field] = result_value
+                field_ranks[result_field] = rule_rank
                 all_applied.append(rule)
                 new_fact_added = True
 
@@ -386,4 +399,3 @@ if __name__ == "__main__":
         "\n"
         + ExplanationModule.explain_backward_goal(goal_to_check, is_proven, chain)
     )
-
