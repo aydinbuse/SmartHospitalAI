@@ -1,20 +1,14 @@
-import os
-import sys
-import random
 import csv
+import random
+from pathlib import Path
 
-# This file is in src/SmartHospital.Simulation/, so we go one folder up to reach src/
-SRC_FOLDER = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-PROJECT_FOLDER = os.path.abspath(os.path.join(SRC_FOLDER, ".."))
-ADVERSARIAL = os.path.join(SRC_FOLDER, "SmartHospital.Adversarial")
-OUTPUT_FILE = os.path.join(PROJECT_FOLDER, "results", "pruning-comparison.csv")
+from smarthospital.adversarial.game.kaynak import Kaynak
+from smarthospital.adversarial.game.durum import Durum
+from smarthospital.adversarial.evaluation.budama_analiz import karsilastir
 
-sys.path.insert(0, os.path.join(ADVERSARIAL, "Game"))
-sys.path.insert(0, os.path.join(ADVERSARIAL, "Evaluation"))
-
-from kaynak import Kaynak
-from durum import Durum
-from budama_analiz import karsilastir
+# This file is in src/smarthospital/simulation/, so the project folder is 3 folders up
+PROJECT_FOLDER = Path(__file__).resolve().parents[3]
+OUTPUT_FILE = PROJECT_FOLDER / "results" / "pruning-comparison.csv"
 
 CASES = [(4, 2), (4, 4), (5, 3), (5, 5), (6, 4), (6, 6), (7, 5), (8, 6)]
 
