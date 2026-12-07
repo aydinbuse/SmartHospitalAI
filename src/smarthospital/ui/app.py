@@ -25,12 +25,33 @@ def get_active_seed() -> int | None:
     return max(1, min(99999, raw_seed))
 
 
+def _enrich_patients_from_cases(scenario: dict, app_result: dict) -> None:
+    by_id = {
+        c.get("patient_id"): c
+        for c in (app_result.get("cases") or [])
+        if c.get("valid") and c.get("patient_id")
+    }
+    for p in scenario.get("patients") or []:
+        case = by_id.get(p.get("patient_id"))
+        if not case:
+            continue
+        triage = case.get("triage") or {}
+        inference = case.get("inference") or {}
+        if triage.get("urgency_score") is not None:
+            p["urgency_score"] = triage.get("urgency_score")
+        resource = inference.get("required_resource") or triage.get("required_resource")
+        if resource:
+            p["required_resource"] = resource
+
+
 def get_request_execution() -> tuple[dict, dict]:
     if not hasattr(g, "_scenario_ctx"):
         scenario_id = get_active_scenario_id()
         seed = get_active_seed()
         scenario = get_scenario(scenario_id, seed=seed)
         app_result = execute_scenario(scenario)
+        if app_result.get("connected"):
+            _enrich_patients_from_cases(scenario, app_result)
         g._scenario_ctx = (scenario, app_result)
     return g._scenario_ctx
 
@@ -45,12 +66,11 @@ def add_security_headers(response):
 
 @app.context_processor
 def inject_scenario_context():
-    scenario, app_result = get_request_execution()
+    scenario, _ = get_request_execution()
     return {
         "active_scenario_id": scenario["id"],
         "active_seed": scenario.get("seed"),
         "active_scenario": scenario,
-        "application_connected": bool(app_result.get("connected")),
     }
 
 
@@ -98,7 +118,6 @@ def index():
         chart_labels=CHART_LABELS,
         chart_values=_compute_chart_values(scenario, app_result),
         critical_threshold=CRITICAL_THRESHOLD,
-        app_result=app_result,
     )
 
 

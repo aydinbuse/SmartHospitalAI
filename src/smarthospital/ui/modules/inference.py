@@ -71,7 +71,6 @@ def get_inference_context(
     lead_inference = next((c for c in inference_cases if c["valid"]), inference_cases[0] if inference_cases else None)
 
     return {
-        "application_connected": bool(result.get("connected")),
         "application_error": result.get("error"),
         "inference_cases": inference_cases,
         "lead_inference": lead_inference,

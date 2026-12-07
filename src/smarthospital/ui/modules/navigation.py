@@ -1,18 +1,16 @@
+"""(integration.py) üzerindeki canlı hospital_graph
+ve A* rota çıktısını UI şablonu için biçimlendirir.
+"""
+
 from __future__ import annotations
 
 from typing import Any
 
-from smarthospital.ui.modules._bridge import execute_scenario, get_application_graph
-
-
-def _collect_edges(graf: Any) -> list[Any]:
-    adjacency = getattr(graf, "_adjacency", None)
-    if isinstance(adjacency, dict):
-        return [e for edge_list in adjacency.values() for e in edge_list]
-    collected: list[Any] = []
-    for node_id in graf.nodes:
-        collected.extend(graf.get_komsular(node_id))
-    return collected
+from smarthospital.ui.modules._bridge import (
+    execute_scenario,
+    get_application_graph,
+    get_unique_graph_edges,
+)
 
 
 def get_navigation_context(
@@ -68,8 +66,6 @@ def get_navigation_context(
 
     if graf is None:
         return {
-            "application_connected": bool(result.get("connected")),
-            "live_graph_active": False,
             "lead_patient_id": selected_pid or lead_patient.get("patient_id", "-"),
             "goal_display_label": route_data.get("goal_label") or "-",
             "start_label": "Application bekleniyor",
@@ -92,32 +88,17 @@ def get_navigation_context(
     goal_node = graf.get_node(goal_id)
 
     nodes_summary = [
-        {
-            "id": n.id,
-            "name": n.name,
-            "floor": n.floor,
-            "x": n.x,
-            "y": n.y,
-            "type_label": n.node_type.value,
-        }
+        {"id": n.id, "name": n.name, "floor": n.floor, "x": n.x, "y": n.y}
         for n in graf.nodes.values()
     ]
 
-    seen_edges: set[tuple[str, str]] = set()
     edges_summary: list[dict[str, Any]] = []
     vertical_edges: list[dict[str, Any]] = []
 
-    for e in _collect_edges(graf):
-        from_id = e.from_node.id
-        to_id = e.to_node.id
-        pair = tuple(sorted((from_id, to_id)))
-        if pair in seen_edges:
-            continue
-        seen_edges.add(pair)
-
+    for e in get_unique_graph_edges(graf):
         item = {
-            "from_id": from_id,
-            "to_id": to_id,
+            "from_id": e.from_node.id,
+            "to_id": e.to_node.id,
             "cost": round(e.cost, 1),
         }
         if e.from_node.floor == e.to_node.floor:
@@ -127,8 +108,6 @@ def get_navigation_context(
             vertical_edges.append(item)
 
     return {
-        "application_connected": bool(result.get("connected")),
-        "live_graph_active": True,
         "lead_patient_id": selected_pid or lead_patient.get("patient_id", "-"),
         "goal_display_label": route_data.get("goal_label") or goal_node.name,
         "start_label": f"{start_node.name} (Kat {start_node.floor})",

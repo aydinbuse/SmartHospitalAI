@@ -1,21 +1,22 @@
+"""modules/peas.py — Modül 1: Ajan & PEAS Analizi ve Ortam Karakterizasyonu
+"""
+
 from __future__ import annotations
 
 from typing import Any
 
-from smarthospital.ui.modules._bridge import execute_scenario, get_application_graph
+from smarthospital.ui.modules._bridge import (
+    execute_scenario,
+    get_application_graph,
+    get_unique_graph_edges,
+)
 
 
 def _graph_summary_text() -> str:
     graf = get_application_graph()
     if graf is None:
         return "2 katlı hastane yerleşkesi (canlı graf)"
-    node_count = len(graf.nodes)
-    adjacency = getattr(graf, "_adjacency", None)
-    if isinstance(adjacency, dict):
-        pairs = {tuple(sorted((e.from_node.id, e.to_node.id))) for lst in adjacency.values() for e in lst}
-    else:
-        pairs = {tuple(sorted((e.from_node.id, e.to_node.id))) for nid in graf.nodes for e in graf.get_komsular(nid)}
-    return f"2 katlı hastane yerleşkesi, {node_count} düğüm / {len(pairs)} çift yönlü bağlantı"
+    return f"2 katlı hastane yerleşkesi, {len(graf.nodes)} düğüm / {len(get_unique_graph_edges(graf))} çift yönlü bağlantı"
 
 
 def get_peas_context(

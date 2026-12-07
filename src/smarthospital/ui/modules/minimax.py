@@ -1,4 +1,4 @@
-"""run_resource_game çıktısını UI şablonuna bağlar.
+""" run_resource_game çıktısını UI şablonuna bağlar.
 """
 
 from __future__ import annotations
@@ -20,9 +20,7 @@ def get_minimax_context(
     game.setdefault("competitors", [])
 
     return {
-        "application_connected": bool(result.get("connected")),
         "application_error": result.get("error"),
         "karar_analizi": game,
         "competitors": game.get("competitors") or [],
-        "cases": result.get("cases") or [],
     }

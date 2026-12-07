@@ -1,5 +1,6 @@
-"""run_triage (Rol 9 to_full_dict) çıktısını UI şablonuna bağlar.
+""" run_triage (Rol 9 to_full_dict) çıktısını UI şablonuna bağlar.
 """
+
 from __future__ import annotations
 
 from typing import Any
@@ -63,17 +64,14 @@ def get_fuzzy_context(
             "urgency_score": triage.get("urgency_score", "-"),
             "urgency_level": triage.get("urgency_level", "-"),
             "triage_color": triage.get("triage_color", "-"),
-            "case_type": triage.get("case_type", "-"),
             "required_resource": triage.get("required_resource") or "Genel Takip",
             "memberships": _format_memberships(triage.get("input_memberships")),
             "rule_trace": _format_rule_trace(triage.get("rule_trace")),
-            "clipped_outputs": triage.get("clipped_outputs") or {},
         })
 
     lead_triage = next((c for c in triage_cases if c.get("valid")), triage_cases[0] if triage_cases else None)
 
     return {
-        "application_connected": bool(result.get("connected")),
         "application_error": result.get("error"),
         "triage_cases": triage_cases,
         "lead_triage": lead_triage,

@@ -1,3 +1,7 @@
+"""
+modules/_bridge.py — smarthospital.application (Rol 11) Güvenli Köprü Katmanı
+"""
+
 from __future__ import annotations
 
 import importlib
@@ -103,15 +107,29 @@ def sanitize_patient(raw: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def is_application_connected() -> bool:
-    return _ensure_application_module() is not None
-
-
 def get_application_graph() -> Any | None:
     app_mod = _ensure_application_module()
     if app_mod is None:
         return None
     return getattr(app_mod, "hospital_graph", None)
+
+
+def get_unique_graph_edges(graf: Any) -> list[Any]:
+    """Canlı graf üzerindeki çift yönlü tekrarsız fiziksel kenarları döndürür."""
+    adjacency = getattr(graf, "_adjacency", None)
+    raw_edges = (
+        [e for edge_list in adjacency.values() for e in edge_list]
+        if isinstance(adjacency, dict)
+        else [e for nid in graf.nodes for e in graf.get_komsular(nid)]
+    )
+    seen: set[tuple[str, str]] = set()
+    unique_edges: list[Any] = []
+    for edge in raw_edges:
+        pair = tuple(sorted((edge.from_node.id, edge.to_node.id)))
+        if pair not in seen:
+            seen.add(pair)
+            unique_edges.append(edge)
+    return unique_edges
 
 
 def execute_scenario(
@@ -130,8 +148,7 @@ def execute_scenario(
     if app_mod is None:
         return {
             "connected": False,
-            "error": _app_status_message or "SmartHospital.Application/integration.py yüklenemedi.",
-            "patient_count": len(patients),
+            "error": _app_status_message or "smarthospital.application.integration yüklenemedi.",
             "cases": [],
             "resource_game": {
                 "competition": False,
