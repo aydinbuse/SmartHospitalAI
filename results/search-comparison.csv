@@ -1,0 +1,37 @@
+start,goal,agent_type,algorithm,found,cost,optimal,expanded_nodes,time_ms,route_length
+acil,ameliyat1,koordinator,BFS,True,64.21,True,24,0.0477,6
+acil,ameliyat1,koordinator,DFS,True,156.57,False,21,0.0392,13
+acil,ameliyat1,koordinator,IDS,True,64.21,True,69,0.096,6
+acil,ameliyat1,koordinator,UCS,True,64.21,True,22,0.0744,6
+acil,ameliyat1,koordinator,Greedy Best-First (SLD),True,64.21,True,9,0.0392,6
+acil,ameliyat1,koordinator,A* (SLD),True,64.21,True,13,0.0686,6
+acil,ameliyat1,robot,BFS,True,104.21,True,22,0.0535,9
+acil,ameliyat1,robot,DFS,True,156.57,False,19,0.0508,13
+acil,ameliyat1,robot,IDS,True,104.21,True,115,0.2484,9
+acil,ameliyat1,robot,UCS,True,104.21,True,20,0.0697,9
+acil,ameliyat1,robot,Greedy Best-First (SLD),True,104.21,True,16,0.0996,9
+acil,ameliyat1,robot,A* (SLD),True,104.21,True,16,0.1243,9
+triyaj,ybu,koordinator,BFS,True,73.64,True,17,0.0629,6
+triyaj,ybu,koordinator,DFS,True,166.0,False,17,0.0382,13
+triyaj,ybu,koordinator,IDS,True,73.64,True,57,0.1045,6
+triyaj,ybu,koordinator,UCS,True,73.64,True,21,0.0867,6
+triyaj,ybu,koordinator,Greedy Best-First (SLD),True,73.64,True,14,0.0969,6
+triyaj,ybu,koordinator,A* (SLD),True,73.64,True,16,0.0798,6
+giris,ybu_oda2,robot,BFS,True,126.0,True,21,0.0453,9
+giris,ybu_oda2,robot,DFS,True,133.64,False,17,0.0383,11
+giris,ybu_oda2,robot,IDS,True,126.0,True,117,0.2871,9
+giris,ybu_oda2,robot,UCS,True,126.0,True,23,0.1066,9
+giris,ybu_oda2,robot,Greedy Best-First (SLD),True,126.0,True,16,0.0706,9
+giris,ybu_oda2,robot,A* (SLD),True,126.0,True,17,0.0913,9
+giris,hasta_oda2,koordinator,BFS,True,78.03,True,20,0.0402,7
+giris,hasta_oda2,koordinator,DFS,True,154.08,False,25,0.0575,12
+giris,hasta_oda2,koordinator,IDS,True,78.03,True,73,0.12,7
+giris,hasta_oda2,koordinator,UCS,True,78.03,True,20,0.0548,7
+giris,hasta_oda2,koordinator,Greedy Best-First (SLD),True,110.39,False,8,0.0319,8
+giris,hasta_oda2,koordinator,A* (SLD),True,78.03,True,16,0.0682,7
+triyaj,bekleme,koordinator,BFS,True,20.0,True,5,0.0105,3
+triyaj,bekleme,koordinator,DFS,True,20.0,True,3,0.0056,3
+triyaj,bekleme,koordinator,IDS,True,20.0,True,8,0.0081,3
+triyaj,bekleme,koordinator,UCS,True,20.0,True,5,0.0121,3
+triyaj,bekleme,koordinator,Greedy Best-First (SLD),True,20.0,True,3,0.0114,3
+triyaj,bekleme,koordinator,A* (SLD),True,20.0,True,3,0.0139,3

@@ -1,6 +1,9 @@
 import unittest
 
-from smarthospital.application.integration import run_case, run_scenario, run_resource_game, find_destination, hospital_graph
+from smarthospital.application.integration import (
+    run_case, run_scenario, run_resource_game, find_destination, hospital_graph,
+    get_map_data, compare_routes,
+)
 from smarthospital.simulation.patient_generator import generate_patients
 
 CHEST_PAIN_PATIENT = {
@@ -65,6 +68,22 @@ class TestIntegration(unittest.TestCase):
         self.assertEqual(goal, "mudahale1")
         goal, label = find_destination(None, "Yeşil")
         self.assertEqual(goal, "bekleme")
+
+    def test_map_data_matches_graph(self):
+        map_data = get_map_data()
+        self.assertEqual(len(map_data["nodes"]), len(hospital_graph.nodes))
+        self.assertEqual(map_data["floor_0_count"] + map_data["floor_1_count"], len(map_data["nodes"]))
+        for edge in map_data["edges"]:
+            self.assertIn(edge["from_id"], hospital_graph.nodes)
+            self.assertIn(edge["to_id"], hospital_graph.nodes)
+
+    def test_compare_routes_has_six_algorithms(self):
+        comparison = compare_routes("giris", "hasta_oda2", timing_runs=10)
+        self.assertEqual(len(comparison["algorithms"]), 6)
+        for item in comparison["algorithms"]:
+            self.assertTrue(item["found"])
+            if item["algorithm"].startswith(("UCS", "A*")):
+                self.assertTrue(item["optimal"])
 
 
 if __name__ == "__main__":
