@@ -24,9 +24,8 @@ python tests/SmartHospital.Search.Tests/test_uninformed_search.py
 python tests/SmartHospital.Search.Tests/test_informed_search.py
 python tests/SmartHospital.Fuzzy.Tests/test_fuzzy_triage.py
 python -m smarthospital.adversarial.game.test_minimax
+python tests/SmartHospital.Integration.Tests/test_integration.py -v
 ```
-
-Entegrasyon testleri Rol 11 tarafından yeni mimaride doğrulanacaktır.
 
 ## Test grupları
 
@@ -40,3 +39,18 @@ Entegrasyon testleri Rol 11 tarafından yeni mimaride doğrulanacaktır.
 | `SmartHospital.Integration.Tests` | 11 ve ilgili roller | Veri uyumu, uçtan uca senaryo |
 
 Örnekler için `data/examples` içindeki **sentetik** girdileri kullanabilirsiniz. Başarılı test yapılmadan belgelerde 'geçti' yazılmamalı.
+
+## Yeni mimaride son çalıştırma (Rol 11)
+
+Tüm testler `refactor/python-package-structure` dalında, yeni paket yapısıyla (`PYTHONPATH=src`) çalıştırıldı.
+
+| Test dosyası | Rol | Sonuç |
+|---|---|---|
+| `src/smarthospital/agent/tests/test_hospital_graph.py` | 2 | 31 test, hepsi geçti |
+| `tests/SmartHospital.Search.Tests/test_uninformed_search.py` | 3 | 4 test, hepsi geçti |
+| `tests/SmartHospital.Search.Tests/test_informed_search.py` | 4 | 7 test, hepsi geçti |
+| `src/smarthospital/adversarial/game/test_minimax.py` | 5 | Geçti |
+| `tests/SmartHospital.Fuzzy.Tests/test_fuzzy_triage.py` | 9 | 10 test, hepsi geçti |
+| `tests/SmartHospital.Integration.Tests/test_integration.py` | 11 | 10 test, hepsi geçti |
+
+`SmartHospital.Inference.Tests` ve `SmartHospital.Adversarial.Tests` klasörlerinde henüz test dosyası yok. Minimax ve Alfa-Beta'nın aynı değeri bulduğu ve Inference'ın üretilen hastaları kabul ettiği integration testleriyle kontrol ediliyor.
