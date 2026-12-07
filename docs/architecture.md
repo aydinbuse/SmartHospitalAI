@@ -1,7 +1,7 @@
 # Sistem mimarisi — Rol 1 (plan / ortak tartışma)
 
 ## Proje sınırı
-Hastane içinde acil vaka/robot hareketini temsil eden bir **simülasyon** geliştirilecek. Zorunlu beş modül: PEAS + graf, arama, Minimax/Alfa-Beta, mantıksal çıkarım ve bulanık triyaj. Tıbbi kararlar gerçek hasta tedavisi için kullanılmayacak.
+Hastane içinde acil vaka/robot hareketini temsil eden bir **simülasyon** geliştirilmektedir. Zorunlu beş modül: PEAS + graf, arama, Minimax/Alfa-Beta, mantıksal çıkarım ve bulanık triyaj. Tıbbi kararlar gerçek hasta tedavisi için kullanılmayacak.
 
 ## Mantıksal bileşenler ve veri yönü
 
@@ -9,7 +9,7 @@ Hastane içinde acil vaka/robot hareketini temsil eden bir **simülasyon** geli�
              Kullanıcı / demo senaryosu
                         |
                         v
-                UI (Rol 10, henüz yok)
+                UI (Rol 10, Flask)
                         |
                         v
            Application + Simulation (11)
@@ -44,15 +44,15 @@ Hastane içinde acil vaka/robot hareketini temsil eden bir **simülasyon** geli�
 | Fuzzy | Risk/aciliyet katsayısı | Application, UI, kaynak oyununa gereken alanlar *varsa* | 9 / 11 |
 | Adversarial | Karar + Minimax/Alfa-Beta karşılaştırması | Application / UI / rapor | 5–6 / 11 |
 
-`src/SmartHospital.Core` tüm modüllerin **ortak konuşma biçimi** için ayrılmıştır. Giriş/çıkış alanları henüz kesin değildir; [module-contracts.md](module-contracts.md) üzerinde ilgili rollerle kararlaştırılacak.
+`src/smarthospital/core` tüm modüllerin **ortak konuşma biçimi** için ayrılmıştır. Giriş/çıkış alanları henüz kesin değildir; [module-contracts.md](module-contracts.md) üzerinde ilgili rollerle kararlaştırılacak.
 
 ## Bağımlılık sınırları (mimari öneri)
 - Core başka alan modülüne bağımlı değildir.
-- Agent, Search, Adversarial, Inference ve Fuzzy ortak Python veri yapılarını Core'dan kullanır; algoritmalar birbirinin iç koduna bağımlı olmayacak şekilde tasarlanır.
+- Agent, Search, Adversarial, Inference ve Fuzzy gerektiğinde Core üzerinden ortak Python veri yapılarını kullanacak şekilde tasarlanır; algoritmalar birbirinin iç koduna bağımlı olmayacak şekilde tasarlanır.
 - Application modülleri çağırır ve sonuçları birleştirir; Simulation tekrarlanabilir senaryoları koşturur.
 - UI sadece Application ile iletişim kurar; algoritma mantığı ekrana taşınmaz.
 
-Bu **katmanlama senin rolün kapsamında önerdiğin başlangıç mimarisidir**; ekip tarafından onaylanmayan Python veri modelleri veya fonksiyon imzaları dayatılmış değildir. UI teknoloji seçimi, ortak veri tipleri ve gerçek çağrı sırası açık kararlardır.
+Bu **katmanlama projenin hedef katman mimarisidir**; ekip tarafından onaylanmayan Python veri modelleri veya fonksiyon imzaları dayatılmış değildir. UI için Flask kullanılmaktadır. Nihai veri sözleşmeleri ve çağrı sırası entegrasyon sırasında doğrulanacaktır.
 
 ## Birleşim noktasında gerekli kontroller
 1. Hasta ve vaka kimlikleri modüllerde aynı olmalı.

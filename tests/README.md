@@ -1,19 +1,32 @@
 # Test ve entegrasyon planı — Rol 11 koordinasyonunda
 
-## Test framework'ü: `unittest`
+## Test yöntemleri
 
-Projede Python'un standart kütüphanesindeki **`unittest`** kullanılacaktır.
+Projede unittest, assert tabanlı testler ve gerektiğinde pytest kullanılmaktadır.
 
 **Neden?**
-- Ek kurulum gerektirmez, Python ile birlikte gelir.
-- Mevcut Fuzzy ve Search testleri zaten `unittest` ile yazılmıştır.
+- unittest Python ile birlikte gelir; pytest ayrı kurulum gerektirebilir.
+- Fuzzy ve bilgisiz arama testlerinde unittest kullanılır.
 
 **Kurallar:**
-- Test dosyaları `tests/` klasöründe olmalı.
+- Testler tests/ veya ilgili modülün test alanında bulunabilir.
 - Dosya adları `test_` ile başlamalı (örnek: `test_a_star.py`).
-- Test sınıfları `unittest.TestCase` sınıfından türetilmeli.
+- Testler kullanılan test yöntemine uygun yazılmalıdır.
 
-**Çalıştırma komutu:** Klasör/import yapısı kararından sonra buraya eklenecek.
+## Çalıştırma
+
+Proje ana dizininden PYTHONPATH=src ayarlanmalıdır.
+İşletim sistemine uygun ayar için [ana README](../README.md) dosyasına bakın.
+
+```bash
+python -m pytest src/smarthospital/agent/tests/test_hospital_graph.py -v
+python tests/SmartHospital.Search.Tests/test_uninformed_search.py
+python tests/SmartHospital.Search.Tests/test_informed_search.py
+python tests/SmartHospital.Fuzzy.Tests/test_fuzzy_triage.py
+python -m smarthospital.adversarial.game.test_minimax
+```
+
+Entegrasyon testleri Rol 11 tarafından yeni mimaride doğrulanacaktır.
 
 ## Test grupları
 

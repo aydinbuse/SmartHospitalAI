@@ -1,4 +1,4 @@
-# SmartHospital.Simulation — Rol 11
+# smarthospital.simulation — Rol 11
 
 **Amaç:** Tekrarlanabilir demo senaryoları, entegrasyon kontrolü ve karşılaştırma çalıştırma.
 
@@ -8,4 +8,4 @@
 
 **Başlangıç görevi:** Gerçek başarısızlıkları da kaydedin; ölçüm olmadan uydurma CSV üretmeyin.
 
-`*.cs` dosyaları şu an **yalnızca planlama yorumları** içerir. Çalışan kod ve nihai C# imzaları öğrencilerce geliştirilecek. Ortak veri noktaları için [veri sözleşmelerine](../../docs/module-contracts.md), genel akış için [mimariye](../../docs/architecture.md) bakın.
+Simülasyon modülü Python ile geliştirilmektedir. Entegrasyon ve karşılaştırma senaryoları Rol 11 tarafından doğrulanır. Ortak veri noktaları için [veri sözleşmelerine](../../../docs/module-contracts.md), genel akış için [mimariye](../../../docs/architecture.md) bakın.

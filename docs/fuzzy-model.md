@@ -2,7 +2,7 @@
 
 ## Girişler ve birimleri
 
-Modül (`src/SmartHospital.Fuzzy/`), harici kütüphane kullanmadan saf Python ile geliştirilmiştir. Hasta triyajı için klinik ölçümlerden gelen **4 giriş değişkeni** tanımlanmıştır:
+Modül (`src/smarthospital/fuzzy/`), harici kütüphane kullanmadan saf Python ile geliştirilmiştir. Hasta triyajı için klinik ölçümlerden gelen **4 giriş değişkeni** tanımlanmıştır:
 
 | Değişken (Kod Adı) | Açıklama | Birim | Evren Kümesi | Dilsel Kümeler |
 | --- | --- | --- | --- | --- |

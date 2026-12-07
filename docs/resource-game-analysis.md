@@ -29,13 +29,13 @@ Sıra `"MAX"` (Acil Vaka Triyaj Masası) tarafındaysa kalan en kritik kaynağı
 - Derinlik 3: Sonuç 6 (16 düğüm)
 
 ## Aynı ağaçta Minimax/Alfa-Beta karşılaştırması
-`src/SmartHospital.Adversarial/Evaluation/budama_analiz.py` modülü kullanılarak standart Minimax (`en_iyi_hamle_bul`) ve Alfa-Beta Budama (`alpha_beta_en_iyi_hamle`) algoritmaları **birebir aynı başlangıç durumu, aynı statik değerlendirme fonksiyonu ve aynı derinlik sınırında** çalıştırılmıştır.
+`src/smarthospital/adversarial/evaluation/budama_analiz.py` modülü kullanılarak standart Minimax (`en_iyi_hamle_bul`) ve Alfa-Beta Budama (`alpha_beta_en_iyi_hamle`) algoritmaları **birebir aynı başlangıç durumu, aynı statik değerlendirme fonksiyonu ve aynı derinlik sınırında** çalıştırılmıştır.
 
 * **Doğruluk Tutarlılığı (`tutarli_mi`):** Alfa-Beta budama algoritması, ağacın sonucunu değiştirmeyecek dalları elediği için tüm senaryo ve derinliklerde Minimax ile **birebir aynı optimal fayda puanını ve aynı en iyi hamleyi** üretmektedir.
-* **Arayüz Entegrasyonu:** `Evaluation/senaryo_ve_gui.py` içerisindeki `gui_icin_karar_analizi()` fonksiyonu üzerinden `coklu_travma`, `yogun_bakim_krizi` ve `gece_nobeti` senaryoları için kıyaslama metrikleri düz sözlük (`dict`) formatında dışa aktarılmaktadır.
+* **Arayüz Entegrasyonu:** `evaluation/senaryo_ve_gui.py` içerisindeki `gui_icin_karar_analizi()` fonksiyonu üzerinden `coklu_travma`, `yogun_bakim_krizi` ve `gece_nobeti` senaryoları için kıyaslama metrikleri düz sözlük (`dict`) formatında dışa aktarılmaktadır.
 
 ## Budanan düğümler ve tasarruf
-Alfa-Beta budama prosedürü (`Evaluation/alfa_beta.py`), MAX düğümlerinde `beta <= alpha` koşulu sağlandığında **Beta kesmesi**, MIN düğümlerinde `beta <= alpha` koşulu sağlandığında **Alfa kesmesi** uygulayarak kalan alt dalları ziyaret etmez.
+Alfa-Beta budama prosedürü (`evaluation/alfa_beta.py`), MAX düğümlerinde `beta <= alpha` koşulu sağlandığında **Beta kesmesi**, MIN düğümlerinde `beta <= alpha` koşulu sağlandığında **Alfa kesmesi** uygulayarak kalan alt dalları ziyaret etmez.
 
 Arama tasarrufu oranı şu formülle hesaplanır:
 
