@@ -1,5 +1,5 @@
 """
-Role 8 - Inference Engine (Çıkarım Motoru) & Explanation Module (Açıklama Modülü)
+Role  8 - Inference Engine (Çıkarım Motoru) & Explanation Module (Açıklama Modülü)
 ISE 315 - Smart Hospital & Triage AI
 """
 
