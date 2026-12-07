@@ -40,7 +40,7 @@ def _acil_koordinator_peas() -> None:
     print("  [E] ENVIRONMENT (Ortam)")
     print("  ─────────────────────────────────────────────")
     print("  • 2 katlı hastane yerleşkesi (25 düğüm, 31 fiziksel bağlantı / 62 yönlü kenar)")
-    print("  • Dinamik ortam: yatak dolulukları anlık değişir")
+    print("  • Dinamik ortam: yol bağlantıları engeller nedeniyle kapatılabilir veya yeniden açılabilir")
     print("  • Çoklu ajan: diğer koordinatörler ve robot ajanlarla paylaşımlı")
     print("  • Kısmi gözlemlenebilir: tüm odaların anlık durumu bilinmeyebilir")
     print()
@@ -149,8 +149,8 @@ def _ortam_karakterizasyonu() -> None:
 
         ("Determinizm",
          "STOKASTİK",
-         "Koridor yoğunluğu, yatak müsaitliği ve hasta akışı\n"
-         "   önceden kesin olarak bilinemez; rastlantısallık içerir."),
+         "Koridor yoğunluğu ve anlık engeller önceden kesin olarak\n"
+         "   bilinemez; rastlantısallık içerir."),
 
         ("Zaman yapısı",
          "ARDIŞIK (Sequential)",
@@ -159,8 +159,8 @@ def _ortam_karakterizasyonu() -> None:
 
         ("Dinamiklik",
          "DİNAMİK",
-         "Ajan düşünürken ortam değişebilir: yeni hasta gelişi,\n"
-         "   yatak dolması, personel değişimi gibi olaylar anlık gerçekleşir."),
+         "Ajan karar verirken hastane bağlantıları engeller nedeniyle\n"
+         "   geçici olarak kapatılabilir veya tekrar açılabilir. Bu durumda rota yeniden hesaplanabilir."),
 
         ("Süreklilik",
          "AYRIK (Discrete)",
