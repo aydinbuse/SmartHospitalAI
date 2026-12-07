@@ -4,13 +4,45 @@ ve A* rota çıktısını UI şablonu için biçimlendirir.
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 from smarthospital.ui.modules._bridge import (
+    _ensure_application_module,
     execute_scenario,
     get_application_graph,
     get_unique_graph_edges,
 )
+
+_logger = logging.getLogger(__name__)
+
+
+def _comparison_rows(start_id: Any, goal_id: Any, agent_type: str) -> list[dict[str, Any]] | None:
+    """Runs compare_routes (Rol 11) and turns the six algorithm results into table rows."""
+    app_mod = _ensure_application_module()
+    compare_routes = getattr(app_mod, "compare_routes", None) if app_mod is not None else None
+    if compare_routes is None or not start_id or not goal_id:
+        return None
+
+    try:
+        comparison = compare_routes(start_id, goal_id, agent_type=agent_type)
+    except Exception as exc:
+        _logger.warning("compare_routes calistirilamadi (%s): %s", type(exc).__name__, exc)
+        return None
+
+    rows = []
+    for item in comparison["algorithms"]:
+        rows.append({
+            "name": item["algorithm"],
+            "route": " -> ".join(item["route"]) if item["found"] else "Rota bulunamadı",
+            "cost": item["cost"] if item["found"] else "-",
+            "expanded": item["expanded_nodes"],
+            "time_ms": item["time_ms"],
+        })
+
+    # A* must stay in the first row: the page draws the first row's route on the map
+    rows.sort(key=lambda row: not row["name"].startswith("A*"))
+    return rows
 
 
 def get_navigation_context(
@@ -56,13 +88,16 @@ def get_navigation_context(
             "time_ms": "-",
         }
 
-    algorithms = [
-        astar_row,
-        {"name": "BFS", "route": "Rol 3 dosya yerleşimi bekleniyor", "cost": "-", "expanded": "-", "time_ms": "-"},
-        {"name": "DFS / IDS", "route": "Rol 3 dosya yerleşimi bekleniyor", "cost": "-", "expanded": "-", "time_ms": "-"},
-        {"name": "UCS", "route": "Rol 3 dosya yerleşimi bekleniyor", "cost": "-", "expanded": "-", "time_ms": "-"},
-        {"name": "Greedy", "route": "Rol 3 dosya yerleşimi bekleniyor", "cost": "-", "expanded": "-", "time_ms": "-"},
-    ]
+    algorithms = _comparison_rows(
+        route_data.get("start"),
+        route_data.get("goal"),
+        route_data.get("agent_type") or "koordinator",
+    )
+    if algorithms is None:
+        # compare_routes could not run: keep the A* row and show the others as waiting
+        algorithms = [astar_row]
+        for name in ("BFS", "DFS", "IDS", "UCS", "Greedy"):
+            algorithms.append({"name": name, "route": "Karşılaştırma bekleniyor", "cost": "-", "expanded": "-", "time_ms": "-"})
 
     if graf is None:
         return {
