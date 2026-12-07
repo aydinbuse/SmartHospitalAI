@@ -1,9 +1,13 @@
+import time
+
 from smarthospital.inference.engine.inference_and_explanation import InferenceEngine, ExplanationModule
 from smarthospital.fuzzy.engine.fuzzy_triage_engine import FuzzyTriageEngine
 from smarthospital.adversarial.game.hasta_adaptor import hastalardan_kaynak_uret
 from smarthospital.adversarial.evaluation.senaryo_ve_gui import gui_icin_karar_analizi
 from smarthospital.agent.graph.hospital_graph import HastaneGraf
 from smarthospital.search.informed.a_star import a_star_search
+from smarthospital.search.informed.greedy_best_first import greedy_best_first_search
+from smarthospital.search.uninformed.uninformed_search import run_all_uninformed
 
 inference_engine = InferenceEngine()
 fuzzy_engine = FuzzyTriageEngine()
@@ -184,6 +188,102 @@ def run_scenario(patients, depth=4, agent_type="koordinator"):
         "patient_count": len(patients),
         "cases": cases,
         "resource_game": game,
+    }
+
+
+def get_map_data():
+    """Returns the hospital map (Role 2) as one dict for the UI."""
+    nodes = []
+    floor_0_count = 0
+    floor_1_count = 0
+    for node in hospital_graph.nodes.values():
+        nodes.append({
+            "id": node.id,
+            "name": node.name,
+            "floor": node.floor,
+            "x": node.x,
+            "y": node.y,
+        })
+        if node.floor == 0:
+            floor_0_count += 1
+        else:
+            floor_1_count += 1
+
+    # Each connection is stored in both directions, so we keep only one of them
+    edges = []
+    seen = set()
+    for node_id in hospital_graph.nodes:
+        for edge in hospital_graph.get_komsular(node_id):
+            pair = tuple(sorted([edge.from_node.id, edge.to_node.id]))
+            if pair in seen:
+                continue
+            seen.add(pair)
+            edges.append({
+                "from_id": edge.from_node.id,
+                "to_id": edge.to_node.id,
+                "cost": round(edge.cost, 2),
+                "from_floor": edge.from_node.floor,
+                "to_floor": edge.to_node.floor,
+                "is_vertical": edge.from_node.floor != edge.to_node.floor,
+                "is_elevator": edge.is_elevator,
+            })
+
+    return {
+        "nodes": nodes,
+        "edges": edges,
+        "blocked_edges": hospital_graph.kapali_baglantilar(),
+        "floor_0_count": floor_0_count,
+        "floor_1_count": floor_1_count,
+    }
+
+
+def compare_routes(start, goal, agent_type="koordinator", timing_runs=1000):
+    """Runs all six search algorithms (Roles 3 and 4) on the same start and goal."""
+    algorithms = []
+
+    # Role 3 (BFS, DFS, IDS, UCS) returns dicts; its time is already the average of 1000 runs
+    for result in run_all_uninformed(hospital_graph, start, goal, ajan_turu=agent_type):
+        algorithms.append({
+            "algorithm": result["algoritma_adi"],
+            "found": result["bulundu"],
+            "route": result["rota"],
+            "cost": round(result["toplam_maliyet"], 2),
+            "expanded_nodes": result["genisletilen_dugum_sayisi"],
+            "time_ms": round(result["islem_suresi_ms"], 4),
+        })
+
+    # Role 4 (Greedy, A*) returns RouteResult objects; we measure it the same way as Role 3
+    for search_function in (greedy_best_first_search, a_star_search):
+        start_time = time.perf_counter()
+        for _ in range(timing_runs):
+            result = search_function(hospital_graph, start, goal, ajan_turu=agent_type)
+        average_ms = (time.perf_counter() - start_time) * 1000 / timing_runs
+        algorithms.append({
+            "algorithm": result.algoritma_adi,
+            "found": result.bulundu,
+            "route": result.rota,
+            "cost": round(result.toplam_maliyet, 2),
+            "expanded_nodes": result.genisletilen_dugum_sayisi,
+            "time_ms": round(average_ms, 4),
+        })
+
+    # Algorithms that found the cheapest route are optimal
+    found_costs = []
+    for item in algorithms:
+        if item["found"]:
+            found_costs.append(item["cost"])
+    for item in algorithms:
+        item["optimal"] = bool(found_costs) and item["found"] and item["cost"] == min(found_costs)
+
+    start_node = hospital_graph.get_node(start)
+    goal_node = hospital_graph.get_node(goal)
+    return {
+        "start": {"id": start, "name": start_node.name, "floor": start_node.floor},
+        "goal": {"id": goal, "name": goal_node.name, "floor": goal_node.floor},
+        "agent_type": agent_type,
+        "sld_distance": round(hospital_graph.sld(start, goal), 2),
+        "manhattan_distance": round(hospital_graph.manhattan(start, goal), 2),
+        "algorithms": algorithms,
     }
 
 
