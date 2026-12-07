@@ -1,5 +1,5 @@
-from Membership.fuzzy_set import FuzzySet
-from Membership.fuzzy_variable import FuzzyVariable
+from smarthospital.fuzzy.membership.fuzzy_set import FuzzySet
+from smarthospital.fuzzy.membership.fuzzy_variable import FuzzyVariable
 
 
 class TriageVariables:

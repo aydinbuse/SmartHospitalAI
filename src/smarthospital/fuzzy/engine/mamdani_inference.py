@@ -1,6 +1,6 @@
-from Membership.triage_variables import TriageVariables
-from Rules.fuzzy_rule_base import FuzzyRuleBase
-from Engine.fuzzifier import Fuzzifier
+from smarthospital.fuzzy.membership.triage_variables import TriageVariables
+from smarthospital.fuzzy.rules.fuzzy_rule_base import FuzzyRuleBase
+from smarthospital.fuzzy.engine.fuzzifier import Fuzzifier
 
 
 class MamdaniInference:
@@ -49,4 +49,8 @@ class MamdaniInference:
                     "firing_strength": round(firing_strength, 4),
                 })
 
-        return clipped_outputs, rule_trace
+        rounded_memberships = {
+            var: {label: round(val, 4) for label, val in sets.items()}
+            for var, sets in memberships.items()
+        }
+        return clipped_outputs, rule_trace, rounded_memberships
