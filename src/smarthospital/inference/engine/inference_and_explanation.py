@@ -4,13 +4,7 @@ ISE 315 - Smart Hospital & Triage AI
 """
 
 from dataclasses import dataclass, field
-from pathlib import Path
-import sys
 from typing import Any
-
-_SRC_DIR = str(Path(__file__).resolve().parents[3])
-if _SRC_DIR not in sys.path:
-    sys.path.insert(0, _SRC_DIR)
 
 from smarthospital.inference.medical_knowledge_base import (
     INTERMEDIATE_FIELDS,
