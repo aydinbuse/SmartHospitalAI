@@ -27,6 +27,7 @@
                         <tr>
                             <th>Hasta ID</th>
                             <th>Vaka Tipi</th>
+                            <th>Yaş</th>
                             <th>İstenen Kaynak / Birim</th>
                             <th>Ateş (°C)</th>
                             <th>Nabız</th>
@@ -41,7 +42,8 @@
                         <tr>
                             <td class="fw-semibold text-nowrap">{{ p.patient_id }}</td>
                             <td class="text-break">{{ p.case_type }}</td>
-                            <td class="text-break">{{ p.required_resource }}</td>
+                            <td class="text-nowrap">{{ p.age if p.age is not none else "-" }}</td>
+                            <td class="text-break">{{ p.required_resource if p.required_resource else "-" }}</td>
                             <td class="text-nowrap">{{ p.temperature if p.temperature is not none else "-" }}</td>
                             <td class="text-nowrap">{{ p.pulse if p.pulse is not none else "-" }}</td>
                             <td class="text-nowrap">{{ p.pain if p.pain is not none else "-" }}</td>

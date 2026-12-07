@@ -10,35 +10,65 @@
         {% include "_module_common.html" %}
     {% endwith %}
 
-    <!-- Çıkarım Yöntemi & Bilgi Tabanı Özeti -->
+    <!-- Çıkarım Özeti & Açıklama -->
     <div class="col-lg-5">
         <div class="card bg-white border shadow-sm rounded-3 h-100">
-            <div class="card-header bg-white border-bottom fw-semibold d-flex justify-content-between align-items-center py-3" style="color: #0F172A;">
-                <span>Çıkarım Motoru &amp; Zincirleme</span>
-                <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">modules/inference.py Bekleniyor</span>
+            <div class="card-header bg-white border-bottom fw-semibold py-3" style="color: #0F172A;">
+                <span>Çıkarım Motoru &amp; Açıklama</span>
             </div>
             <div class="card-body p-4 small">
-                <div class="p-3 rounded-3 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
-                    <div class="fw-semibold text-dark mb-1">Entegrasyon Noktası</div>
-                    <div class="text-muted">
-                        <code>modules/inference.py</code> bağlandığında gerçekler (facts), tetiklenen kural sırası, hedef birim/aksiyon önerisi ve hipotez doğrulaması buraya aktarılacaktır.
-                    </div>
-                </div>
+                {% if application_error %}
+                <div class="alert alert-warning py-2 small mb-3">{{ application_error }}</div>
+                {% endif %}
 
-                <ul class="list-group list-group-flush">
+                {% if lead_inference %}
+                <ul class="list-group list-group-flush mb-3">
                     <li class="list-group-item px-0 d-flex justify-content-between">
-                        <span class="text-muted">İleri Zincirleme (Forward)</span>
-                        <span class="fw-semibold text-dark">Entegrasyon bekleniyor</span>
+                        <span class="text-muted">Öncü Hasta</span>
+                        <span class="fw-semibold text-dark">{{ lead_inference.patient_id }}</span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Doğrulama (Forward)</span>
+                        <span class="fw-semibold {{ 'text-success' if lead_inference.valid else 'text-danger' }}">
+                            {{ "Geçerli" if lead_inference.valid else "Geçersiz Veri" }}
+                        </span>
                     </li>
                     <li class="list-group-item px-0 d-flex justify-content-between">
                         <span class="text-muted">Geri Zincirleme (Backward)</span>
-                        <span class="fw-semibold text-dark">Entegrasyon bekleniyor</span>
+                        <span class="fw-semibold text-dark">
+                            {{ "Kanıtlandı" if lead_inference.backward_proven else "Kanıtlanmadı / Kaynak Yok" }}
+                        </span>
                     </li>
                     <li class="list-group-item px-0 d-flex justify-content-between">
-                        <span class="text-muted">Çıkarılan Sonuç / Hedef Birim</span>
-                        <span class="fw-semibold text-dark">Entegrasyon bekleniyor</span>
+                        <span class="text-muted">Çıkarılan Hedef Kaynak</span>
+                        <span class="fw-semibold text-dark">{{ lead_inference.required_resource or "Özel kaynak yok" }}</span>
                     </li>
                 </ul>
+
+                {% if lead_inference.errors %}
+                <div class="alert alert-danger py-2 small mb-3">
+                    {{ lead_inference.errors | join(", ") }}
+                </div>
+                {% endif %}
+
+                {% if lead_inference.explanation %}
+                <div class="p-3 rounded-3 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                    <div class="fw-semibold text-dark mb-1">Neden Bu Karar Verildi?</div>
+                    <div class="text-muted text-break" style="white-space: pre-line;">{{ lead_inference.explanation }}</div>
+                </div>
+                {% endif %}
+
+                {% if lead_inference.facts_list %}
+                <div class="fw-semibold text-dark mb-2">Çıkarılan Gerçekler (Facts)</div>
+                <div class="d-flex flex-wrap gap-1">
+                    {% for f in lead_inference.facts_list %}
+                    <span class="badge bg-light text-dark border">{{ f.key }}: {{ f.value }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% else %}
+                <div class="text-muted">Senaryo için çıkarım verisi bulunmuyor.</div>
+                {% endif %}
             </div>
         </div>
     </div>
@@ -46,39 +76,38 @@
     <!-- Tetiklenen Kurallar Tablosu -->
     <div class="col-lg-7">
         <div class="card bg-white border shadow-sm rounded-3 h-100">
-            <div class="card-header bg-white border-bottom fw-semibold py-3" style="color: #0F172A;">
-                Tetiklenen Klinik Kurallar &amp; Çıkarım Adımları
+            <div class="card-header bg-white border-bottom fw-semibold py-3 d-flex justify-content-between align-items-center" style="color: #0F172A;">
+                <span>Tetiklenen Klinik Kurallar &amp; Çıkarım Adımları</span>
+                <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">{{ all_steps|length }} Adım</span>
             </div>
             <div class="card-body p-4">
                 <div class="table-responsive">
                     <table class="table table-bordered align-middle mb-0 small">
                         <thead class="table-clinic-head">
                             <tr>
+                                <th>Hasta</th>
                                 <th>Kural ID</th>
                                 <th>Koşul (EĞER)</th>
                                 <th>Sonuç (İSE)</th>
-                                <th>Durum</th>
+                                <th>Öncelik</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td class="fw-semibold">K1</td>
-                                <td class="text-muted">Entegrasyon bekleniyor</td>
-                                <td class="text-muted">Entegrasyon bekleniyor</td>
-                                <td class="text-muted">Bekleniyor</td>
-                            </tr>
-                            <tr>
-                                <td class="fw-semibold">K2</td>
-                                <td class="text-muted">Entegrasyon bekleniyor</td>
-                                <td class="text-muted">Entegrasyon bekleniyor</td>
-                                <td class="text-muted">Bekleniyor</td>
-                            </tr>
-                            <tr>
-                                <td class="fw-semibold">K3</td>
-                                <td class="text-muted">Entegrasyon bekleniyor</td>
-                                <td class="text-muted">Entegrasyon bekleniyor</td>
-                                <td class="text-muted">Bekleniyor</td>
-                            </tr>
+                            {% if all_steps %}
+                                {% for step in all_steps %}
+                                <tr>
+                                    <td class="fw-semibold text-nowrap">{{ step.patient_id }}</td>
+                                    <td class="fw-semibold text-nowrap">{{ step.rule_id }}</td>
+                                    <td class="text-muted text-break">{{ step.if }}</td>
+                                    <td class="text-dark text-break">{{ step.then }}</td>
+                                    <td class="text-nowrap">{{ step.priority }}</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-muted text-center py-3">Tetiklenen kural adımı bulunmuyor.</td>
+                                </tr>
+                            {% endif %}
                         </tbody>
                     </table>
                 </div>

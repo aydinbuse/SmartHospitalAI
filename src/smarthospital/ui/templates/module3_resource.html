@@ -1,32 +1,32 @@
 {% extends "layout.html" %}
 
-{% block title %}Modül 3: Kaynak & Minimax{% endblock %}
+{% block title %}Modül 3: Kaynak &amp; Minimax{% endblock %}
 
 {% block content %}
 {% set analizi = karar_analizi if karar_analizi is defined and karar_analizi else {} %}
 <div class="row g-4">
     {% with module_badge="Modül 3 · Kaynak Tahsisi & Çekişmeli Karar (Minimax)",
         module_title="Kritik Kaynak Tahsisi & Minimax Karar Analizi",
-        module_description="Sınırlı hastane kaynaklarının (Ameliyathane 1, Yoğun Bakım Ünitesi, Müdahale Odası 1) rekabetçi ve değişen vaka yükü altında en uygun dağılımı." %}
+        module_description="Sınırlı hastane kaynaklarının (Ameliyathane, Yoğun Bakım Ünitesi, Acil Müdahale) rekabetçi vaka yükü altında Minimax ve Alfa-Beta budama ile dağılımı." %}
         {% include "_module_common.html" %}
     {% endwith %}
 
     <!-- Kaynak Durumu & Minimax Parametreleri -->
     <div class="col-lg-5">
         <div class="card bg-white border shadow-sm rounded-3 h-100">
-            <div class="card-header bg-white border-bottom fw-semibold d-flex justify-content-between align-items-center py-3" style="color: #0F172A;">
-                <span>Kaynak Havuzu & Karar Parametreleri</span>
-                <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">
-                    {% if analizi %}Karar Analizi Bağlı{% else %}modules/minimax.py Bekleniyor{% endif %}
-                </span>
+            <div class="card-header bg-white border-bottom fw-semibold py-3" style="color: #0F172A;">
+                <span>Kaynak Havuzu &amp; Karar Parametreleri</span>
             </div>
             <div class="card-body p-4 small">
-                <div class="p-3 rounded-3 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
-                    <div class="fw-semibold text-dark mb-1">Entegrasyon Noktası</div>
-                    <div class="text-muted">
-                        <code>Evaluation/senaryo_ve_gui.py</code> içindeki <code>gui_icin_karar_analizi(..., derinlik=4)</code> ve <code>modules/minimax.py</code> verileri bağlandığında birim kapasiteleri, önerilen kaynak ve budama metrikleri buraya yansır.
-                    </div>
+                {% if application_error %}
+                <div class="alert alert-warning py-2 small mb-3">{{ application_error }}</div>
+                {% endif %}
+
+                {% if analizi.get('competition') == False and analizi.get('message') %}
+                <div class="p-3 rounded-3 mb-3" style="background-color: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;">
+                    {{ analizi.get('message') }}
                 </div>
+                {% endif %}
 
                 <ul class="list-group list-group-flush mb-3">
                     <li class="list-group-item px-0 d-flex justify-content-between">
@@ -34,36 +34,43 @@
                         <span class="fw-semibold text-dark">{{ analizi.get('derinlik', 4) }}</span>
                     </li>
                     <li class="list-group-item px-0 d-flex justify-content-between">
-                        <span class="text-muted">Alpha-Beta Budama</span>
-                        <span class="fw-semibold text-dark">Hazır</span>
+                        <span class="text-muted">Önerilen Kaynak</span>
+                        <span class="fw-semibold text-dark">{{ analizi.get('onerilen_kaynak') or '-' }}</span>
                     </li>
                     <li class="list-group-item px-0 d-flex justify-content-between">
-                        <span class="text-muted">Önerilen Kaynak</span>
+                        <span class="text-muted">Optimal Fayda Puanı</span>
                         <span class="fw-semibold text-dark">
-                            {{ analizi.get('onerilen_kaynak') or onerilen_kaynak or 'Entegrasyon bekleniyor' }}
+                            {{ analizi.get('optimal_fayda_puani') if analizi.get('optimal_fayda_puani') is not none else '-' }}
+                        </span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Minimax / Alfa-Beta Tutarlılığı</span>
+                        <span class="fw-semibold text-dark">
+                            {% if analizi.get('tutarli_mi') is sameas true %}Evet (Eşit){% elif analizi.get('tutarli_mi') is sameas false %}Hayır{% else %}-{% endif %}
                         </span>
                     </li>
                 </ul>
 
                 <div class="p-3 rounded-3 border bg-light">
-                    <div class="fw-semibold text-dark mb-2">Budama & Arama Özeti</div>
+                    <div class="fw-semibold text-dark mb-2">Budama &amp; Arama Özeti</div>
                     <div class="row g-2 text-center">
                         <div class="col-6">
                             <div class="p-2 rounded-2 bg-white border">
-                                <div class="text-muted" style="font-size: 0.72rem;">Budanan Düğüm</div>
+                                <div class="text-muted" style="font-size: 0.72rem;">Ziyaret (Minimax / α-β)</div>
                                 <div class="fw-semibold text-dark">
-                                    {{ analizi.get('budanan_dugum_sayisi') if analizi.get('budanan_dugum_sayisi') is not none else '—' }}
+                                    {{ analizi.get('minimax_dugum_sayisi') if analizi.get('minimax_dugum_sayisi') is not none else '—' }}
+                                    /
+                                    {{ analizi.get('alpha_beta_dugum_sayisi') if analizi.get('alpha_beta_dugum_sayisi') is not none else '—' }}
                                 </div>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="p-2 rounded-2 bg-white border">
-                                <div class="text-muted" style="font-size: 0.72rem;">Arama Tasarrufu</div>
+                                <div class="text-muted" style="font-size: 0.72rem;">Budanan / Tasarruf</div>
                                 <div class="fw-semibold text-dark">
+                                    {{ analizi.get('budanan_dugum_sayisi') if analizi.get('budanan_dugum_sayisi') is not none else '—' }}
                                     {% if analizi.get('arama_tasarrufu_yuzde') is not none %}
-                                        %{{ analizi.get('arama_tasarrufu_yuzde') }}
-                                    {% else %}
-                                        —
+                                        (%{{ analizi.get('arama_tasarrufu_yuzde') }})
                                     {% endif %}
                                 </div>
                             </div>
@@ -90,34 +97,49 @@
         </div>
     </div>
 
-    <!-- Vaka - Kaynak Tahsis Karşılaştırma Tablosu -->
+    <!-- Yarışan Vakalar & Kaynak Tahsis Tablosu -->
     <div class="col-lg-7">
         <div class="card bg-white border shadow-sm rounded-3 h-100">
-            <div class="card-header bg-white border-bottom fw-semibold py-3" style="color: #0F172A;">
-                Vaka & Kaynak Tahsis Önerileri
+            <div class="card-header bg-white border-bottom fw-semibold py-3 d-flex justify-content-between align-items-center" style="color: #0F172A;">
+                <span>Kaynak İçin Yarışan Vakalar &amp; Tahsis Sonucu</span>
+                <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">{{ competitors|length }} Yarışmacı</span>
             </div>
             <div class="card-body p-4">
                 <div class="table-responsive">
                     <table class="table table-bordered align-middle mb-0 small">
                         <thead class="table-clinic-head">
                             <tr>
-                                <th>Hasta / Vaka</th>
+                                <th>Hasta ID</th>
                                 <th>Talep Edilen Kaynak</th>
-                                <th>Atanan Kaynak</th>
-                                <th>Minimax Skoru</th>
-                                <th>Durum / Not</th>
+                                <th>Bulanık Aciliyet Skoru</th>
+                                <th>Oyun Durumu</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td class="fw-semibold">Senaryo Vakaları</td>
-                                <td class="text-muted">Entegrasyon bekleniyor</td>
-                                <td class="text-muted">
-                                    {{ analizi.get('onerilen_kaynak') or 'Entegrasyon bekleniyor' }}
-                                </td>
-                                <td class="text-muted">-</td>
-                                <td class="text-muted"><code>modules/minimax.py</code> bekleniyor</td>
-                            </tr>
+                            {% if competitors %}
+                                {% for comp in competitors %}
+                                <tr>
+                                    <td class="fw-semibold">{{ comp.patient_id }}</td>
+                                    <td>{{ comp.required_resource }}</td>
+                                    <td class="fw-semibold">{{ comp.urgency_score }}</td>
+                                    <td>
+                                        {% if analizi.get('competition') %}
+                                            <span class="badge bg-primary-subtle text-primary">
+                                                Önerilen: {{ analizi.get('onerilen_kaynak') }}
+                                            </span>
+                                        {% else %}
+                                            <span class="text-muted">Tek aday (oyun çalıştırılmadı)</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="4" class="text-muted text-center py-3">
+                                        {{ analizi.get('message') or 'Kaynak talep eden vaka bulunamadı.' }}
+                                    </td>
+                                </tr>
+                            {% endif %}
                         </tbody>
                     </table>
                 </div>

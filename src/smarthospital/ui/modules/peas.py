@@ -1,22 +1,52 @@
-"""
-modules/peas.py — Modül 1: Ajan & PEAS Analizi ve Ortam Karakterizasyonu
-"""
-
 from __future__ import annotations
 
 from typing import Any
 
+from smarthospital.ui.modules._bridge import execute_scenario, get_application_graph
 
-def get_peas_context(scenario: dict[str, Any]) -> dict[str, Any]:
+
+def _graph_summary_text() -> str:
+    graf = get_application_graph()
+    if graf is None:
+        return "2 katlı hastane yerleşkesi (canlı graf)"
+    node_count = len(graf.nodes)
+    adjacency = getattr(graf, "_adjacency", None)
+    if isinstance(adjacency, dict):
+        pairs = {tuple(sorted((e.from_node.id, e.to_node.id))) for lst in adjacency.values() for e in lst}
+    else:
+        pairs = {tuple(sorted((e.from_node.id, e.to_node.id))) for nid in graf.nodes for e in graf.get_komsular(nid)}
+    return f"2 katlı hastane yerleşkesi, {node_count} düğüm / {len(pairs)} çift yönlü bağlantı"
+
+
+def get_peas_context(
+    scenario: dict[str, Any],
+    app_result: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """
-    Aktif senaryo bağlamına göre Modül 1 (PEAS ve Ortam Karakterizasyonu)
+    Aktif senaryo ve Application (Rol 11) çıktısına göre Modül 1
     şablon verilerini döndürür.
     """
+    result = app_result if app_result is not None else execute_scenario(scenario)
     patients = scenario.get("patients", [])
     lead_patient = patients[0] if patients else {}
-    required_resource = lead_patient.get("required_resource", "acil müdahale birimi")
-    urgency_score = lead_patient.get("urgency_score", "-")
-    patient_id = lead_patient.get("patient_id", "-")
+
+    cases = result.get("cases") or []
+    lead_case = next((c for c in cases if c.get("valid")), None)
+
+    if lead_case:
+        triage = lead_case.get("triage") or {}
+        inference = lead_case.get("inference") or {}
+        required_resource = (
+            inference.get("required_resource")
+            or triage.get("required_resource")
+            or lead_patient.get("required_resource", "acil müdahale birimi")
+        )
+        urgency_score = triage.get("urgency_score", lead_patient.get("urgency_score", "-"))
+        patient_id = lead_case.get("patient_id", lead_patient.get("patient_id", "-"))
+    else:
+        required_resource = lead_patient.get("required_resource", "acil müdahale birimi")
+        urgency_score = lead_patient.get("urgency_score", "-")
+        patient_id = lead_patient.get("patient_id", "-")
 
     coordinator_rows = [
         {
@@ -30,7 +60,7 @@ def get_peas_context(scenario: dict[str, Any]) -> dict[str, Any]:
         },
         {
             "dimension": "Environment (Ortam)",
-            "focus": "2 katlı hastane yerleşkesi, 25 düğüm / 31 çift yönlü bağlantı",
+            "focus": _graph_summary_text(),
             "detail": (
                 "Acil servis, triyaj, müdahale odaları, radyoloji, laboratuvar, "
                 "yoğun bakım, ameliyathane, dinamik koridor/yatak durumu ve diğer ajanlar."

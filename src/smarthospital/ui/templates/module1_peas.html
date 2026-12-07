@@ -3,6 +3,84 @@
 {% block title %}Modül 1: Ajan &amp; PEAS{% endblock %}
 
 {% block content %}
+{% set sc_cases = cases if cases is defined and cases else [] %}
+{% set valid_count = sc_cases | selectattr('valid') | list | length %}
+{% set comp_active = resource_game.competition if resource_game is defined and resource_game else false %}
+
+{% set coordinator_rows = coordinator_rows if coordinator_rows is defined and coordinator_rows else [
+    {
+        "dimension": "Performans (P)",
+        "focus": "Doğru triyaj, güvenli rota ve hızlı kaynak tahsisi",
+        "detail": "Kritik hastaların gecikmesiz yönlendirilmesi, geçerli kural çıkarımı ve tutarlı kaynak kararı."
+    },
+    {
+        "dimension": "Ortam (E)",
+        "focus": "İki katlı hastane, triyaj, birimler ve hasta vakaları",
+        "detail": "Aktif senaryoda " ~ (sc_cases | length) ~ " vaka (" ~ valid_count ~ " geçerli) ve kat/koridor ağı."
+    },
+    {
+        "dimension": "Eyleyiciler (A)",
+        "focus": "Hedef birim atama, rota üretme ve kaynak seçimi",
+        "detail": "Kural çıkarımı, bulanık triyaj rengi, A* rota planı ve Minimax/Alfa-Beta kaynak önerisi."
+    },
+    {
+        "dimension": "Sensörler (S)",
+        "focus": "Vital bulgular, belirtiler ve senaryo girdileri",
+        "detail": "Ateş, nabız, ağrı, sistolik KB, vaka tipi ve klinik belirti listeleri."
+    }
+] %}
+
+{% set robot_rows = robot_rows if robot_rows is defined and robot_rows else [
+    {
+        "dimension": "Performans (P)",
+        "focus": "Çarpışmasız geçiş ve hedef birime zamanında ulaşım",
+        "detail": "Minimum rota maliyeti, kapalı koridorlardan kaçınma ve doğru kat/birim teslimi."
+    },
+    {
+        "dimension": "Ortam (E)",
+        "focus": "Koridorlar, asansör bağlantıları ve klinik odalar",
+        "detail": "Zemin ve 1. kat düğümleri, acil müdahale, yoğun bakım, ameliyathane ve bekleme alanları."
+    },
+    {
+        "dimension": "Eyleyiciler (A)",
+        "focus": "İleri/dönüş hareketi, hız kontrolü ve kat geçişi",
+        "detail": "Rota adımlarını takip etme, hedef birimde durma ve koordinatör yönlendirmesini uygulama."
+    },
+    {
+        "dimension": "Sensörler (S)",
+        "focus": "Konum/düğüm bilgisi, yol durumu ve rota talimatı",
+        "detail": "Başlangıç/hedef düğüm, toplam maliyet, genişletilen düğüm ve birim yönlendirmesi."
+    }
+] %}
+
+{% set environment_characteristics = environment_characteristics if environment_characteristics is defined and environment_characteristics else [
+    {
+        "key": "Gözlemlenebilirlik",
+        "value": "Kısmen Gözlemlenebilir",
+        "reason": "Hasta vital/belirti girdileri ve seçilen senaryo verileri sistemde mevcuttur; anlık saha değişimleri senaryo bazında temsil edilir."
+    },
+    {
+        "key": "Determinizm",
+        "value": "Stokastik / Dinamik Etkileşimli",
+        "reason": "Hasta profilleri, kaynak rekabeti (" ~ ("Aktif" if comp_active else "Tek/Yetersiz Rakip") ~ ") ve rota koşulları senaryoya göre değişir."
+    },
+    {
+        "key": "Bölümsellik",
+        "value": "Sıralı (Sequential)",
+        "reason": "Çıkarım → Bulanık Triyaj → Rota → Kaynak Kararı zinciri birbirini besleyen adımlarla ilerler."
+    },
+    {
+        "key": "Dinamizm",
+        "value": "Dinamik",
+        "reason": "Farklı senaryolar ve vaka yükleri altında öncelikler, hedef birimler ve kaynak rekabeti değişebilir."
+    },
+    {
+        "key": "Ajan Yapısı",
+        "value": "Çok Ajanlı / Koordinasyonlu",
+        "reason": "Klinik karar/koordinasyon akışı ile iç mekân rota ve kaynak tahsisi birlikte çalışır."
+    }
+] %}
+
 <div class="row g-4">
     {% with module_badge="Modül 1 · Ajan Mimarisi & Ortam Analizi",
         module_title="Ajan & PEAS Tanımı",

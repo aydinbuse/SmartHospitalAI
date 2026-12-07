@@ -14,7 +14,7 @@
             <div class="container">
                 <a class="navbar-brand fw-bold me-3 py-2 d-flex align-items-center gap-2"
                    style="color: #0F172A;"
-                   href="{{ url_for('index', scenarioId=active_scenario_id) }}">
+                   href="{{ url_for('index', scenarioId=active_scenario_id, seed=active_seed) }}">
                     <img src="{{ url_for('static', filename='images/AkilliHastane.png') }}"
                         alt="Akıllı Hastane AI"
                         width="30"
@@ -31,7 +31,7 @@
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center gap-1">
                         <li class="nav-item">
                             <a class="nav-link d-flex align-items-center gap-1 fw-medium rounded px-2 {% if request.endpoint == 'index' %}active{% else %}text-secondary{% endif %}"
-                               href="{{ url_for('index', scenarioId=active_scenario_id) }}"
+                               href="{{ url_for('index', scenarioId=active_scenario_id, seed=active_seed) }}"
                                title="Genel Bakış"
                                aria-label="Genel Bakış">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
@@ -43,23 +43,23 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module1_peas' %}active{% else %}text-secondary{% endif %}"
-                               href="{{ url_for('module1_peas', scenarioId=active_scenario_id) }}">Ajan &amp; PEAS</a>
+                               href="{{ url_for('module1_peas', scenarioId=active_scenario_id, seed=active_seed) }}">Ajan &amp; PEAS</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module2_navigation' %}active{% else %}text-secondary{% endif %}"
-                               href="{{ url_for('module2_navigation', scenarioId=active_scenario_id) }}">Navigasyon</a>
+                               href="{{ url_for('module2_navigation', scenarioId=active_scenario_id, seed=active_seed) }}">Navigasyon</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module3_resource' %}active{% else %}text-secondary{% endif %}"
-                               href="{{ url_for('module3_resource', scenarioId=active_scenario_id) }}">Kaynak / Minimax</a>
+                               href="{{ url_for('module3_resource', scenarioId=active_scenario_id, seed=active_seed) }}">Kaynak / Minimax</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module4_inference' %}active{% else %}text-secondary{% endif %}"
-                               href="{{ url_for('module4_inference', scenarioId=active_scenario_id) }}">Kural Çıkarımı</a>
+                               href="{{ url_for('module4_inference', scenarioId=active_scenario_id, seed=active_seed) }}">Kural Çıkarımı</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link fw-medium rounded px-2 {% if request.endpoint == 'module5_fuzzy' %}active{% else %}text-secondary{% endif %}"
-                               href="{{ url_for('module5_fuzzy', scenarioId=active_scenario_id) }}">Bulanık Triyaj</a>
+                               href="{{ url_for('module5_fuzzy', scenarioId=active_scenario_id, seed=active_seed) }}">Bulanık Triyaj</a>
                         </li>
                     </ul>
                     <span class="badge px-3 py-2 text-white rounded-2" style="background-color: #1D4ED8;">
@@ -72,8 +72,7 @@
         <div class="border-bottom py-2 bg-white text-secondary small">
             <div class="container">
                 <strong>Bağlam:</strong> Hastane İçi Senaryo &nbsp;|&nbsp;
-                <strong>Senaryo ID:</strong> #{{ active_scenario_id }} &nbsp;|&nbsp;
-                <strong>Durum:</strong> Arayüz Hazır (Modül 1 & Modül 2 Bağlı · Diğer Modüller Entegrasyon Bekliyor)
+                <strong>Senaryo ID:</strong> #{{ active_scenario_id }}{% if active_seed %} (Tohum: {{ active_seed }}){% endif %}
             </div>
         </div>
     </header>

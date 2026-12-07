@@ -6,25 +6,27 @@
 <div class="row g-4">
     {% with module_badge="Modül 2 · İç Mekân Rota & Arama Algoritmaları",
         module_title="Hastane İçi Navigasyon & Rota Karşılaştırması",
-        module_description="Kat/koridor grafında acil müdahale ve birim/kaynak erişimi için BFS, DFS/IDS, UCS, Greedy ve A* arama sonuçları." %}
+        module_description="Kat/koridor grafında acil müdahale ve birim/kaynak erişimi için Application katmanı üzerinden alınan canlı A* rotası ve algoritmik karşılaştırma." %}
         {% include "_module_common.html" %}
     {% endwith %}
 
-    <!-- Rota Parametreleri & Kat / Koridor Krokisi -->
+    <!-- Rota Parametreleri & Kat / Koridor Listesi -->
     <div class="col-lg-5">
         <div class="card bg-white border shadow-sm rounded-3 h-100">
             <div class="card-header bg-white border-bottom fw-semibold d-flex justify-content-between align-items-center py-3" style="color: #0F172A;">
-                <span>Kat / Koridor Krokisi & Parametreler</span>
-                <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">{{ total_nodes }} Düğüm · {{ physical_edges }} Bağlantı</span>
+                <span>Rota Parametreleri &amp; Düğüm Listesi</span>
+                <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">
+                    {{ total_nodes }} Düğüm
+                </span>
             </div>
-            <div class="card-body p-4 small">
+            <div class="card-body p-4 small d-flex flex-column">
                 <div class="row g-3 mb-3">
                     <div class="col-sm-6">
                         <label class="form-label fw-semibold text-dark">Başlangıç Düğümü</label>
                         <input type="text" class="form-control form-control-sm" value="{{ start_label }}" disabled />
                     </div>
                     <div class="col-sm-6">
-                        <label class="form-label fw-semibold text-dark">Hedef Birim</label>
+                        <label class="form-label fw-semibold text-dark">Hedef Birim ({{ lead_patient_id }})</label>
                         <input type="text" class="form-control form-control-sm" value="{{ goal_label }}" disabled />
                     </div>
                 </div>
@@ -50,53 +52,12 @@
                     </div>
                 </div>
 
-                <!-- Graf Tabanlı Kat Krokisi -->
-                <div class="p-3 rounded-3 mb-3" style="background-color: #F8FAFC; border: 1px solid #CBD5E1;">
-                    <div class="d-flex justify-content-between align-items-center mb-2 gap-2 flex-wrap">
-                        <span class="fw-semibold text-dark">Graf Düğüm & Bağlantı Krokisi</span>
-                        <div class="btn-group btn-group-sm" role="group" aria-label="Kat seçimi">
-                            <button type="button" class="btn btn-outline-primary py-0 px-2 {% if default_floor == 0 %}active{% endif %}" onclick="showGraphFloor(0, this)">Zemin Kat</button>
-                            <button type="button" class="btn btn-outline-primary py-0 px-2 {% if default_floor == 1 %}active{% endif %}" onclick="showGraphFloor(1, this)">1. Kat</button>
-                        </div>
+                <div class="border rounded-2 bg-light p-3 d-flex flex-column flex-grow-1" style="min-height: 320px;">
+                    <div class="fw-semibold text-dark mb-2">
+                        Düğüm &amp; Bağlantı Listesi ({{ total_nodes }} düğüm / {{ physical_edges }} bağlantı)
                     </div>
-
-                    <svg viewBox="0 0 440 255" class="w-100 d-block rounded-2 bg-white border" style="min-height: 235px;" role="img" aria-label="Hastane graf düğüm ve bağlantı krokisi">
-                        <!-- Bağlantılar -->
-                        {% for e in edges_summary %}
-                        <line class="graph-edge floor-{{ e.floor }}"
-                              x1="{{ e.x1 }}" y1="{{ e.y1 }}" x2="{{ e.x2 }}" y2="{{ e.y2 }}"
-                              stroke="{% if e.blocked %}#DC2626{% elif e.is_elevator %}#0284C7{% else %}#94A3B8{% endif %}"
-                              stroke-width="1.8"
-                              {% if e.blocked or e.is_elevator %}stroke-dasharray="4 3"{% endif %}
-                              {% if e.floor != default_floor %}style="display:none"{% endif %} />
-                        {% endfor %}
-
-                        <!-- Düğümler -->
-                        {% for n in nodes_summary %}
-                        <g class="graph-node floor-{{ n.floor }}" {% if n.floor != default_floor %}style="display:none"{% endif %}>
-                            <circle cx="{{ n.sx }}" cy="{{ n.sy }}" r="6"
-                                    fill="{% if n.id == start_id %}#DBEAFE{% elif n.id == goal_id %}#DCFCE7{% else %}#F8FAFC{% endif %}"
-                                    stroke="{% if n.id == start_id %}#1D4ED8{% elif n.id == goal_id %}#15803D{% else %}#334155{% endif %}"
-                                    stroke-width="2" />
-                            <text x="{{ n.sx }}"
-                                  y="{{ n.sy + (20 if loop.index is divisibleby(2) else 13) if n.label_below else n.sy - (15 if loop.index is divisibleby(2) else 9) }}"
-                                  text-anchor="middle" font-size="7.2" font-weight="600" fill="#0F172A">{{ n.name }}</text>
-                        </g>
-                        {% endfor %}
-                    </svg>
-
-                    <div class="d-flex justify-content-between align-items-center mt-2 text-muted" style="font-size: 0.75rem;">
-                        <span>Mavi: Başlangıç · Yeşil: Hedef · Kat Geçişi: {{ vertical_edges|length }}</span>
-                        <span>Kapalı Yol: {{ blocked_edges|length }}</span>
-                    </div>
-                </div>
-
-                <!-- Açılır Düğüm & Bağlantı Özeti -->
-                <details class="border rounded-2 bg-light p-2">
-                    <summary class="fw-semibold text-dark" style="cursor: pointer;">
-                        Düğüm & Bağlantı Listesi ({{ total_nodes }} düğüm / {{ physical_edges }} bağlantı)
-                    </summary>
-                    <div id="graph-list-container" class="mt-2" style="max-height: 210px; overflow-y: auto;">
+                    <div class="position-relative flex-grow-1" style="min-height: 260px;">
+                        <div id="graph-list-container" class="position-absolute top-0 start-0 w-100 h-100 overflow-y-auto pe-1">
                         <div class="p-2 mb-2 rounded-2 bg-white border">
                             <div class="fw-semibold mb-1" style="color: #1D4ED8;">Senaryo Rotasında Dolaşılan Öğeler</div>
                             <div class="mb-1">
@@ -130,8 +91,9 @@
                             </li>
                             {% endfor %}
                         </ul>
+                        </div>
                     </div>
-                </details>
+                </div>
             </div>
         </div>
     </div>
@@ -140,8 +102,9 @@
     <div class="col-lg-7">
         <div class="d-flex flex-column gap-4 h-100">
             <div class="card bg-white border shadow-sm rounded-3">
-                <div class="card-header bg-white border-bottom fw-semibold py-3" style="color: #0F172A;">
-                    Arama Algoritmaları Karşılaştırması
+                <div class="card-header bg-white border-bottom fw-semibold py-3 d-flex justify-content-between align-items-center" style="color: #0F172A;">
+                    <span>Arama Algoritmaları Karşılaştırması</span>
+                    <span class="badge" style="background-color: #EFF6FF; color: #1D4ED8;">Hedef: {{ goal_display_label }}</span>
                 </div>
                 <div class="card-body p-4">
                     <div class="table-responsive">
@@ -152,6 +115,7 @@
                                     <th>Rota / Düğüm Sırası</th>
                                     <th>Toplam Maliyet</th>
                                     <th>Genişletilen Düğüm</th>
+                                    <th>Süre (ms)</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -161,6 +125,7 @@
                                     <td class="text-muted route-cell">{{ alg.route }}</td>
                                     <td class="text-muted">{{ alg.cost }}</td>
                                     <td class="text-muted">{{ alg.expanded }}</td>
+                                    <td class="text-muted">{{ alg.time_ms }}</td>
                                 </tr>
                                 {% endfor %}
                             </tbody>
@@ -182,7 +147,7 @@
                              style="max-height: 350px; object-fit: contain;" />
                     </div>
                     <div class="text-muted">
-                        Sol taraftaki düğüm şeması ile bu kat planı bir arada sunularak koridor, asansör ve birim konumları görsel olarak eşleştirilir.
+                        Sol taraftaki düğüm ve bağlantı listesi ile bu kat planı bir arada sunularak koridor, asansör ve birim konumları görsel olarak eşleştirilir.
                     </div>
                 </div>
             </div>
@@ -191,16 +156,6 @@
 </div>
 
 <script>
-function showGraphFloor(floor, btn) {
-    document.querySelectorAll('.graph-node, .graph-edge').forEach(el => {
-        el.style.display = el.classList.contains('floor-' + floor) ? '' : 'none';
-    });
-    if (btn && btn.parentElement) {
-        btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-    }
-}
-
 document.addEventListener('DOMContentLoaded', function () {
     const firstRouteCell = document.querySelector('#algorithms-table tbody tr .route-cell');
     const nodesContainer = document.getElementById('scenario-visited-nodes');
@@ -211,22 +166,24 @@ document.addEventListener('DOMContentLoaded', function () {
     const pendingKeywords = ['bekleniyor', 'entegre', 'hazır değil', 'yok', 'bulunamadı'];
     const isPendingText = !rawRoute || pendingKeywords.some(k => rawRoute.toLowerCase().includes(k));
 
+    nodesContainer.replaceChildren();
+    edgesContainer.replaceChildren();
+
     if (isPendingText) {
-        nodesContainer.innerHTML = `<span class="text-muted">${rawRoute || 'Arama algoritması modülü bekleniyor'}</span>`;
-        edgesContainer.innerHTML = '<li class="text-muted">Rota verisi geldiğinde otomatik eşleşecek</li>';
+        const span = document.createElement('span');
+        span.className = 'text-muted';
+        span.textContent = rawRoute || 'Arama algoritması modülü bekleniyor';
+        nodesContainer.appendChild(span);
+
+        const li = document.createElement('li');
+        li.className = 'text-muted';
+        li.textContent = 'Rota verisi geldiğinde otomatik eşleşecek';
+        edgesContainer.appendChild(li);
         return;
     }
 
-    const tokens = rawRoute
-        .split(/->|→|=>|,|·/)
-        .map(t => t.trim())
-        .filter(Boolean);
-
-    if (!tokens.length) {
-        nodesContainer.innerHTML = '<span class="text-muted">Arama algoritması modülü bekleniyor</span>';
-        edgesContainer.innerHTML = '<li class="text-muted">Bağlantı bilgisi yok</li>';
-        return;
-    }
+    const tokens = rawRoute.split(/->|→|=>|,|·/).map(t => t.trim()).filter(Boolean);
+    if (!tokens.length) return;
 
     const nodeItems = Array.from(document.querySelectorAll('#all-graph-nodes li')).map(li => ({
         id: (li.dataset.nodeId || '').trim(),
@@ -238,25 +195,21 @@ document.addEventListener('DOMContentLoaded', function () {
     const resolveToken = (token) => {
         const lower = token.toLowerCase();
         const exact = nodeItems.find(n => n.idLower === lower || n.nameLower === lower);
-        if (exact) {
-            return { id: exact.id, label: exact.name };
-        }
-
+        if (exact) return { id: exact.id, label: exact.name };
         const partial = nodeItems.find(n =>
             (n.nameLower.length > 3 && n.nameLower.includes(lower)) ||
             (n.idLower.length > 3 && lower.includes(n.idLower))
         );
-        if (partial) {
-            return { id: partial.id, label: partial.name };
-        }
-
-        return { id: token, label: token };
+        return partial ? { id: partial.id, label: partial.name } : { id: token, label: token };
     };
 
     const resolvedSteps = tokens.map(resolveToken);
-    nodesContainer.innerHTML = resolvedSteps
-        .map(s => `<span class="badge bg-primary-subtle text-primary border border-primary-subtle me-1 mb-1">${s.label}</span>`)
-        .join('');
+    resolvedSteps.forEach(s => {
+        const badge = document.createElement('span');
+        badge.className = 'badge bg-primary-subtle text-primary border border-primary-subtle me-1 mb-1';
+        badge.textContent = s.label;
+        nodesContainer.appendChild(badge);
+    });
 
     const edgeItems = Array.from(document.querySelectorAll('#all-graph-edges li'));
     const seenEdges = new Set();
@@ -267,13 +220,11 @@ document.addEventListener('DOMContentLoaded', function () {
         const b = resolvedSteps[i + 1];
         const aid = a.id.toLowerCase();
         const bid = b.id.toLowerCase();
-
         const edgeEl = edgeItems.find(li => {
             const f = (li.dataset.from || '').toLowerCase();
             const t = (li.dataset.to || '').toLowerCase();
             return (f === aid && t === bid) || (f === bid && t === aid);
         });
-
         const text = edgeEl ? edgeEl.textContent.trim() : `${a.label} → ${b.label}`;
         const key = [aid, bid].sort().join('--');
         if (!seenEdges.has(key)) {
@@ -282,9 +233,18 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    edgesContainer.innerHTML = matchedEdges.length
-        ? matchedEdges.map(me => `<li>${me}</li>`).join('')
-        : '<li class="text-muted">Bağlantı bilgisi yok</li>';
+    if (!matchedEdges.length) {
+        const li = document.createElement('li');
+        li.className = 'text-muted';
+        li.textContent = 'Bağlantı bilgisi yok';
+        edgesContainer.appendChild(li);
+    } else {
+        matchedEdges.forEach(me => {
+            const li = document.createElement('li');
+            li.textContent = me;
+            edgesContainer.appendChild(li);
+        });
+    }
 });
 </script>
 {% endblock %}
