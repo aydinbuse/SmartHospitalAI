@@ -27,4 +27,9 @@ macOS / Linux:
 - `test_generated_patients_are_accepted`: Rastgele üretilen 200 hastanın hepsi Inference doğrulamasından geçiyor. (`planli` / `planlı` gibi veri uyuşmazlıkları için.)
 - `test_resource_decides_before_color`: Inference kaynak bulduysa hedefi kaynak belirliyor; yeşil renkli ama acil müdahale gereken hasta bekleme salonuna gönderilmiyor.
 
-Son çalıştırma (refactor/python-package-structure, yeni paket yapısı): 8 test, hepsi geçti.
+## UI için eklenen fonksiyonların testleri
+
+- `test_map_data_matches_graph`: `get_map_data` haritadaki tüm düğümleri döndürüyor ve her bağlantı var olan iki düğümü birleştiriyor.
+- `test_compare_routes_has_six_algorithms`: `compare_routes` altı algoritmanın hepsini çalıştırıyor; UCS ve A* her zaman en düşük maliyetli rotayı buluyor.
+
+Son çalıştırma (refactor/python-package-structure, yeni paket yapısı): 10 test, hepsi geçti.
