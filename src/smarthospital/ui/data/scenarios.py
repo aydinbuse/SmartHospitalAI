@@ -147,7 +147,7 @@ SCENARIOS: dict[int, dict[str, Any]] = {
     5: {
         "id": 5,
         "code": "RND",
-        "title": "Rastgele Hasta Simülasyonu (Sentetik Veri)",
+        "title": "Rastgele Hasta Simülasyonu",
         "summary": "smarthospital.simulation (patient_generator.py) tarafından rastgele üretilen sentetik hastalarla canlı uçtan uca sistem testi.",
         "chart_values": [70, 68, 65, 72, 60],
         "is_random": True,
