@@ -1,8 +1,9 @@
+
 from collections import deque
 import heapq
-import time
-from Graph.hospital_graph import HastaneGraf 
+import time  
 
+from smarthospital.agent.graph.hospital_graph import HastaneGraf
 
 def _validate_and_clean_agent(ajan_turu: str) -> str:
     """Ajan türünü temizler ve geçerli olup olmadığını kontrol eder."""
@@ -24,9 +25,9 @@ def _get_neighbors(graph: HastaneGraf, node_id: str, ajan_turu: str = "koordinat
 def _path_cost(graph: HastaneGraf, path: list[str], ajan_turu: str = "koordinator") -> float:
     """Verilen düğüm rotasının güncel kenar maliyetleri toplamını hesaplar."""
     if len(path) < 2:
-        return 0.0
+        return 0.0   
 
-    cleaned_agent = _validate_and_clean_agent(ajan_turu)
+    cleaned_agent = _validate_and_clean_agent(ajan_turu)  
     total = 0.0
     for i in range(len(path) - 1):
         u, v = path[i], path[i + 1]

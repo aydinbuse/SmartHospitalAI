@@ -3,21 +3,12 @@ demo_informed_search.py — Bilgili Arama (Greedy & A*) Test ve Karşılaştırm
 Modül: SmartHospital.Search | Sorumlu: Rol 4 (Bilgili Arama)
 """
 
-import os
-import sys
 from typing import Callable
 
-MEVCUT_DIZIN = os.path.dirname(os.path.abspath(__file__))
-SEARCH_DIZIN = os.path.abspath(os.path.join(MEVCUT_DIZIN, ".."))
-AGENT_DIZIN = os.path.abspath(os.path.join(SEARCH_DIZIN, "..", "SmartHospital.Agent"))
-
-sys.path.insert(0, SEARCH_DIZIN)
-sys.path.insert(0, AGENT_DIZIN)
-
-from Graph.hospital_graph import HastaneGraf
-from Informed.greedy_best_first import greedy_best_first_search
-from Informed.a_star import a_star_search
-from Metrics.search_metrics import RouteResult
+from smarthospital.agent.graph.hospital_graph import HastaneGraf
+from smarthospital.search.informed.greedy_best_first import greedy_best_first_search
+from smarthospital.search.informed.a_star import a_star_search
+from smarthospital.search.metrics.search_metrics import RouteResult
 
 BENCHMARK_TEKRAR = 1000
 

@@ -1,3 +1,6 @@
+
+
+
 from collections import deque
 import time
 
@@ -180,4 +183,4 @@ if __name__ == "__main__":
 
     print("\n--- IDS ---")
     for k, v in ids(g, "Giris", "Ameliyathane").items():
-        print(f"{k}: {v}") 
+        print(f"{k}: {v}")   

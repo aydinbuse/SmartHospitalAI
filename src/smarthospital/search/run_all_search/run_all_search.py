@@ -1,11 +1,14 @@
 """
 run_all_searches.py — Tüm Bilgisiz ve Bilgili Arama Algoritmalarının Ortak Karşılaştırma Betiği
 Modül: SmartHospital.Search | Sorumlu: Rol 3 & Rol 4 Entegrasyonu
-"""
-from Graph.hospital_graph import HastaneGraf
-from uninformed_search import run_all_uninformed
-from Informed.greedy_best_first import greedy_best_first_search
-from Informed.a_star import a_star_search
+"""  
+
+
+from smarthospital.agent.graph.hospital_graph import HastaneGraf
+from smarthospital.search.uninformed.uninformed_search import run_all_uninformed
+from smarthospital.search.informed.greedy_best_first import greedy_best_first_search
+from smarthospital.search.informed.a_star import a_star_search
+
 
 def master_karsilastirma_tablosu(graf_nesnesi: HastaneGraf, baslangic: str = "acil", hedef: str = "ameliyat1", ajan_turu: str = "koordinator"):
     # 1. Bilgisiz aramalar (Rol 3: BFS, DFS, IDS, UCS)
@@ -76,4 +79,6 @@ if __name__ == "__main__":
     print("  [Bilgi] Bağlantı kapatıldı: merdiven0 ↔ merdiven1\n")
     
     master_karsilastirma_tablosu(graf_dinamik, "acil", "ameliyat1", "koordinator")
-    print("=" * 115)  
+    print("=" * 115)
+
+

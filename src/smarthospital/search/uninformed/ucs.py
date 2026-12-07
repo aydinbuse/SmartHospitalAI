@@ -1,3 +1,6 @@
+
+
+
 import heapq
 import time
 
@@ -101,4 +104,4 @@ if __name__ == "__main__":
 
     sonuc = ucs(g, "Giris", "Ameliyathane")
     for k, v in sonuc.items():
-        print(f"{k}: {v}")  
+        print(f"{k}: {v}")   

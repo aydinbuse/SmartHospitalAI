@@ -11,11 +11,11 @@ from __future__ import annotations
 import time
 from typing import TYPE_CHECKING
 
-from Heuristics.heuristics import sezgisel_hesapla
-from Metrics.search_metrics import RouteResult, SearchStep
+from smarthospital.search.heuristics.heuristics import sezgisel_hesapla
+from smarthospital.search.metrics.search_metrics import RouteResult, SearchStep
 
 if TYPE_CHECKING:
-    from Graph.hospital_graph import HastaneGraf
+    from smarthospital.agent.graph.hospital_graph import HastaneGraf
 
 
 def a_star_search(
@@ -100,7 +100,7 @@ def a_star_search(
                 adim_izleri=adim_izleri,
             )
 
-       # 4. Ajan türüne göre komşuları al (doğrulanmış 'ajan' değişkeni kullanılır)
+        # 4. Ajan türüne göre komşuları al (doğrulanmış 'ajan' değişkeni kullanılır)
         komsular = (
             graf.get_robot_komsulari(mevcut_id)
             if ajan == "robot"
@@ -147,3 +147,18 @@ def a_star_search(
         genisletilen_dugum_sayisi=len(closed_sirali),
         adim_izleri=adim_izleri,
     )
+
+
+if __name__ == "__main__":
+    from smarthospital.agent.graph.hospital_graph import HastaneGraf
+
+    graf = HastaneGraf()
+    for sezgisel in ("sld", "manhattan"):
+        sonuc = a_star_search(graf, "acil", "ameliyat1", ajan_turu="koordinator", sezgisel=sezgisel)
+        print(f"algorithm: {sonuc.algoritma_adi}")
+        print(f"found: {sonuc.bulundu}")
+        print(f"path: {sonuc.rota}")
+        print(f"total_cost: {sonuc.toplam_maliyet}")
+        print(f"expanded_nodes: {sonuc.genisletilen_dugum_sayisi}")
+        print(f"elapsed_ms: {sonuc.islem_suresi_ms:.4f}")
+        print("-" * 40)

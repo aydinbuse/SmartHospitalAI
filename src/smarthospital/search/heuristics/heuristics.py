@@ -16,7 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from Graph.hospital_graph import HastaneGraf
+    from smarthospital.agent.graph.hospital_graph import HastaneGraf
 
 
 def sezgisel_hesapla(
