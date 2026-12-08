@@ -65,19 +65,32 @@ def alpha_beta_en_iyi_hamle(durum, derinlik):
     beta = float("inf")
 
     cocuklar = cocuklari_uret(durum)
-    en_iyi_deger = float("-inf")
     en_iyi_kaynak = None
 
-    for i in range(len(cocuklar)):
-        deger = alpha_beta(cocuklar[i], derinlik - 1, alpha, beta)
-        if deger > en_iyi_deger:
-            en_iyi_deger = deger
-            en_iyi_kaynak = durum.kalan_kaynaklar[i]
-        if en_iyi_deger > alpha:
-            alpha = en_iyi_deger
-        if beta <= alpha:
-            beta_kesmesi = beta_kesmesi + 1
-            break
+    if durum.sira == "MAX":
+        en_iyi_deger = float("-inf")
+        for i in range(len(cocuklar)):
+            deger = alpha_beta(cocuklar[i], derinlik - 1, alpha, beta)
+            if deger > en_iyi_deger:
+                en_iyi_deger = deger
+                en_iyi_kaynak = durum.kalan_kaynaklar[i]
+            if en_iyi_deger > alpha:
+                alpha = en_iyi_deger
+            if beta <= alpha:
+                beta_kesmesi = beta_kesmesi + 1
+                break
+    else:
+        en_iyi_deger = float("inf")
+        for i in range(len(cocuklar)):
+            deger = alpha_beta(cocuklar[i], derinlik - 1, alpha, beta)
+            if deger < en_iyi_deger:
+                en_iyi_deger = deger
+                en_iyi_kaynak = durum.kalan_kaynaklar[i]
+            if en_iyi_deger < beta:
+                beta = en_iyi_deger
+            if beta <= alpha:
+                alfa_kesmesi = alfa_kesmesi + 1
+                break
 
     bitis = time.perf_counter()
     gecen_sure_ms = round((bitis - baslangic) * 1000, 4)
