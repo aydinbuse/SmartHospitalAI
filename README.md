@@ -1,4 +1,3 @@
-
 # SmartHospitalAI — Hastane İçi Akıllı Acil Müdahale Sistemi
 
 **ISE 315 — Yapay Zekâya Giriş**
@@ -19,16 +18,17 @@ Proje; hastane içi rota planlama, kritik kaynak paylaşımı, hasta önceliklen
 | Mantıksal Çıkarım | IF-THEN kuralları, ileri ve geri zincirleme |
 | Bulanık Triyaj | Mamdani bulanık çıkarım ve Centroid durulaştırma |
 
-Tüm modüller Application katmanı üzerinden bütünleştirilmiş ve Flask tabanlı web arayüzüne bağlanmıştır. Ortak hasta senaryoları üzerinden algoritma sonuçları, performans karşılaştırmaları ve karar süreçleri incelenebilmektedir.
+Arama, mantıksal çıkarım, bulanık triyaj ve kaynak paylaşımı modülleri Application katmanında birleştirilmiştir. Flask tabanlı web arayüzünde ajan tasarımı ve bu modüllerin sonuçları sunulur. Ortak hasta senaryoları üzerinden algoritma sonuçları, performans karşılaştırmaları ve karar süreçleri incelenebilmektedir.
 
 ## Kullanılan Teknolojiler
 
-- Python
-- Flask
-- HTML, CSS, JavaScript
-- Bootstrap
-- Jinja2
-- Pytest ve unittest
+- Python — Algoritmalar ve uygulama katmanı
+- Flask — Web uygulaması
+- HTML, CSS ve JavaScript — Web arayüzü
+- Bootstrap 5 — Arayüz bileşenleri
+- Jinja2 — Dinamik HTML şablonları
+- Chart.js — Ana sayfadaki grafik
+- pytest ve unittest — Otomatik testler
 
 ## Proje Yapısı
 
@@ -40,7 +40,7 @@ SmartHospitalAI/
 ├── tests/                   # Birim ve entegrasyon testleri
 ├── src/
 │   └── smarthospital/
-│       ├── core/            # Ortak veri modelleri
+│       ├── core/            # Ortak veri sözleşmeleri için ayrılan paket
 │       ├── agent/           # Ajan tasarımı ve hastane grafı
 │       ├── search/          # Arama algoritmaları
 │       ├── adversarial/     # Minimax ve Alfa-Beta
@@ -76,6 +76,8 @@ Uygulama başlatıldıktan sonra tarayıcı üzerinden aşağıdaki adrese eriş
 
 http://127.0.0.1:5000
 
+Bootstrap ve Chart.js CDN üzerinden yüklenir; arayüzün bu bileşenleri için internet bağlantısı gerekir.
+
 ## Testler
 
 PYTHONPATH ayarı yapıldıktan sonra birim ve entegrasyon testleri aşağıdaki komutlarla çalıştırılabilir:
@@ -93,7 +95,9 @@ python -m pytest -q
 - [Proje Gereksinimleri](docs/requirements-checklist.md)
 - [Algoritma Karşılaştırmaları](docs/algorithm-comparison.md)
 - [Demo Senaryoları](docs/demo-scenarios.md)
+- [Kural Açıklamaları](docs/rule-explanations.md)
 - [Test Dokümantasyonu](tests/README.md)
 
 ---
 
+Bu proje akademik simülasyon amacıyla geliştirilmiştir. Gerçek hasta verisi veya klinik kullanım için tasarlanmamıştır.
