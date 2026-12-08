@@ -152,6 +152,3 @@ Application katmanına bağlanmıştır.
 Birim ve entegrasyon testlerinde 62/62 başarılı sonuç
 alınmıştır. Navigasyon veri bağlantısı beş senaryoda
 doğrulanmıştır.
-
-Bu proje akademik simülasyon amacıyla geliştirilmiştir.
-Gerçek hasta verisi veya klinik kullanım için tasarlanmamıştır.
