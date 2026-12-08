@@ -12,12 +12,14 @@ beta_kesmesi = 0     # MAX düğümlerinde yapılan budama sayacı
 def alpha_beta(durum, derinlik, alpha, beta):
     global ziyaret_sayisi, alfa_kesmesi, beta_kesmesi
     ziyaret_sayisi = ziyaret_sayisi + 1
-
+    
+ # Durma koşulu: Masada kaynak kalmadıysa veya belirlenen derinlik sınırına ulaşıldıysa statik skor döner
     if len(durum.kalan_kaynaklar) == 0 or derinlik <= 0:
         return degerlendir(durum)
 
     cocuklar = cocuklari_uret(durum)
 
+    # MAX OYUNCUSU (Acil Triyaj Masası): En yüksek skoru hedefler, alpha alt sınırını günceller
     if durum.sira == "MAX":
         en_iyi = float("-inf")
         for cocuk in cocuklar:
@@ -26,11 +28,14 @@ def alpha_beta(durum, derinlik, alpha, beta):
                 en_iyi = deger
             if en_iyi > alpha:
                 alpha = en_iyi
+                # Beta kesmesi: Üstteki MIN düğümü bu yüksek skora izin vermeyeceği için kalan dallar budanır
             if beta <= alpha:
                 beta_kesmesi = beta_kesmesi + 1
                 break
         return en_iyi
     else:
+        # MIN OYUNCUSU (Planlı Operasyon): Skoru en aza indirmeyi hedefler, beta üst sınırını günceller
+        en_iyi = float("inf")
         en_iyi = float("inf")
         for cocuk in cocuklar:
             deger = alpha_beta(cocuk, derinlik - 1, alpha, beta)
@@ -38,6 +43,7 @@ def alpha_beta(durum, derinlik, alpha, beta):
                 en_iyi = deger
             if en_iyi < beta:
                 beta = en_iyi
+                # Alfa kesmesi: Üstteki MAX düğümü daha iyi bir alternatife sahip olduğu için kalan dallar budanır
             if beta <= alpha:
                 alfa_kesmesi = alfa_kesmesi + 1
                 break
@@ -60,13 +66,15 @@ def alpha_beta_en_iyi_hamle(durum, derinlik):
         sonuc.toplam_budama = 0
         sonuc.sure_ms = round((bitis - baslangic) * 1000, 4)
         return sonuc
-
+        
+# Arama başında MAX için en kötü alt sınır (-sonsuz), MIN için en kötü üst sınır (+sonsuz) atanır
     alpha = float("-inf")
     beta = float("inf")
 
     cocuklar = cocuklari_uret(durum)
     en_iyi_kaynak = None
 
+    # Kök düğümde ilk hamleyi yapacak oyuncuya (MAX/MIN) göre en uygun kaynak nesnesi seçilir
     if durum.sira == "MAX":
         en_iyi_deger = float("-inf")
         for i in range(len(cocuklar)):
@@ -91,7 +99,9 @@ def alpha_beta_en_iyi_hamle(durum, derinlik):
             if beta <= alpha:
                 alfa_kesmesi = alfa_kesmesi + 1
                 break
-
+                
+# Süre, ziyaret edilen düğüm ve alfa/beta kesme sayıları GameResult nesnesine aktarılır
+    bitis = time.perf_counter()
     bitis = time.perf_counter()
     gecen_sure_ms = round((bitis - baslangic) * 1000, 4)
 
