@@ -11,14 +11,20 @@ def en_iyi_hamle_bul(durum, derinlik):
     # kökü de saydığımız için sayaç 1'den başlar
     minimax.ziyaret_sayisi = 1
 
+    if durum.sira == "MAX":
+        en_iyi_deger = float("-inf")
+    else:
+        en_iyi_deger = float("inf")
+
     cocuklar = cocuklari_uret(durum)
-    en_iyi_deger = float("-inf")
     en_iyi_kaynak = None
 
     # cocuklar listesi kalan_kaynaklar ile aynı sırada
     for i in range(len(cocuklar)):
         deger = minimax.minimax(cocuklar[i], derinlik - 1)
-        if deger > en_iyi_deger:
+        if (durum.sira == "MAX" and deger > en_iyi_deger) or (
+            durum.sira == "MIN" and deger < en_iyi_deger
+        ):
             en_iyi_deger = deger
             en_iyi_kaynak = durum.kalan_kaynaklar[i]
 
