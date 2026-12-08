@@ -15,4 +15,6 @@
 ## Çalıştırma
 
 ```bash
-python -m unittest discover -s tests -v
+export PYTHONPATH="$PWD/src"
+python tests/SmartHospital.Fuzzy.Tests/test_fuzzy_triage.py
+```

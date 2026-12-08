@@ -1,0 +1,305 @@
+{% extends "layout.html" %}
+
+{% block title %}Genel Bakış ve Senaryo Seçici{% endblock %}
+
+{% block content %}
+<div class="mb-4 position-relative overflow-hidden rounded-3 border shadow-sm" style="max-height: 280px;">
+    <img src="{{ url_for('static', filename='images/banner-hastane.jfif') }}"
+         alt="Akıllı Hastane Otonom Acil Müdahale ve Kontrol Merkezi"
+         class="w-100 h-100 object-fit-cover d-block"
+         style="max-height: 280px; object-position: center 55%;" />
+    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-end p-3 p-md-4"
+         style="background: linear-gradient(90deg, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.35) 55%, rgba(15, 23, 42, 0.1) 100%);">
+        <div class="text-white">
+            <span class="badge mb-1 px-2 py-1" style="background-color: rgba(37, 99, 235, 0.9);">
+                Hastane İçi Otonom Operasyon
+            </span>
+            <div class="fw-bold fs-5 lh-sm">Akıllı Hastane &amp; Otonom Acil Müdahale</div>
+            <div class="small text-light opacity-90 d-none d-sm-block">
+                Acil erişim, otonom iç mekân navigasyonu ve canlı karar destek izleme
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- 5 Modül Sıralı Yan Yana Kartlar -->
+    <div class="col-12">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3">
+            <div class="col">
+                <div class="card h-100 bg-white border shadow-sm rounded-3 module-card">
+                    <div class="card-body d-flex flex-column p-3">
+                        <div class="mb-2">
+                            <span class="fw-semibold small" style="color: #0F172A;">Modül 1: PEAS</span>
+                        </div>
+                        <p class="small text-muted flex-grow-1 mb-2">
+                            Ajan mimarisi, PEAS tablosu ve ortam karakterizasyonu.
+                        </p>
+                        <div class="p-2 small text-secondary rounded-2 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                            <code>modules/peas.py</code> aktif
+                        </div>
+                        <a class="btn btn-sm text-white fw-medium mt-auto" style="background-color: #1D4ED8;" href="{{ url_for('module1_peas', scenarioId=active_scenario_id, seed=active_seed) }}">
+                            Modül 1
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 bg-white border shadow-sm rounded-3 module-card">
+                    <div class="card-body d-flex flex-column p-3">
+                        <div class="mb-2">
+                            <span class="fw-semibold small" style="color: #0F172A;">Modül 2: Navigasyon</span>
+                        </div>
+                        <p class="small text-muted flex-grow-1 mb-2">
+                            Kat/koridor grafı ve Application üzerinden A* rota çıktısı.
+                        </p>
+                        <div class="p-2 small text-secondary rounded-2 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                            <code>modules/navigation.py</code> aktif
+                        </div>
+                        <a class="btn btn-sm text-white fw-medium mt-auto" style="background-color: #1D4ED8;" href="{{ url_for('module2_navigation', scenarioId=active_scenario_id, seed=active_seed) }}">
+                            Modül 2
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 bg-white border shadow-sm rounded-3 module-card">
+                    <div class="card-body d-flex flex-column p-3">
+                        <div class="mb-2">
+                            <span class="fw-semibold small" style="color: #0F172A;">Modül 3: Minimax</span>
+                        </div>
+                        <p class="small text-muted flex-grow-1 mb-2">
+                            Kritik kaynak tahsisi, Minimax ve Alfa-Beta budama analizi.
+                        </p>
+                        <div class="p-2 small text-secondary rounded-2 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                            <code>modules/minimax.py</code> aktif
+                        </div>
+                        <a class="btn btn-sm text-white fw-medium mt-auto" style="background-color: #1D4ED8;" href="{{ url_for('module3_resource', scenarioId=active_scenario_id, seed=active_seed) }}">
+                            Modül 3
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 bg-white border shadow-sm rounded-3 module-card">
+                    <div class="card-body d-flex flex-column p-3">
+                        <div class="mb-2">
+                            <span class="fw-semibold small" style="color: #0F172A;">Modül 4: Kural</span>
+                        </div>
+                        <p class="small text-muted flex-grow-1 mb-2">
+                            IF-THEN çıkarım zinciri ve "Neden bu karar verildi?" açıklaması.
+                        </p>
+                        <div class="p-2 small text-secondary rounded-2 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                            <code>modules/inference.py</code> aktif
+                        </div>
+                        <a class="btn btn-sm text-white fw-medium mt-auto" style="background-color: #1D4ED8;" href="{{ url_for('module4_inference', scenarioId=active_scenario_id, seed=active_seed) }}">
+                            Modül 4
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 bg-white border shadow-sm rounded-3 module-card">
+                    <div class="card-body d-flex flex-column p-3">
+                        <div class="mb-2">
+                            <span class="fw-semibold small" style="color: #0F172A;">Modül 5: Bulanık</span>
+                        </div>
+                        <p class="small text-muted flex-grow-1 mb-2">
+                            Ateş, nabız, ağrı, KB girdileri ve Mamdani triyaj skoru.
+                        </p>
+                        <div class="p-2 small text-secondary rounded-2 mb-3" style="background-color: #F8FAFC; border: 1px solid #E2E8F0;">
+                            <code>modules/fuzzy.py</code> aktif
+                        </div>
+                        <a class="btn btn-sm text-white fw-medium mt-auto" style="background-color: #1D4ED8;" href="{{ url_for('module5_fuzzy', scenarioId=active_scenario_id, seed=active_seed) }}">
+                            Modül 5
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Üst Kontrol & Senaryo Paneli -->
+    <div class="col-12">
+        <div class="card bg-white border shadow-sm rounded-3" style="border-left: 4px solid #1D4ED8 !important;">
+            <div class="card-body p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                    <div>
+                        <span class="badge mb-2 px-2 py-1" style="background-color: #DBEAFE; color: #1D4ED8;">
+                            Hastane İçi Acil Müdahale &amp; Karar Desteği
+                        </span>
+                        <h4 class="fw-bold mb-1" style="color: #0F172A;">
+                            Canlı Demo Kontrol Paneli &amp; Senaryo Seçici
+                        </h4>
+                        <p class="text-muted small mb-0">
+                            Tüm modüllerde ortak kullanılacak hastane içi vaka senaryosunu seçin. Seçilen senaryo Application katmanı üzerinden Modül 1–5 ile paylaşılır.
+                        </p>
+                    </div>
+                    <span class="badge px-3 py-2 text-white" style="background-color: #1D4ED8;">
+                        Senaryo #{{ active_scenario_id }}{% if active_scenario and active_scenario.code %} · {{ active_scenario.code }}{% endif %}
+                    </span>
+                </div>
+
+                <form id="scenarioForm" method="get" action="{{ url_for('index') }}" class="row g-3 align-items-end pt-2 border-top">
+                    <div class="col-md-5">
+                        <label for="scenarioId" class="form-label fw-semibold small text-dark">Aktif Hastane İçi Senaryo</label>
+                        <select id="scenarioId" name="scenarioId" class="form-select">
+                            {% for sc in scenarios %}
+                                <option value="{{ sc.id }}" {% if sc.id == active_scenario_id %}selected{% endif %}>
+                                    {{ sc.title }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div id="seedCol" class="col-md-2 {% if active_scenario_id != 5 %}d-none{% endif %}">
+                        <label for="seed" class="form-label fw-semibold small text-dark">Simülasyon Tohumu</label>
+                        <input id="seed" name="seed" type="number" min="1" max="99999"
+                               class="form-control"
+                               value="{{ active_seed or 42 }}"
+                               {% if active_scenario_id != 5 %}disabled{% endif %} />
+                    </div>
+                    <div class="col-md-5 d-flex flex-wrap align-items-center gap-2">
+                        <button type="submit" class="btn text-white fw-medium px-3" style="background-color: #1D4ED8;">
+                            Senaryoyu Uygula
+                        </button>
+                        <span class="text-muted small">
+                            Kaynak: <code>data/scenarios.py</code>
+                        </span>
+                    </div>
+                </form>
+
+                {% if active_scenario %}
+                <div class="mt-3 pt-3 border-top small">
+                    <div class="fw-semibold text-dark mb-1 text-break">{{ active_scenario.title }}</div>
+                    <div class="text-muted mb-2 text-break">{{ active_scenario.summary }}</div>
+                    {% if active_scenario.patients %}
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for p in active_scenario.patients %}
+                        <div class="px-3 py-2 rounded-3 mw-100 text-break" style="background-color: #F8FAFC; color: #0F172A; border: 1px solid #CBD5E1;">
+                            <span class="fw-semibold">{{ p.patient_id }}</span>
+                            <span class="text-secondary">· {{ p.case_type }} (Yaş: {{ p.age }})</span>
+                            {% if p.urgency_score is defined and p.urgency_score is not none %}
+                            <span class="text-secondary">· Aciliyet: <strong class="text-dark">{{ p.urgency_score }}</strong></span>
+                            {% endif %}
+                            {% if p.required_resource %}
+                            <span class="text-secondary">· Kaynak: <strong class="text-dark">{{ p.required_resource }}</strong></span>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Görsel Grafik Alanı -->
+    <div class="col-12">
+        <div class="card bg-white border shadow-sm rounded-3">
+            <div class="card-header bg-white border-bottom fw-semibold py-3" style="color: #0F172A;">
+                <span>Senaryo #{{ active_scenario_id }} — Birim / Vaka Aciliyet &amp; Yoğunluk Grafiği</span>
+            </div>
+            <div class="card-body p-4">
+                <div style="height: 240px;">
+                    <canvas id="overviewChart"
+                            data-labels='{{ chart_labels | tojson }}'
+                            data-values='{{ chart_values | tojson }}'
+                            data-threshold="{{ critical_threshold }}"></canvas>
+                </div>
+                <div class="text-muted small mt-3">
+                    Sütun renkleri birim/vaka aciliyet değerine göre (0–{{ critical_threshold }} normal klinik bant, {{ critical_threshold }} üzeri kritik sınır aşımı) otomatik tonlanır.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/modules/overview-chart.js') }}"></script>
+<script>
+    (function () {
+        const scenarioForm = document.getElementById('scenarioForm');
+        const savedScrollY = sessionStorage.getItem('overviewScrollY');
+
+        if (savedScrollY !== null) {
+            sessionStorage.removeItem('overviewScrollY');
+            const targetY = parseInt(savedScrollY, 10);
+            if (!Number.isNaN(targetY)) {
+                window.scrollTo({ top: targetY, behavior: 'instant' });
+            }
+        }
+
+        const scenarioSelect = document.getElementById('scenarioId');
+        const seedCol = document.getElementById('seedCol');
+        const seedInput = document.getElementById('seed');
+        const syncSeedVisibility = () => {
+            if (!scenarioSelect || !seedCol || !seedInput) return;
+            const isRandom = scenarioSelect.value === '5';
+            seedCol.classList.toggle('d-none', !isRandom);
+            seedInput.disabled = !isRandom;
+        };
+        if (scenarioSelect) {
+            syncSeedVisibility();
+            scenarioSelect.addEventListener('change', syncSeedVisibility);
+        }
+
+        if (scenarioForm) {
+            scenarioForm.addEventListener('submit', () => {
+                sessionStorage.setItem('overviewScrollY', String(window.scrollY));
+            });
+        }
+
+        const cards = document.querySelectorAll('.module-card');
+        if (!cards.length) return;
+
+        const rowContainer = cards[0].closest('.row');
+        let waveTimers = [];
+        let isHovered = false;
+
+        cards.forEach((card) => {
+            card.addEventListener('animationend', () => {
+                card.classList.remove('is-wave-active');
+            });
+        });
+
+        function clearWaveTimers() {
+            waveTimers.forEach((t) => clearTimeout(t));
+            waveTimers = [];
+        }
+
+        function triggerSequentialWave() {
+            if (isHovered) return;
+            clearWaveTimers();
+            cards.forEach((card, idx) => {
+                const timer = setTimeout(() => {
+                    if (isHovered) return;
+                    card.classList.remove('is-wave-active');
+                    void card.offsetWidth;
+                    card.classList.add('is-wave-active');
+                }, idx * 140);
+                waveTimers.push(timer);
+            });
+        }
+
+        if (rowContainer) {
+            rowContainer.addEventListener('mouseenter', () => {
+                isHovered = true;
+                clearWaveTimers();
+            });
+            rowContainer.addEventListener('mouseleave', () => {
+                isHovered = false;
+            });
+        }
+
+        setTimeout(triggerSequentialWave, 300);
+        setInterval(triggerSequentialWave, 10000);
+    })();
+</script>
+{% endblock %}

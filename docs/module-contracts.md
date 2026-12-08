@@ -1,4 +1,4 @@
-# Ortak modül veri sözleşmeleri — görüşme taslağı, henüz karara bağlanmadı
+# Ortak modül veri sözleşmeleri — onaylanan alanlar ve taslak sözleşmeler
 
 **Amaç:** Her arkadaşın algoritmayı bağımsız yazabilmesi, fakat modülleri birleştirirken veri kaybı olmaması. Aşağıdaki **anlamsal alanlar** asgarî ihtiyaçların önerisidir; Python veri modelleri, alan adları, türleri, fonksiyon imzaları veya JSON anahtarları henüz zorunlu değildir.
 

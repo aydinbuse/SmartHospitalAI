@@ -1,0 +1,114 @@
+{% extends "layout.html" %}
+
+{% block title %}Modül 5: Bulanık Triyaj{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    {% with module_badge="Modül 5 · Bulanık Mantık & Triyaj Skorlama",
+            module_title="Bulanık Triyaj & Aciliyet Değerlendirmesi",
+            module_description="Üyelik fonksiyonları ve Mamdani/Centroid bulanık kural tabanı ile hasta aciliyet seviyesinin ve triyaj renginin hesaplanması." %}
+        {% include "_module_common.html" %}
+    {% endwith %}
+
+    <!-- Bulanık Girdi & Durulaştırma -->
+    <div class="col-lg-5">
+        <div class="card bg-white border shadow-sm rounded-3 h-100">
+            <div class="card-header bg-white border-bottom fw-semibold py-3" style="color: #0F172A;">
+                <span>Bulanık Girdi &amp; Durulaştırma</span>
+            </div>
+            <div class="card-body p-4 small">
+                {% if application_error %}
+                <div class="alert alert-warning py-2 small mb-3">{{ application_error }}</div>
+                {% endif %}
+
+                {% if lead_triage and lead_triage.valid %}
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Öncü Hasta</span>
+                        <span class="fw-semibold text-dark">{{ lead_triage.patient_id }}</span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Durulaştırılmış Aciliyet Skoru</span>
+                        <span class="fw-semibold text-dark">{{ lead_triage.urgency_score }} / 100</span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Triyaj Seviyesi &amp; Renk</span>
+                        <span class="fw-semibold text-dark">{{ lead_triage.urgency_level }} · {{ lead_triage.triage_color }}</span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span class="text-muted">Kaynak / Yönlendirme</span>
+                        <span class="fw-semibold text-dark">{{ lead_triage.required_resource }}</span>
+                    </li>
+                </ul>
+
+                {% if lead_triage.memberships %}
+                <div class="fw-semibold text-dark mb-2">Girdi Üyelik Dereceleri</div>
+                <ul class="list-group list-group-flush mb-3">
+                    {% for m in lead_triage.memberships %}
+                    <li class="list-group-item px-0 py-1 d-flex justify-content-between gap-2">
+                        <span class="text-muted text-nowrap">{{ m.metric }}</span>
+                        <span class="text-dark text-end text-break">{{ m.summary }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
+                {% if lead_triage.rule_trace %}
+                <div class="fw-semibold text-dark mb-1">Aktif Bulanık Kurallar</div>
+                <ul class="list-unstyled text-muted mb-0">
+                    {% for rule in lead_triage.rule_trace[:6] %}
+                    <li>• {{ rule }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                {% else %}
+                <div class="text-muted">Senaryo için bulanık triyaj verisi bulunmuyor.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Hasta Bazlı Bulanık Triyaj Çıktıları -->
+    <div class="col-lg-7">
+        <div class="card bg-white border shadow-sm rounded-3 h-100">
+            <div class="card-header bg-white border-bottom fw-semibold py-3" style="color: #0F172A;">
+                Hasta Bazlı Bulanık Triyaj Çıktıları
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle mb-0 small">
+                        <thead class="table-clinic-head">
+                            <tr>
+                                <th>Hasta</th>
+                                <th>Bulanık Skor</th>
+                                <th>Seviye / Renk</th>
+                                <th>Kaynak / Aktif Kural Sayısı</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if triage_cases %}
+                                {% for tc in triage_cases %}
+                                <tr>
+                                    <td class="fw-semibold text-nowrap">{{ tc.patient_id }}</td>
+                                    {% if tc.valid %}
+                                    <td class="fw-semibold text-nowrap">{{ tc.urgency_score }}</td>
+                                    <td class="text-nowrap">{{ tc.urgency_level }} ({{ tc.triage_color }})</td>
+                                    <td class="text-break">{{ tc.required_resource }} · {{ tc.rule_trace|length }} kural</td>
+                                    {% else %}
+                                    <td colspan="3" class="text-danger">Geçersiz veri: {{ tc.errors | join(", ") }}</td>
+                                    {% endif %}
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="4" class="text-muted text-center py-3">Bulanık triyaj çıktısı bulunmuyor.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

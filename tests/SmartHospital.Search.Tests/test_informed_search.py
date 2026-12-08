@@ -3,21 +3,11 @@ test_informed_search.py — Bilgili Arama (Greedy & A*) Birim Testleri
 Modül: SmartHospital.Search | Sorumlu: Rol 4 (Bilgili Arama)
 """
 
-import os
-import sys
 
-MEVCUT_DIZIN = os.path.dirname(os.path.abspath(__file__))
-KOK_DIZIN = os.path.abspath(os.path.join(MEVCUT_DIZIN, "..", ".."))
-SEARCH_DIZIN = os.path.join(KOK_DIZIN, "src", "SmartHospital.Search")
-AGENT_DIZIN = os.path.join(KOK_DIZIN, "src", "SmartHospital.Agent")
-
-sys.path.insert(0, SEARCH_DIZIN)
-sys.path.insert(0, AGENT_DIZIN)
-
-from Graph.hospital_graph import HastaneGraf
-from Heuristics.heuristics import sezgisel_hesapla
-from Informed.greedy_best_first import greedy_best_first_search
-from Informed.a_star import a_star_search
+from smarthospital.agent.graph.hospital_graph import HastaneGraf
+from smarthospital.search.heuristics.heuristics import sezgisel_hesapla
+from smarthospital.search.informed.greedy_best_first import greedy_best_first_search
+from smarthospital.search.informed.a_star import a_star_search
 
 
 def test_ayni_dugum_baslangic_hedef() -> None:
