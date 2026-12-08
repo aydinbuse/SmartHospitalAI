@@ -42,14 +42,16 @@ def hazir_senaryolar():
 
 
 def gui_icin_karar_analizi(kaynak_sozlukleri, derinlik=4):
+    # 1. Dış katmandan gelen ham sözlük verileri domain modelindeki Kaynak nesnelerine çevrilir
     kaynak_nesneleri = [Kaynak(k["isim"], k["deger"]) for k in kaynak_sozlukleri]
+    # 2. Oyunu her zaman Acil Triyaj Masası ("MAX") başlatır; başlangıç puanları 0-0 atanır
     baslangic_durumu = Durum(kaynak_nesneleri, "MAX", 0, 0)
-
+# 3. Minimax ve Alfa-Beta kıyaslaması çalıştırılır
     sonuc = karsilastir(baslangic_durumu, derinlik)
     mm = sonuc["minimax"]
     ab = sonuc["alpha_beta"]
     analiz = sonuc["analiz"]
-
+# 4. Arayüz bileşenlerinin doğrudan okuyabileceği düzleştirilmiş sözlük çıktısı
     return {
         "modul": "Modul 3 - Rekabetci Kaynak Dagilimi",
         "derinlik": sonuc["derinlik"],
@@ -81,6 +83,7 @@ def tum_senaryolari_test_et():
 
         for d in test_derinlikleri:
             gui_cikti = gui_icin_karar_analizi(kaynak_dict_listesi, derinlik=d)
+            # Otomatik tutarlılık doğrulaması: Minimax ve Alfa-Beta aynı oyun değerini üretmelidir
             assert gui_cikti["tutarli_mi"], f"Hata: {anahtar} senaryosunda Minimax ve Alpha-Beta farkli sonuc uretti!"
 
             print(
