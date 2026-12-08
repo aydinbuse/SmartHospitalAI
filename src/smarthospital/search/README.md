@@ -8,4 +8,4 @@
 
 **Başlangıç görevi:** Rol 3: uninformed; Rol 4: informed, heuristics ve metrics. Gerçek metrikleri ortak senaryoyla karşılaştır.
 
-Ortak veri noktaları için [veri sözleşmelerine](../../../docs/module-contracts.md), genel akış için [mimariye](../../../docs/architecture.md) bakın. BFS, DFS/IDS, UCS, Greedy ve A* algoritmalarının Python uygulamaları Rol 3 ve Rol 4 tarafından geliştirilecektir.
+Ortak veri noktaları için [veri sözleşmelerine](../../../docs/module-contracts.md), genel akış için [mimariye](../../../docs/architecture.md) bakın. BFS, DFS/IDS, UCS, Greedy ve A* algoritmalarının Python uygulamaları Rol 3 ve Rol 4 tarafından geliştirilmiş ve Application katmanına bağlanmıştır.

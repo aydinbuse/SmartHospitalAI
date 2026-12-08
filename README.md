@@ -83,6 +83,30 @@ Windows PowerShell:
 $env:PYTHONPATH = "$PWD/src"
 ```
 
+### Web Arayüzünü Başlatma
+
+Python 3.10 veya üzeri kullanılmalıdır.
+
+```bash
+python -m pip install -r src/smarthospital/ui/requirements.txt
+python -m smarthospital.ui.app
+```
+
+Tarayıcıdan http://127.0.0.1:5000 adresini açın.
+
+Arayüz üzerinden beş yapay zekâ modülü ve ortak
+hasta senaryoları incelenebilir. Navigasyon ekranında
+BFS, DFS, IDS, UCS, Greedy ve A* karşılaştırılır.
+
+### Tüm Testleri Çalıştırma
+
+```bash
+python -m pip install pytest
+python -m pytest -q
+```
+
+Son doğrulama: 62 test başarılı, 0 başarısız.
+
 ### Arama Algoritmaları
 
 ```bash
@@ -119,13 +143,15 @@ Son mimari düzenleme sonrasında doğrulanan sonuçlar:
 
 ## Güncel Proje Durumu
 
-Python paket mimarisi yeniden düzenlenmiş ve main
-branch'indeki güncel çalışmalar mimari branch'ine
-alınmıştır.
+Python paket mimarisi, Application ve Simulation
+entegrasyonu ile Flask arayüz bağlantıları tamamlanmıştır.
 
-Arama modüllerinin import düzenlemeleri ve testleri
-tamamlanmıştır. Application, Simulation ve UI
-entegrasyonu devam etmektedir.
+Beş yapay zekâ modülü ortak senaryolar üzerinden
+Application katmanına bağlanmıştır.
+
+Birim ve entegrasyon testlerinde 62/62 başarılı sonuç
+alınmıştır. Navigasyon veri bağlantısı beş senaryoda
+doğrulanmıştır.
 
 Bu proje akademik simülasyon amacıyla geliştirilmiştir.
 Gerçek hasta verisi veya klinik kullanım için tasarlanmamıştır.

@@ -8,7 +8,7 @@
 
 **Başlangıç görevi:** Rol 5 oyun ağacını/Minimaxı; rol 6 budama/değerlendirme/analizi geliştirir. İki yöntem aynı ağaca uygulanır.
 
-Ortak veri noktaları için [veri sözleşmelerine](../../../docs/module-contracts.md), genel akış için [mimariye](../../../docs/architecture.md) bakın. Minimax, Alfa-Beta budama ve değerlendirme algoritmalarının Python uygulamaları Rol 5 ve Rol 6 tarafından geliştirilecektir.
+Ortak veri noktaları için [veri sözleşmelerine](../../../docs/module-contracts.md), genel akış için [mimariye](../../../docs/architecture.md) bakın. Minimax, Alfa-Beta budama ve değerlendirme algoritmalarının Python uygulamaları Rol 5 ve Rol 6 tarafından geliştirilmiş ve entegrasyon testleriyle doğrulanmıştır.
 
 ## Çalıştırma (proje ana dizininden)
 

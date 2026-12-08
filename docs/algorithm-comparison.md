@@ -60,4 +60,4 @@
 - **Genişletilen düğüm sayısı ve süre:** **IDS** en yüksek düğüm genişletme (`69`, `82`, `125`) ve çalışma süresi (`0.0982 ms`, `0.1583 ms`, `0.2093 ms`) değerlerini göstermiştir. **Greedy Best-First (SLD)** ve **A* (SLD)** düşük düğüm genişletme sayılarıyla dikkat çekerken, **DFS** kısa çalışma süreleriyle (`0.0337 ms` – `0.0480 ms`) öne çıkmıştır.
 - **Dinamik ortam etkisi:** `merdiven0` <-> `merdiven1` bağlantısı kapatıldığında optimum yol maliyeti `64.21` seviyesinden `104.21` seviyesine çıkmış ve özellikle **IDS** için genişletilen düğüm sayısı `125`'e yükselmiştir[cite: 18, 20].
 ```[cite: 18, 19, 20]
-
+```

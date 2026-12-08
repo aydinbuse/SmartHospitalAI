@@ -29,4 +29,4 @@ Komutlar proje ana dizininden, `PYTHONPATH` ayarlandıktan sonra çalıştırıl
 - **IDS** en iyi rotayı buldu ama en çok düğümü genişletti.
 - **BFS** bu haritada her seferinde en iyi rotayı buldu, ancak bu bir tesadüf: BFS en az adımlı rotayı arar, en düşük maliyetliyi garanti etmez.
 
-Simülasyon modülü Python ile geliştirilmektedir. Entegrasyon ve karşılaştırma senaryoları Rol 11 tarafından doğrulanır. Ortak veri noktaları için [veri sözleşmelerine](../../../docs/module-contracts.md), genel akış için [mimariye](../../../docs/architecture.md) bakın.
+Simülasyon modülü Python ile geliştirilmiştir. Entegrasyon ve karşılaştırma senaryoları Rol 11 tarafından doğrulanır. Ortak veri noktaları için [veri sözleşmelerine](../../../docs/module-contracts.md), genel akış için [mimariye](../../../docs/architecture.md) bakın.

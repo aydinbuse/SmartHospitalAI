@@ -10,10 +10,17 @@ Proje ana dizininden (`PYTHONPATH` ile):
 $env:PYTHONPATH="src"; python -m smarthospital.ui.app
 ```
 
-Paket geliştirme modunda kuruluysa (`pip install -e .`):
+macOS / Linux:
 
 ```bash
+export PYTHONPATH="$PWD/src"
 python -m smarthospital.ui.app
+```
+
+İlk çalıştırmadan önce Flask bağımlılığını kurun:
+
+```bash
+python -m pip install -r src/smarthospital/ui/requirements.txt
 ```
 
 Uygulama varsayılan olarak `http://127.0.0.1:5000` adresinde açılır.

@@ -27,6 +27,15 @@ python -m smarthospital.adversarial.game.test_minimax
 python tests/SmartHospital.Integration.Tests/test_integration.py -v
 ```
 
+## Tüm Testleri Çalıştırma
+
+```bash
+python -m pip install pytest
+python -m pytest -q
+```
+
+Son toplu çalıştırma: 62 test başarılı, 0 başarısız.
+
 ## Test grupları
 
 | Test grubu | Modül sorumluları | Örnek kapsam |
