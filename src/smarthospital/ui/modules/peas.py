@@ -5,18 +5,16 @@ from __future__ import annotations
 
 from typing import Any
 
-from smarthospital.ui.modules._bridge import (
-    execute_scenario,
-    get_application_graph,
-    get_unique_graph_edges,
-)
+from smarthospital.ui.modules._bridge import execute_scenario, get_map_data
 
 
 def _graph_summary_text() -> str:
-    graf = get_application_graph()
-    if graf is None:
-        return "2 katlı hastane yerleşkesi (canlı graf)"
-    return f"2 katlı hastane yerleşkesi, {len(graf.nodes)} düğüm / {len(get_unique_graph_edges(graf))} çift yönlü bağlantı"
+    map_data = get_map_data()
+    if not map_data:
+        return "2 katlı hastane yerleşkesi"
+    node_count = len(map_data.get("nodes") or [])
+    edge_count = len(map_data.get("edges") or [])
+    return f"2 katlı hastane yerleşkesi, {node_count} düğüm / {edge_count} çift yönlü bağlantı"
 
 
 def get_peas_context(

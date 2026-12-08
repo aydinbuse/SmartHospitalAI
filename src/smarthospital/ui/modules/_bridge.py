@@ -107,29 +107,37 @@ def sanitize_patient(raw: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def get_application_graph() -> Any | None:
+def get_map_data() -> dict[str, Any] | None:
     app_mod = _ensure_application_module()
-    if app_mod is None:
+    if app_mod is None or not callable(getattr(app_mod, "get_map_data", None)):
         return None
-    return getattr(app_mod, "hospital_graph", None)
+    try:
+        data = app_mod.get_map_data()
+        return data if isinstance(data, dict) else None
+    except Exception as exc:
+        _logger.warning("get_map_data calistirilamadi (%s): %s", type(exc).__name__, exc)
+        return None
 
 
-def get_unique_graph_edges(graf: Any) -> list[Any]:
-    """Canlı graf üzerindeki çift yönlü tekrarsız fiziksel kenarları döndürür."""
-    adjacency = getattr(graf, "_adjacency", None)
-    raw_edges = (
-        [e for edge_list in adjacency.values() for e in edge_list]
-        if isinstance(adjacency, dict)
-        else [e for nid in graf.nodes for e in graf.get_komsular(nid)]
-    )
-    seen: set[tuple[str, str]] = set()
-    unique_edges: list[Any] = []
-    for edge in raw_edges:
-        pair = tuple(sorted((edge.from_node.id, edge.to_node.id)))
-        if pair not in seen:
-            seen.add(pair)
-            unique_edges.append(edge)
-    return unique_edges
+def compare_routes(
+    start: str,
+    goal: str,
+    agent_type: str = "koordinator",
+) -> dict[str, Any] | None:
+    app_mod = _ensure_application_module()
+    if app_mod is None or not callable(getattr(app_mod, "compare_routes", None)):
+        return None
+    safe_start = str(start or "").strip()[:64]
+    safe_goal = str(goal or "").strip()[:64]
+    if not safe_start or not safe_goal:
+        return None
+    safe_agent = agent_type if agent_type in {"koordinator", "robot"} else "koordinator"
+    try:
+        data = app_mod.compare_routes(safe_start, safe_goal, agent_type=safe_agent)
+        return data if isinstance(data, dict) else None
+    except Exception as exc:
+        _logger.warning("compare_routes calistirilamadi (%s): %s", type(exc).__name__, exc)
+        return None
 
 
 def execute_scenario(

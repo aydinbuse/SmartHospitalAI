@@ -6,7 +6,7 @@
 <div class="row g-4">
     {% with module_badge="Modül 2 · İç Mekân Rota & Arama Algoritmaları",
         module_title="Hastane İçi Navigasyon & Rota Karşılaştırması",
-        module_description="Kat/koridor grafında acil müdahale ve birim/kaynak erişimi için Application katmanı üzerinden alınan canlı A* rotası ve algoritmik karşılaştırma." %}
+        module_description="Kat/koridor grafında acil müdahale ve birim/kaynak erişimi için Application katmanı üzerinden alınan A* rotası ve 6 arama algoritmasının karşılaştırması." %}
         {% include "_module_common.html" %}
     {% endwith %}
 
@@ -120,10 +120,15 @@
                             </thead>
                             <tbody>
                                 {% for alg in algorithms %}
-                                <tr>
+                                <tr{% if alg.is_lead %} data-lead-route="true"{% endif %}>
                                     <td class="fw-semibold">{{ alg.name }}</td>
                                     <td class="text-muted route-cell">{{ alg.route }}</td>
-                                    <td class="text-muted">{{ alg.cost }}</td>
+                                    <td class="text-muted">
+                                        {{ alg.cost }}
+                                        {% if alg.optimal %}
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle ms-1">Optimal</span>
+                                        {% endif %}
+                                    </td>
                                     <td class="text-muted">{{ alg.expanded }}</td>
                                     <td class="text-muted">{{ alg.time_ms }}</td>
                                 </tr>
@@ -141,7 +146,7 @@
                 </div>
                 <div class="card-body p-4 small d-flex flex-column flex-grow-1 justify-content-between">
                     <div class="rounded-3 overflow-hidden border bg-light mb-3 flex-grow-1 d-flex align-items-center justify-content-center" style="min-height: 280px; max-height: 360px;">
-                        <img src="{{ url_for('static', filename='images/kat-plani.jfif') }}"
+                        <img src="{{ url_for('static', filename='images/kat-plani.jpg') }}"
                              alt="Hastane Kat Planı ve Koridor Yerleşimi"
                              class="w-100 h-100 d-block p-2"
                              style="max-height: 350px; object-fit: contain;" />
@@ -157,7 +162,9 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const firstRouteCell = document.querySelector('#algorithms-table tbody tr .route-cell');
+    const firstRouteCell =
+        document.querySelector('#algorithms-table tbody tr[data-lead-route="true"] .route-cell') ||
+        document.querySelector('#algorithms-table tbody tr .route-cell');
     const nodesContainer = document.getElementById('scenario-visited-nodes');
     const edgesContainer = document.getElementById('scenario-visited-edges');
     if (!firstRouteCell || !nodesContainer || !edgesContainer) return;
