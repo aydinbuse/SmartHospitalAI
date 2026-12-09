@@ -109,6 +109,7 @@ def run_resource_game(patients, depth=4):
         resource_list.append({"isim": resource.isim, "deger": resource.deger})
 
     analysis = gui_icin_karar_analizi(resource_list, derinlik=depth)
+    analysis["optimal_fayda_puani"] = round(analysis["optimal_fayda_puani"], 2)
     analysis["competition"] = True
     analysis["competitors"] = competitors
     return analysis
