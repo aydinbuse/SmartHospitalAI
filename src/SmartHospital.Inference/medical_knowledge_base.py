@@ -40,10 +40,10 @@ SUPPORTED_SYMPTOMS = {
 CASE_TYPES = {"acil", "planlı"}
 
 INPUT_RANGES = {
-    "temperature": (25.0, 45.0),   # Celsius
-    "pulse": (20.0, 250.0),        # beats per minute
+    "temperature": (32.0, 42.0),   # Celsius
+    "pulse": (30.0, 180.0),        # beats per minute
     "pain": (0.0, 10.0),           # reported pain scale
-    "systolic_bp": (40.0, 300.0),  # mmHg
+    "systolic_bp": (60.0, 220.0),  # mmHg
 }
 
 REQUIRED_FACT_FIELDS = {
